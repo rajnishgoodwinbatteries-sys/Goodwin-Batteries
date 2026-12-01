@@ -63,7 +63,7 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Top Utility Bar (Amaron / Exide benchmark) */}
+      {/* Top Utility Bar */}
       <div className="hidden lg:block bg-[#00843D] text-white text-xs py-2 relative z-50 shadow-sm">
         <div className="container flex justify-between items-center">
           <div className="flex items-center gap-6">

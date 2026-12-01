@@ -92,7 +92,7 @@ export default function HomePageClient({
   return (
     <div ref={pageRef} className="flex flex-col w-full bg-white text-slate-900 overflow-hidden font-sans">
       
-      {/* 1. HERO SECTION (Amaron & Exide Benchmark: Clean, Energetic Light Automotive Tech) */}
+      {/* 1. HERO SECTION (Clean, Energetic Light Automotive Tech) */}
       <section className="relative w-full min-h-[88vh] flex flex-col justify-center pt-24 pb-16 overflow-hidden bg-radial-hero bg-grid-pattern">
         {/* Soft atmospheric energy blobs */}
         <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none" />
@@ -231,7 +231,7 @@ export default function HomePageClient({
         </div>
       </section>
 
-      {/* 2. INTERACTIVE QUICK ASSISTANT (Amaron & Exide Benchmark) */}
+      {/* 2. INTERACTIVE QUICK ASSISTANT */}
       <section id="quick-assistant" className="py-12 bg-slate-50 border-y border-slate-200 relative z-30">
         <div className="container">
           <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-8 shadow-xl shadow-slate-200/50">
@@ -317,7 +317,7 @@ export default function HomePageClient({
                     </div>
                     <div>
                       <div className="text-sm font-bold text-slate-900">Know your vehicle model or battery code?</div>
-                      <div className="text-xs text-slate-500">Access our Amaron-grade 575+ OEM vehicle &amp; inverter fitment directory.</div>
+                      <div className="text-xs text-slate-500">Access our precision 575+ OEM vehicle &amp; inverter fitment directory.</div>
                     </div>
                   </div>
                   <Link
@@ -721,7 +721,7 @@ export default function HomePageClient({
         </div>
       </section>
 
-      {/* 6. COMPLETE VEHICLE FINDER EMBED (Amaron & VARTA Benchmark) */}
+      {/* 6. COMPLETE VEHICLE FINDER EMBED */}
       <section id="battery-finder" className="gsap-reveal py-20 bg-slate-50 relative">
         <div className="container">
           <div className="text-center max-w-3xl mx-auto mb-12">

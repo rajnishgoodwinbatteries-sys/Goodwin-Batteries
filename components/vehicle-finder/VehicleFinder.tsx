@@ -649,7 +649,7 @@ export default function VehicleFinder({
 
   return (
     <div className="bg-white rounded-3xl shadow-2xl shadow-slate-200/70 border border-slate-200/90 overflow-hidden flex flex-col relative text-slate-900">
-      {/* TOP BAR: Amaron-Grade Instant Match Header + Smart Search */}
+      {/* TOP BAR: OEM Instant Match Header + Smart Search */}
       <div className="bg-gradient-to-r from-slate-900 via-[#0a291a] to-slate-900 text-white p-6 md:p-8 relative overflow-hidden">
         <div className="absolute -right-16 -top-16 w-64 h-64 bg-[#00843D]/30 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute left-1/3 bottom-0 w-48 h-48 bg-amber-400/10 rounded-full blur-3xl pointer-events-none" />
@@ -763,7 +763,7 @@ export default function VehicleFinder({
           </div>
         </div>
 
-        {/* CATEGORY TABS (Amaron-Style Segment Switcher) */}
+        {/* CATEGORY TABS (Segment Switcher) */}
         <div className="relative z-10 mt-6 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
           {availableTypes.map((vt) => {
             const active = selectedType === vt;
@@ -795,7 +795,7 @@ export default function VehicleFinder({
         </div>
       </div>
 
-      {/* AMARON-STYLE HORIZONTAL CASCADE SELECTOR BAR */}
+      {/* HORIZONTAL CASCADE SELECTOR BAR */}
       <div className="bg-slate-50 border-b border-slate-200 p-5 md:p-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
           {/* 1. Make / Brand */}
@@ -959,7 +959,7 @@ export default function VehicleFinder({
         </div>
       </div>
 
-      {/* MAIN INTERACTIVE STAGE: Visual Selector OR Verified Amaron Result Card */}
+      {/* MAIN INTERACTIVE STAGE: Visual Selector OR Verified OEM Result Card */}
       <div ref={resultsRef} className="p-6 md:p-8 flex-1 bg-white">
         <AnimatePresence mode="wait">
           {/* VISUAL BRAND / MODEL PICKER WHEN NO RESULT YET */}
@@ -1068,7 +1068,7 @@ export default function VehicleFinder({
             </motion.div>
           )}
 
-          {/* VERIFIED AMARON-GRADE MATCH RESULT */}
+          {/* VERIFIED OEM MATCH RESULT */}
           {showResults && recommendedProduct && pricing && warrantyInfo && (
             <motion.div
               key={`result-${recommendedProduct.id}`}
@@ -1104,7 +1104,7 @@ export default function VehicleFinder({
                 </div>
               </div>
 
-              {/* AMARON TIER COMPARISON CARDS (When multiple warranty tiers exist: 48M / 18M / 12M) */}
+              {/* WARRANTY TIER COMPARISON CARDS (When multiple warranty tiers exist: 48M / 18M / 12M) */}
               {warrantyVariants.length > 1 && (
                 <div>
                   <div className="text-[11px] font-black uppercase tracking-widest text-slate-500 mb-2.5 flex items-center gap-1.5">
@@ -1214,7 +1214,7 @@ export default function VehicleFinder({
                     </div>
                   </div>
 
-                  {/* 6-Cell Technical Specification Matrix (Amaron Standard) */}
+                  {/* 6-Cell Technical Specification Matrix */}
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 mb-5">
                     <div className="bg-white p-2.5 rounded-xl border border-slate-200">
                       <span className="text-[10px] text-slate-400 uppercase font-bold flex items-center gap-1">
@@ -1266,7 +1266,7 @@ export default function VehicleFinder({
                     </div>
                   </div>
 
-                  {/* Pincode Serviceability Check (Amaron Standard) */}
+                  {/* Pincode Serviceability Check */}
                   <div className="bg-white border border-slate-200 rounded-2xl p-3 mb-5 flex flex-col sm:flex-row sm:items-center gap-2.5">
                     <div className="flex items-center gap-2 text-xs font-bold text-slate-700 shrink-0">
                       <MapPin size={15} className="text-[#00843D]" />
@@ -1426,7 +1426,7 @@ export default function VehicleFinder({
           )}
         </AnimatePresence>
 
-        {/* AMARON-STYLE LEAD CAPTURE / CALLBACK PANEL */}
+        {/* LEAD CAPTURE / CALLBACK PANEL */}
         <AnimatePresence>
           {showCallbackForm && (
             <motion.div

@@ -5,7 +5,7 @@ import { ShieldCheck, Zap, CheckCircle2, Truck } from "lucide-react";
 export const metadata: Metadata = {
   title: "Find the Right Battery for Your Vehicle | Goodwin Batteries",
   description:
-    "Amaron-grade OEM Battery Finder by Goodwin Batteries. Match your Motorcycle, Scooter, Inverter, UPS, or Agro Sprayer in seconds with live INR pricing, warranty comparison, and instant buy.",
+    "OEM-grade Battery Finder by Goodwin Batteries. Match your Motorcycle, Scooter, Inverter, UPS, or Agro Sprayer in seconds with live INR pricing, warranty comparison, and instant buy.",
 };
 
 export default async function FindYourBatteryPage({

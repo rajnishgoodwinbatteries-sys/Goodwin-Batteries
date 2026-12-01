@@ -16,7 +16,7 @@ export default async function ProductsPage({
 
   return (
     <div className="flex flex-col w-full min-h-screen bg-white text-slate-900">
-      {/* Automotive Tech Header (Amaron & Exide Care Benchmark) */}
+      {/* Automotive Tech Header */}
       <section className="bg-gradient-to-b from-slate-50 via-white to-slate-50 py-16 md:py-20 border-b border-slate-200 relative overflow-hidden">
         <div className="absolute right-0 top-0 w-1/3 h-full bg-emerald-500/10 blur-[100px] pointer-events-none" />
         <div className="container relative z-10">

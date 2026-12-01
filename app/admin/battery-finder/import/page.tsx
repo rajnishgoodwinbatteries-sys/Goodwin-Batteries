@@ -41,7 +41,7 @@ export default function ImportPage() {
       <div className="flex justify-between items-center mb-6">
         <div>
           <h2 className="text-2xl font-bold text-foreground">Import Reference Data</h2>
-          <p className="text-muted-foreground">Upload CSV containing vehicle fitment reference data (e.g., Amaron reference charts).</p>
+          <p className="text-muted-foreground">Upload CSV containing vehicle fitment reference data (OEM vehicle fitment charts).</p>
         </div>
       </div>
 

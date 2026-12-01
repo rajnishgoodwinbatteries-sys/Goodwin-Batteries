@@ -8,7 +8,7 @@ function generateSlug(text: string) {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
 }
 
-function normalizeAmaronBattery(batteryName: string): string {
+function normalizeOemBattery(batteryName: string): string {
   if (batteryName.includes("APBTZ5L")) return "prod-gw-tz5lb";
   if (batteryName.includes("APBTZ4L")) return "prod-gw-tz4lb";
   if (batteryName.includes("APB5L-B") || batteryName.includes("APB5L-B")) return "prod-gw-xl5lb";
@@ -37,7 +37,7 @@ function parseModelVariant(modelString: string) {
   return { baseModel, variant, emissionStandard };
 }
 
-export default function ImportAmaronPage() {
+export default function ImportOemPage() {
   const [jsonContent, setJsonContent] = useState("");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<any>(null);
@@ -157,7 +157,7 @@ export default function ImportAmaronPage() {
         }
 
         const batteryString = record.recommended_batteries.join(" | ");
-        const goodwinProductId = normalizeAmaronBattery(batteryString);
+        const goodwinProductId = normalizeOemBattery(batteryString);
 
         if (!goodwinProductId) {
           addLog(`Could not map battery: ${batteryString} for ${baseModel} ${variant}`);
@@ -178,7 +178,7 @@ export default function ImportAmaronPage() {
             model_id: modelId,
             variant_id: variantId,
             goodwin_product_id: goodwinProductId || null,
-            source_brand: 'Amaron',
+            source_brand: 'OEM Reference',
             source_product_reference: batteryString,
             source_url: record.url,
             source_type: 'website_scrape',
@@ -218,7 +218,7 @@ export default function ImportAmaronPage() {
     <div className="p-6">
       <div className="flex justify-between items-center mb-6">
         <div>
-          <h2 className="text-2xl font-bold text-foreground">Import Amaron JSON</h2>
+          <h2 className="text-2xl font-bold text-foreground">Import OEM Reference JSON</h2>
           <p className="text-muted-foreground">Paste the JSON from the scraper to import directly.</p>
         </div>
       </div>

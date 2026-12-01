@@ -17,7 +17,7 @@ export default function BatteryFinderAdminLayout({ children }: { children: React
     { name: "Fitments", href: "/admin/battery-finder/compatibility", exact: false, icon: <LinkIcon size={16} /> },
     { name: "Unmatched", href: "/admin/battery-finder/unmatched", exact: false, icon: <Tag size={16} /> },
     { name: "Import", href: "/admin/battery-finder/import", exact: false, icon: <Box size={16} /> },
-    { name: "Import Amaron", href: "/admin/battery-finder/import-amaron", exact: false, icon: <Box size={16} /> },
+    { name: "Import OEM JSON", href: "/admin/battery-finder/import-oem", exact: false, icon: <Box size={16} /> },
     { name: "Leads", href: "/admin/battery-finder/leads", exact: false, icon: <Users size={16} /> },
   ];
 
