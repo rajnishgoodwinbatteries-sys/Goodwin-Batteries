@@ -14,10 +14,10 @@ export default function BatteryFinderAdminLayout({ children }: { children: React
     { name: "Brands", href: "/admin/battery-finder/brands", exact: false, icon: <Tag size={16} /> },
     { name: "Models", href: "/admin/battery-finder/models", exact: false, icon: <Car size={16} /> },
     { name: "Variants", href: "/admin/battery-finder/variants", exact: false, icon: <Hash size={16} /> },
-    { name: "Fuels", href: "/admin/battery-finder/fuels", exact: false, icon: <Tag size={16} /> },
-    { name: "Years", href: "/admin/battery-finder/years", exact: false, icon: <Hash size={16} /> },
     { name: "Fitments", href: "/admin/battery-finder/compatibility", exact: false, icon: <LinkIcon size={16} /> },
+    { name: "Unmatched", href: "/admin/battery-finder/unmatched", exact: false, icon: <Tag size={16} /> },
     { name: "Import", href: "/admin/battery-finder/import", exact: false, icon: <Box size={16} /> },
+    { name: "Import Amaron", href: "/admin/battery-finder/import-amaron", exact: false, icon: <Box size={16} /> },
     { name: "Leads", href: "/admin/battery-finder/leads", exact: false, icon: <Users size={16} /> },
   ];
 

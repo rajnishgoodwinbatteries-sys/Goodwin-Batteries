@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { 
   ChevronRight, ShieldCheck, Zap, Cog, ArrowRight, MapPin, 
   CheckCircle2, BatteryCharging, Search, Sparkles, Award, 
@@ -12,8 +14,13 @@ import {
 } from "lucide-react";
 import VehicleFinder from "@/components/vehicle-finder/VehicleFinder";
 import QuickEnquiryForm from "@/components/forms/QuickEnquiryForm";
+import ScrollBatteryShowcase from "@/components/animations/ScrollBatteryShowcase";
+import TiltCard3D from "@/components/animations/TiltCard3D";
+import AnimatedCounter from "@/components/animations/AnimatedCounter";
 import Image from "next/image";
 import { GlobalSettings } from "@/components/GlobalSettingsProvider";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function HomePageClient({ 
   applications = [], 
@@ -25,10 +32,53 @@ export default function HomePageClient({
   settings: GlobalSettings | null; 
 }) {
   const router = useRouter();
+  const pageRef = useRef<HTMLDivElement>(null);
   const [activeTab, setActiveTab] = useState<"finder" | "warranty" | "dealer">("finder");
   const [quickSerial, setQuickSerial] = useState("");
   const [quickCity, setQuickCity] = useState("");
   const [selectedSeries, setSelectedSeries] = useState("all");
+
+  useEffect(() => {
+    const container = pageRef.current;
+    if (!container) return;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>(".gsap-reveal").forEach((el) => {
+        gsap.from(el, {
+          y: 36,
+          opacity: 0,
+          duration: 0.75,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 86%",
+            once: true,
+          },
+        });
+      });
+
+      gsap.utils.toArray<HTMLElement>(".gsap-stagger-grid").forEach((grid) => {
+        const cards = grid.querySelectorAll(":scope > *");
+        if (!cards.length) return;
+        gsap.from(cards, {
+          y: 30,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.09,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: grid,
+            start: "top 85%",
+            once: true,
+          },
+        });
+      });
+    }, container);
+
+    return () => ctx.revert();
+  }, []);
 
   // Get top featured products
   const featuredProducts = products.filter(p => p.is_featured).length > 0 
@@ -40,7 +90,7 @@ export default function HomePageClient({
     : products.filter(p => p.category === selectedSeries || p.series === selectedSeries).slice(0, 4);
 
   return (
-    <div className="flex flex-col w-full bg-white text-slate-900 overflow-hidden font-sans">
+    <div ref={pageRef} className="flex flex-col w-full bg-white text-slate-900 overflow-hidden font-sans">
       
       {/* 1. HERO SECTION (Amaron & Exide Benchmark: Clean, Energetic Light Automotive Tech) */}
       <section className="relative w-full min-h-[88vh] flex flex-col justify-center pt-24 pb-16 overflow-hidden bg-radial-hero bg-grid-pattern">
@@ -242,15 +292,15 @@ export default function HomePageClient({
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5 mb-6">
                   {[
-                    { name: "Motorcycle / Bike", icon: "🏍️", type: "two-wheelers", count: "VRLA AGM" },
-                    { name: "Car / Hatchback / SUV", icon: "🚗", type: "passenger-vehicles", count: "High CCA" },
-                    { name: "Truck & Commercial", icon: "🚚", type: "commercial-vehicles", count: "Extreme Duty" },
-                    { name: "Tractor / Farm", icon: "🚜", type: "tractors", count: "Shock Proof" },
-                    { name: "Inverter / Solar", icon: "⚡", type: "inverter-batteries", count: "Deep Cycle" },
+                    { name: "Motorcycle / Bike", icon: "🏍️", type: "motorcycle", count: "491+ Models" },
+                    { name: "Scooter / Gearless", icon: "🛵", type: "scooter", count: "66+ Models" },
+                    { name: "Inverter & Solar", icon: "⚡", type: "inverter", count: "150Ah-250Ah" },
+                    { name: "UPS & Agro Sprayer", icon: "🔋", type: "ups", count: "VRLA & Lithium" },
+                    { name: "All Fitments", icon: "🔍", type: "", count: "575+ Verified" },
                   ].map((v) => (
                     <Link
                       key={v.name}
-                      href={`/battery-finder`}
+                      href={v.type ? `/battery-finder?type=${v.type}` : `/battery-finder`}
                       className="bg-slate-50 hover:bg-emerald-50/50 border border-slate-200 hover:border-[#00843D] p-4 rounded-2xl flex flex-col items-center justify-center text-center transition-all group hover:-translate-y-1 shadow-xs hover:shadow-md"
                     >
                       <span className="text-3xl mb-2 group-hover:scale-110 transition-transform">{v.icon}</span>
@@ -266,15 +316,15 @@ export default function HomePageClient({
                       <Search size={20} />
                     </div>
                     <div>
-                      <div className="text-sm font-bold text-slate-900">Know your vehicle model or registration?</div>
-                      <div className="text-xs text-slate-500">Access our comprehensive 400+ vehicle fitment directory.</div>
+                      <div className="text-sm font-bold text-slate-900">Know your vehicle model or battery code?</div>
+                      <div className="text-xs text-slate-500">Access our Amaron-grade 575+ OEM vehicle &amp; inverter fitment directory.</div>
                     </div>
                   </div>
                   <Link
                     href="/battery-finder"
                     className="w-full sm:w-auto bg-[#00843D] hover:bg-[#006830] text-white px-6 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-colors text-center shadow-xs"
                   >
-                    Open Complete Vehicle Finder &rarr;
+                    Open Instant Match Finder &rarr;
                   </Link>
                 </div>
               </div>
@@ -380,7 +430,7 @@ export default function HomePageClient({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="gsap-stagger-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {/* Card 1: Two Wheeler (Tata Green & GS Yuasa focus) */}
             <div className="bg-slate-50/70 border border-slate-200 hover:border-[#00843D] rounded-3xl p-6 transition-all group hover:-translate-y-1.5 flex flex-col justify-between shadow-xs hover:shadow-xl hover:bg-white">
               <div>
@@ -488,8 +538,11 @@ export default function HomePageClient({
         </div>
       </section>
 
-      {/* 4. INSIDE THE POWER: ENGINEERING ARCHITECTURE (Luminous & VARTA Benchmark) */}
-      <section className="py-20 bg-slate-50 border-y border-slate-200 relative">
+      {/* 4A. SCROLL-DRIVEN 3D BATTERY SHOWCASE (GSAP ScrollTrigger + Framer Motion) */}
+      <ScrollBatteryShowcase />
+
+      {/* 4B. INSIDE THE POWER: ENGINEERING ARCHITECTURE (Luminous & VARTA Benchmark) */}
+      <section className="gsap-reveal py-20 bg-slate-50 border-y border-slate-200 relative">
         <div className="container">
           <div className="flex flex-col lg:flex-row items-center gap-16">
             
@@ -606,11 +659,11 @@ export default function HomePageClient({
           </div>
 
           {/* Product Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="gsap-stagger-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {seriesFilter.map((product) => (
+              <TiltCard3D key={product.id} maxTilt={7}>
               <div 
-                key={product.id} 
-                className="bg-white border border-slate-200 rounded-3xl overflow-hidden hover:border-[#00843D] transition-all flex flex-col group shadow-sm hover:shadow-xl hover:-translate-y-1.5"
+                className="h-full bg-white border border-slate-200 rounded-3xl overflow-hidden hover:border-[#00843D] transition-all flex flex-col group shadow-sm hover:shadow-xl"
               >
                 {/* Visual Area */}
                 <div className="relative h-56 p-6 flex items-center justify-center bg-slate-50 border-b border-slate-100 overflow-hidden">
@@ -662,15 +715,16 @@ export default function HomePageClient({
                   </div>
                 </div>
               </div>
+              </TiltCard3D>
             ))}
           </div>
         </div>
       </section>
 
       {/* 6. COMPLETE VEHICLE FINDER EMBED (Amaron & VARTA Benchmark) */}
-      <section className="py-20 bg-slate-50 relative">
+      <section id="battery-finder" className="gsap-reveal py-20 bg-slate-50 relative">
         <div className="container">
-          <div className="text-center max-w-3xl mx-auto mb-14">
+          <div className="text-center max-w-3xl mx-auto mb-12">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#00843D] text-xs font-black tracking-widest uppercase mb-3">
               Precision Matching Engine
             </div>
@@ -678,11 +732,11 @@ export default function HomePageClient({
               FIND YOUR EXACT VEHICLE MATCH
             </h2>
             <p className="text-slate-600 text-base">
-              Select your vehicle make, model, fuel type, and year to receive verified battery recommendations with instant dealer lookup.
+              Select your vehicle make, model, or inverter backup requirement to compare warranty tiers, live INR prices, and instant dealer lookup.
             </p>
           </div>
 
-          <div className="max-w-4xl mx-auto bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xl">
+          <div className="max-w-6xl mx-auto">
             <VehicleFinder />
           </div>
         </div>
@@ -762,7 +816,7 @@ export default function HomePageClient({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="gsap-stagger-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             
             {/* Card 1: Upcoming Innovations */}
             <div className="bg-slate-50 border border-slate-200 hover:border-[#00843D] rounded-3xl p-6 transition-all group hover:-translate-y-1.5 flex flex-col justify-between shadow-xs hover:shadow-xl hover:bg-white">
@@ -865,23 +919,31 @@ export default function HomePageClient({
       </section>
 
       {/* 9. TRUST COUNTERS & FINAL CTA */}
-      <section className="py-20 bg-slate-50 border-t border-slate-200 text-center">
+      <section className="gsap-reveal py-20 bg-slate-50 border-t border-slate-200 text-center">
         <div className="container max-w-4xl">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
             <div>
-              <div className="text-3xl sm:text-4xl font-black text-slate-900 mb-1">500+</div>
+              <div className="text-3xl sm:text-4xl font-black text-slate-900 mb-1">
+                <AnimatedCounter target={500} suffix="+" />
+              </div>
               <div className="text-xs text-slate-500 uppercase tracking-wider font-bold">Authorized Retailers</div>
             </div>
             <div>
-              <div className="text-3xl sm:text-4xl font-black text-[#00843D] mb-1">99.8%</div>
+              <div className="text-3xl sm:text-4xl font-black text-[#00843D] mb-1">
+                <AnimatedCounter target={99.8} decimals={1} suffix="%" />
+              </div>
               <div className="text-xs text-slate-500 uppercase tracking-wider font-bold">First Start Reliability</div>
             </div>
             <div>
-              <div className="text-3xl sm:text-4xl font-black text-amber-600 mb-1">60M</div>
+              <div className="text-3xl sm:text-4xl font-black text-amber-600 mb-1">
+                <AnimatedCounter target={72} suffix="M" />
+              </div>
               <div className="text-xs text-slate-500 uppercase tracking-wider font-bold">Max Warranty Available</div>
             </div>
             <div>
-              <div className="text-3xl sm:text-4xl font-black text-blue-600 mb-1">100%</div>
+              <div className="text-3xl sm:text-4xl font-black text-blue-600 mb-1">
+                <AnimatedCounter target={100} suffix="%" />
+              </div>
               <div className="text-xs text-slate-500 uppercase tracking-wider font-bold">Made in India</div>
             </div>
           </div>
