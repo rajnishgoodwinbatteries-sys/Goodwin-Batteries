@@ -83,14 +83,20 @@ function CustomerLoginForm() {
       setStep("otp");
       setResendTimer(30);
       setCanResend(false);
-      setSuccessMsg(`OTP sent to +91 ${clean}`);
+      setSuccessMsg(
+        data.deliveryMode === "sms"
+          ? `OTP sent via SMS to +91 ${clean}`
+          : `Instant verification code generated for +91 ${clean}`
+      );
       if (data.challengeToken) {
         setChallengeToken(data.challengeToken);
       }
 
-      // Display the received OTP alert on screen
+      // Display the verification code on screen if SMS gateway is not configured yet
       if (data.deliveredOtp) {
         setReceivedOtpNotice(data.deliveredOtp);
+      } else {
+        setReceivedOtpNotice(null);
       }
 
       setTimeout(() => {
@@ -122,12 +128,18 @@ function CustomerLoginForm() {
         setResendTimer(30);
         setCanResend(false);
         setOtp(["", "", "", "", "", ""]);
-        setSuccessMsg(`New OTP sent to +91 ${clean}`);
+        setSuccessMsg(
+          data.deliveryMode === "sms"
+            ? `New OTP sent via SMS to +91 ${clean}`
+            : `New instant verification code ready for +91 ${clean}`
+        );
         if (data.challengeToken) {
           setChallengeToken(data.challengeToken);
         }
         if (data.deliveredOtp) {
           setReceivedOtpNotice(data.deliveredOtp);
+        } else {
+          setReceivedOtpNotice(null);
         }
         otpInputsRef.current[0]?.focus();
       } else {
@@ -260,11 +272,11 @@ function CustomerLoginForm() {
             </div>
           )}
 
-          {/* Live SMS Verification Alert */}
+          {/* Instant Verification Alert (shown when SMS gateway is not configured yet) */}
           {step === "otp" && receivedOtpNotice && (
             <div className="mb-6 p-4 bg-emerald-50/90 border-2 border-emerald-500 rounded-2xl shadow-sm text-center animate-in slide-in-from-top-3 duration-300">
               <div className="flex items-center justify-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#00843D] mb-1">
-                <MessageSquare size={14} /> SMS Verification Code Sent
+                <MessageSquare size={14} /> Instant Verification Code
               </div>
               <p className="text-xs text-slate-600 mb-2">
                 Your one-time password for Goodwin Batteries:
@@ -272,8 +284,27 @@ function CustomerLoginForm() {
               <div className="inline-block px-4 py-2 bg-white border border-emerald-300 rounded-xl text-2xl font-black tracking-[0.25em] text-slate-900 shadow-inner">
                 {receivedOtpNotice}
               </div>
+              <div className="mt-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const digits = receivedOtpNotice.slice(0, 6).split("");
+                    setOtp([
+                      digits[0] || "",
+                      digits[1] || "",
+                      digits[2] || "",
+                      digits[3] || "",
+                      digits[4] || "",
+                      digits[5] || "",
+                    ]);
+                  }}
+                  className="px-4 py-1.5 rounded-lg bg-[#00843D] hover:bg-[#006830] text-white text-[11px] font-black uppercase tracking-wider transition-colors cursor-pointer"
+                >
+                  Auto-Fill OTP Code
+                </button>
+              </div>
               <p className="text-[11px] text-slate-500 mt-2 font-medium">
-                (Valid for 5 minutes. Enter this 6-digit code below to log in)
+                Valid for 5 minutes. Tap Auto-Fill or enter the 6 digits below.
               </p>
             </div>
           )}
