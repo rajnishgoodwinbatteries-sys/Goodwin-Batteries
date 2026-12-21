@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Outfit, Geist } from "next/font/google";
+import { Inter, Outfit, JetBrains_Mono } from "next/font/google";
 import ClientLayoutWrapper from "@/components/layout/ClientLayoutWrapper";
 import { getGlobalSettings } from "@/lib/data";
 import { GlobalSettingsProvider } from "@/components/GlobalSettingsProvider";
@@ -7,16 +7,22 @@ import { GOODWIN_CONFIG } from "@/config/goodwin";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
-
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const outfit = Outfit({
   variable: "--font-outfit",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -50,7 +56,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={cn("h-full", "antialiased", inter.variable, outfit.variable, "font-sans", geist.variable)}
+      className={cn("h-full", "antialiased", inter.variable, outfit.variable, jetbrainsMono.variable, "font-sans")}
     >
       <body className="min-h-full flex flex-col font-sans text-foreground bg-background">
         <GlobalSettingsProvider settings={settings}>

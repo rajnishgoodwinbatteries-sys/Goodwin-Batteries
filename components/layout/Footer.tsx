@@ -2,48 +2,67 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { MapPin, Phone, Mail, ArrowRight, ShieldCheck, Zap, Award } from "lucide-react";
+import { MapPin, Phone, Mail, ArrowRight, ShieldCheck, Zap, Award, Globe2 } from "lucide-react";
 import { useGlobalSettings } from "@/components/GlobalSettingsProvider";
 
 export default function Footer() {
   const settings = useGlobalSettings();
 
   return (
-    <footer className="bg-slate-100/90 text-slate-700 pt-16 pb-10 border-t border-slate-200 relative overflow-hidden">
-      {/* Top Helpline Banner */}
-      <div className="container relative z-10 mb-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+    <footer className="bg-[#0B1215] text-slate-300 pt-16 pb-10 border-t border-white/10 relative overflow-hidden">
+      {/* Subtle Top Emerald Accent Line */}
+      <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#00A84F] to-transparent opacity-80" />
+      <div className="absolute -top-32 right-1/4 w-96 h-96 bg-[#00843D]/12 rounded-full blur-[120px] pointer-events-none" />
+
+      {/* Top Precision Helpline & Action Strip */}
+      <div className="container relative z-10 mb-14">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-6 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#00843D] shrink-0">
-              <Phone size={22} />
+            <div className="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0">
+              <Phone size={20} />
             </div>
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Toll-Free Customer Care</p>
-              <a href="tel:9220404411" className="text-base font-black text-slate-900 hover:text-[#00843D] transition-colors">
+              <p className="text-[10px] font-mono uppercase tracking-widest text-slate-400">
+                Toll-Free Customer Care
+              </p>
+              <a
+                href="tel:9220404411"
+                className="text-lg font-mono font-bold text-white hover:text-emerald-400 transition-colors"
+              >
                 92204 04411
               </a>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 border-t md:border-t-0 md:border-l border-slate-100 pt-4 md:pt-0 md:pl-6">
-            <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-600 shrink-0">
-              <Zap size={22} />
+          <div className="flex items-center gap-4 border-t md:border-t-0 md:border-l border-white/10 pt-4 md:pt-0 md:pl-6">
+            <div className="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-[#F5B800] shrink-0">
+              <Zap size={20} />
             </div>
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Dealership & Distributorship</p>
-              <a href="tel:9667724411" className="text-base font-black text-slate-900 hover:text-amber-600 transition-colors">
+              <p className="text-[10px] font-mono uppercase tracking-widest text-slate-400">
+                Dealership &amp; Distributorship
+              </p>
+              <a
+                href="tel:9667724411"
+                className="text-lg font-mono font-bold text-white hover:text-[#F5B800] transition-colors"
+              >
                 96677 24411
               </a>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 border-t md:border-t-0 md:border-l border-slate-100 pt-4 md:pt-0 md:pl-6">
-            <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#00843D] shrink-0">
-              <ShieldCheck size={22} />
+          <div className="flex items-center gap-4 border-t md:border-t-0 md:border-l border-white/10 pt-4 md:pt-0 md:pl-6">
+            <div className="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0">
+              <ShieldCheck size={20} />
             </div>
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Instant Digital Warranty</p>
-              <Link href="/warranty" className="text-sm font-black text-[#00843D] hover:text-[#006830] transition-colors flex items-center gap-1">
+              <p className="text-[10px] font-mono uppercase tracking-widest text-slate-400">
+                Digital QR Warranty
+              </p>
+              <Link
+                href="/warranty"
+                className="text-sm font-bold text-emerald-400 hover:text-emerald-300 transition-colors inline-flex items-center gap-1.5 mt-0.5"
+              >
                 Verify Serial Number <ArrowRight size={14} />
               </Link>
             </div>
@@ -51,34 +70,37 @@ export default function Footer() {
         </div>
       </div>
 
+      {/* Main Footer Columns */}
       <div className="container relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-16">
-          
-          {/* Brand Info (Original Logo directly on background, NO white box) */}
+          {/* Brand Column */}
           <div className="lg:col-span-4 flex flex-col gap-4">
-            <Link href="/" className="inline-flex items-center gap-3 self-start">
-              <Image 
-                src="/assets/logo/g-logo.png" 
-                alt="Goodwin" 
-                width={38} 
-                height={38} 
+            <Link
+              href="/"
+              className="inline-flex items-center gap-3 self-start bg-white/95 px-3.5 py-2 rounded-xl shadow-sm"
+            >
+              <Image
+                src="/assets/logo/g-logo.png"
+                alt="Goodwin"
+                width={32}
+                height={32}
                 className="object-contain"
               />
-              <Image 
-                src="/assets/logo/Goodwin.png" 
-                alt={settings?.company_name || "Goodwin Batteries"} 
-                width={145} 
-                height={46} 
+              <Image
+                src="/assets/logo/Goodwin.png"
+                alt={settings?.company_name || "Goodwin Batteries"}
+                width={126}
+                height={40}
                 className="object-contain"
               />
             </Link>
-            
-            <p className="text-xs font-black text-[#00843D] uppercase tracking-widest flex items-center gap-1.5 mt-1">
+
+            <p className="text-[11px] font-mono font-bold text-emerald-400 uppercase tracking-widest flex items-center gap-1.5 mt-1">
               <Award size={14} /> {settings?.tagline || "India's Everyday Power Choice"}
             </p>
 
-            <p className="text-xs leading-relaxed text-slate-600 max-w-sm">
-              Engineered with advanced calcium-tin radial alloy grids and high vibration resistance. Powering two-wheelers, cars, commercial fleets, and homes across India with guaranteed reliability.
+            <p className="text-xs leading-relaxed text-slate-400 max-w-sm">
+              Engineered to global OEM standards with pure calcium-tin radial alloy grids, 30G vibration protection, and tropicalized thermal endurance. Powering two-wheelers, cars, commercial fleets, and homes across India.
             </p>
 
             <div className="flex gap-2 mt-2">
@@ -87,14 +109,14 @@ export default function Footer() {
                 { name: "Instagram", code: "Ig", url: "https://instagram.com/goodwinbatteries" },
                 { name: "YouTube", code: "Yt", url: "https://youtube.com/@goodwinbatteries" },
                 { name: "Twitter/X", code: "X", url: "https://twitter.com/goodwinbattery" },
-                { name: "LinkedIn", code: "In", url: "https://linkedin.com/company/goodwinbatteries" }
+                { name: "LinkedIn", code: "In", url: "https://linkedin.com/company/goodwinbatteries" },
               ].map((s) => (
-                <a 
+                <a
                   key={s.name}
-                  href={s.url} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center hover:bg-[#00843D] hover:text-white hover:border-[#00843D] transition-all text-xs font-bold font-heading shadow-xs" 
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/10 text-slate-300 flex items-center justify-center hover:bg-[#00843D] hover:text-white hover:border-[#00843D] transition-all text-xs font-bold font-heading"
                   title={s.name}
                 >
                   {s.code}
@@ -103,107 +125,133 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Product Ranges */}
+          {/* Battery Categories */}
           <div className="lg:col-span-3">
-            <h4 className="text-slate-900 font-heading font-black mb-5 text-sm uppercase tracking-wider flex items-center gap-2">
-              <Zap size={14} className="text-[#00843D]" /> Battery Categories
+            <h4 className="text-white font-heading font-bold mb-5 text-xs uppercase tracking-widest flex items-center gap-2">
+              <Zap size={14} className="text-emerald-400" /> Battery Lineup
             </h4>
             <ul className="flex flex-col gap-3 text-xs font-medium">
-              <li>
-                <Link href="/products?category=two-wheeler" className="text-slate-600 hover:text-[#00843D] transition-colors flex items-center gap-2 group">
-                  <ArrowRight size={12} className="text-[#00843D] opacity-0 -ml-3 group-hover:opacity-100 group-hover:ml-0 transition-all"/>
-                  Two-Wheeler (VRLA AGM Pro)
-                </Link>
-              </li>
-              <li>
-                <Link href="/products?category=automotive" className="text-slate-600 hover:text-[#00843D] transition-colors flex items-center gap-2 group">
-                  <ArrowRight size={12} className="text-[#00843D] opacity-0 -ml-3 group-hover:opacity-100 group-hover:ml-0 transition-all"/>
-                  Car & SUV (High Cold Crank)
-                </Link>
-              </li>
-              <li>
-                <Link href="/products?category=commercial" className="text-slate-600 hover:text-[#00843D] transition-colors flex items-center gap-2 group">
-                  <ArrowRight size={12} className="text-[#00843D] opacity-0 -ml-3 group-hover:opacity-100 group-hover:ml-0 transition-all"/>
-                  Commercial & Tractor Fleets
-                </Link>
-              </li>
-              <li>
-                <Link href="/products?category=inverter" className="text-slate-600 hover:text-[#00843D] transition-colors flex items-center gap-2 group">
-                  <ArrowRight size={12} className="text-[#00843D] opacity-0 -ml-3 group-hover:opacity-100 group-hover:ml-0 transition-all"/>
-                  Tubular Inverter & Solar Power
-                </Link>
-              </li>
-              <li>
-                <Link href="/products?category=e-rickshaw" className="text-slate-600 hover:text-[#00843D] transition-colors flex items-center gap-2 group">
-                  <ArrowRight size={12} className="text-[#00843D] opacity-0 -ml-3 group-hover:opacity-100 group-hover:ml-0 transition-all"/>
-                  Electric Vehicle & E-Rickshaw
-                </Link>
-              </li>
-              <li>
-                <Link href="/upcoming-products" className="text-amber-700 font-bold hover:text-amber-800 transition-colors flex items-center gap-2 group pt-1">
-                  <ArrowRight size={12} className="text-amber-600 opacity-0 -ml-3 group-hover:opacity-100 group-hover:ml-0 transition-all"/>
-                  Upcoming R&D Pipeline <span className="text-[9px] bg-amber-400 text-slate-950 font-black px-1.5 py-0.2 rounded-full">New</span>
+              {[
+                { label: "Two-Wheeler (VRLA AGM Pro)", href: "/products?category=two-wheeler" },
+                { label: "Car & SUV (High Cold Crank)", href: "/products?category=automotive" },
+                { label: "Commercial & Tractor Fleets", href: "/products?category=commercial" },
+                { label: "Tubular Inverter & Solar Power", href: "/products?category=inverter" },
+                { label: "Electric Vehicle & E-Rickshaw", href: "/products?category=e-rickshaw" },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-slate-400 hover:text-emerald-400 transition-colors flex items-center gap-2 group"
+                  >
+                    <ArrowRight
+                      size={12}
+                      className="text-emerald-400 opacity-0 -ml-3 group-hover:opacity-100 group-hover:ml-0 transition-all"
+                    />
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+              <li className="pt-1">
+                <Link
+                  href="/upcoming-products"
+                  className="text-[#F5B800] font-bold hover:text-amber-300 transition-colors inline-flex items-center gap-2"
+                >
+                  Upcoming R&amp;D Pipeline
+                  <span className="text-[9px] font-mono bg-[#F5B800] text-[#0B1215] font-black px-1.5 py-0.5 rounded">
+                    NEW
+                  </span>
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Quick Tools & Support */}
+          {/* Explore & Tools */}
           <div className="lg:col-span-2">
-            <h4 className="text-slate-900 font-heading font-black mb-5 text-sm uppercase tracking-wider flex items-center gap-2">
-              <ShieldCheck size={14} className="text-[#00843D]" /> Explore & Tools
+            <h4 className="text-white font-heading font-bold mb-5 text-xs uppercase tracking-widest flex items-center gap-2">
+              <Globe2 size={14} className="text-emerald-400" /> Tools &amp; Ecosystem
             </h4>
-            <ul className="flex flex-col gap-3 text-xs font-medium">
-              <li><Link href="/account/login" className="text-[#00843D] font-bold hover:underline transition-colors flex items-center gap-2 group"><ArrowRight size={12} className="text-[#00843D] opacity-100 transition-all"/> Customer Login & Account</Link></li>
-              <li><Link href="/track-order" className="text-slate-600 hover:text-[#00843D] transition-colors flex items-center gap-2 group"><ArrowRight size={12} className="text-[#00843D] opacity-0 -ml-3 group-hover:opacity-100 group-hover:ml-0 transition-all"/> Track My Order</Link></li>
-              <li><Link href="/gallery" className="text-slate-600 hover:text-[#00843D] transition-colors flex items-center gap-2 group"><ArrowRight size={12} className="text-[#00843D] opacity-0 -ml-3 group-hover:opacity-100 group-hover:ml-0 transition-all"/> Manufacturing Gallery</Link></li>
-              <li><Link href="/blogs" className="text-slate-600 hover:text-[#00843D] transition-colors flex items-center gap-2 group"><ArrowRight size={12} className="text-[#00843D] opacity-0 -ml-3 group-hover:opacity-100 group-hover:ml-0 transition-all"/> Battery Care & Blogs</Link></li>
-              <li><Link href="/vision" className="text-slate-600 hover:text-[#00843D] transition-colors flex items-center gap-2 group"><ArrowRight size={12} className="text-[#00843D] opacity-0 -ml-3 group-hover:opacity-100 group-hover:ml-0 transition-all"/> Vision & Mission 2030</Link></li>
-              <li><Link href="/battery-finder" className="text-slate-600 hover:text-[#00843D] transition-colors flex items-center gap-2 group"><ArrowRight size={12} className="text-[#00843D] opacity-0 -ml-3 group-hover:opacity-100 group-hover:ml-0 transition-all"/> Vehicle Battery Finder</Link></li>
-              <li><Link href="/warranty" className="text-slate-600 hover:text-[#00843D] transition-colors flex items-center gap-2 group"><ArrowRight size={12} className="text-[#00843D] opacity-0 -ml-3 group-hover:opacity-100 group-hover:ml-0 transition-all"/> Instant Warranty Lookup</Link></li>
-              <li><Link href="/dealer-distributor" className="text-slate-600 hover:text-[#00843D] transition-colors flex items-center gap-2 group"><ArrowRight size={12} className="text-[#00843D] opacity-0 -ml-3 group-hover:opacity-100 group-hover:ml-0 transition-all"/> Become a Dealer</Link></li>
-              <li><Link href="/dealers" className="text-slate-600 hover:text-[#00843D] transition-colors flex items-center gap-2 group"><ArrowRight size={12} className="text-[#00843D] opacity-0 -ml-3 group-hover:opacity-100 group-hover:ml-0 transition-all"/> Dealer Locator</Link></li>
+            <ul className="flex flex-col gap-2.5 text-xs font-medium">
+              {[
+                { label: "Vehicle Battery Finder", href: "/battery-finder" },
+                { label: "Global Battery Directory", href: "/global-industry", highlight: true },
+                { label: "Instant Warranty Lookup", href: "/warranty" },
+                { label: "Customer Login & Orders", href: "/account/login" },
+                { label: "Track My Order", href: "/track-order" },
+                { label: "Manufacturing Gallery", href: "/gallery" },
+                { label: "Battery Care & Blogs", href: "/blogs" },
+                { label: "Vision & Mission 2030", href: "/vision" },
+                { label: "Dealer Locator", href: "/dealers" },
+                { label: "Become a Dealer", href: "/dealer-distributor" },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className={
+                      item.highlight
+                        ? "text-emerald-400 font-bold hover:text-emerald-300 transition-colors"
+                        : "text-slate-400 hover:text-white transition-colors"
+                    }
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Offices & Contact */}
           <div className="lg:col-span-3">
-            <h4 className="text-slate-900 font-heading font-black mb-5 text-sm uppercase tracking-wider">Offices & Plant</h4>
+            <h4 className="text-white font-heading font-bold mb-5 text-xs uppercase tracking-widest">
+              Offices &amp; Operations
+            </h4>
             <ul className="flex flex-col gap-4 text-xs">
               <li className="flex items-start gap-2.5">
-                <MapPin size={16} className="text-[#00843D] shrink-0 mt-0.5" />
-                <span className="text-slate-600 leading-relaxed">
-                  <strong className="text-slate-900">Head Office:</strong><br />
+                <MapPin size={15} className="text-emerald-400 shrink-0 mt-0.5" />
+                <span className="text-slate-400 leading-relaxed">
+                  <strong className="text-white">Head Office:</strong>
+                  <br />
                   Shop No. 51, Gokhale Market, Opp. Tis Hazari Court, Delhi – 110054
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <MapPin size={16} className="text-[#00843D] shrink-0 mt-0.5" />
-                <span className="text-slate-600 leading-relaxed">
-                  <strong className="text-slate-900">Corporate Office:</strong><br />
+                <MapPin size={15} className="text-emerald-400 shrink-0 mt-0.5" />
+                <span className="text-slate-400 leading-relaxed">
+                  <strong className="text-white">Corporate Office:</strong>
+                  <br />
                   202, 2nd Floor – Samiksh Landmark, Near Choithram Circle, A.B. Road, Indore – 452012
                 </span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail size={16} className="text-[#00843D] shrink-0" />
-                <span className="text-slate-600">
-                  <a href="mailto:sales@goodwinbatteries.com" className="hover:text-[#00843D] transition-colors">sales@goodwinbatteries.com</a>
-                </span>
+                <Mail size={15} className="text-emerald-400 shrink-0" />
+                <a
+                  href="mailto:sales@goodwinbatteries.com"
+                  className="text-slate-300 hover:text-emerald-400 transition-colors font-mono"
+                >
+                  sales@goodwinbatteries.com
+                </a>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-slate-200 flex flex-col md:flex-row items-center justify-between gap-4">
+        {/* Bottom Legal Bar */}
+        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-slate-500">
             &copy; {new Date().getFullYear()} {settings?.company_name || "Goodwin Batteries"}. All rights reserved. Registered Trademark.
           </p>
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs font-medium">
-            <Link href="/account/login" className="text-[#00843D] font-bold hover:underline transition-colors">Customer Login</Link>
-            <Link href="/privacy" className="text-slate-600 hover:text-[#00843D] transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="text-slate-600 hover:text-[#00843D] transition-colors">Terms of Use</Link>
-            <Link href="/admin/login" className="text-slate-600 hover:text-[#00843D] transition-colors">Admin Portal</Link>
+          <div className="flex flex-wrap items-center gap-5 text-xs font-medium">
+            <Link href="/account/login" className="text-emerald-400 font-bold hover:underline">
+              Customer Login
+            </Link>
+            <Link href="/privacy" className="text-slate-400 hover:text-white transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="text-slate-400 hover:text-white transition-colors">
+              Terms of Use
+            </Link>
+            <Link href="/admin/login" className="text-slate-400 hover:text-white transition-colors">
+              Admin Portal
+            </Link>
           </div>
         </div>
       </div>

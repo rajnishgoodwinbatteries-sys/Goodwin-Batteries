@@ -6,11 +6,31 @@ import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { 
-  ChevronRight, ShieldCheck, Zap, Cog, ArrowRight, MapPin, 
-  CheckCircle2, BatteryCharging, Search, Sparkles, Award, 
-  Flame, Gauge, RefreshCw, PhoneCall, ShieldAlert, Check,
-  Clock, Cpu, Shield, Layers, Wrench, BarChart3, HelpCircle
+import {
+  ChevronRight,
+  ShieldCheck,
+  Zap,
+  ArrowRight,
+  MapPin,
+  BatteryCharging,
+  Search,
+  Sparkles,
+  Award,
+  Flame,
+  PhoneCall,
+  Check,
+  Cpu,
+  Shield,
+  Layers,
+  Wrench,
+  Bike,
+  Car,
+  Truck,
+  Globe2,
+  Compass,
+  Factory,
+  BookOpen,
+  Battery,
 } from "lucide-react";
 import VehicleFinder from "@/components/vehicle-finder/VehicleFinder";
 import QuickEnquiryForm from "@/components/forms/QuickEnquiryForm";
@@ -19,17 +39,18 @@ import TiltCard3D from "@/components/animations/TiltCard3D";
 import AnimatedCounter from "@/components/animations/AnimatedCounter";
 import Image from "next/image";
 import { GlobalSettings } from "@/components/GlobalSettingsProvider";
+import { getProductPricing, formatINR } from "@/lib/pricing";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function HomePageClient({ 
-  applications = [], 
-  products = [], 
-  settings 
-}: { 
-  applications: any[]; 
-  products?: any[]; 
-  settings: GlobalSettings | null; 
+export default function HomePageClient({
+  applications = [],
+  products = [],
+  settings,
+}: {
+  applications: any[];
+  products?: any[];
+  settings: GlobalSettings | null;
 }) {
   const router = useRouter();
   const pageRef = useRef<HTMLDivElement>(null);
@@ -47,13 +68,13 @@ export default function HomePageClient({
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>(".gsap-reveal").forEach((el) => {
         gsap.from(el, {
-          y: 36,
+          y: 32,
           opacity: 0,
-          duration: 0.75,
+          duration: 0.7,
           ease: "power3.out",
           scrollTrigger: {
             trigger: el,
-            start: "top 86%",
+            start: "top 88%",
             once: true,
           },
         });
@@ -63,14 +84,14 @@ export default function HomePageClient({
         const cards = grid.querySelectorAll(":scope > *");
         if (!cards.length) return;
         gsap.from(cards, {
-          y: 30,
+          y: 26,
           opacity: 0,
-          duration: 0.65,
-          stagger: 0.09,
+          duration: 0.6,
+          stagger: 0.08,
           ease: "power2.out",
           scrollTrigger: {
             trigger: grid,
-            start: "top 85%",
+            start: "top 86%",
             once: true,
           },
         });
@@ -80,249 +101,240 @@ export default function HomePageClient({
     return () => ctx.revert();
   }, []);
 
-  // Get top featured products
-  const featuredProducts = products.filter(p => p.is_featured).length > 0 
-    ? products.filter(p => p.is_featured).slice(0, 4) 
-    : products.slice(0, 4);
+  const publishedProducts = products.filter((p) => p.is_published !== false);
 
-  const seriesFilter = selectedSeries === "all" 
-    ? featuredProducts 
-    : products.filter(p => p.category === selectedSeries || p.series === selectedSeries).slice(0, 4);
+  const featuredProducts =
+    publishedProducts.filter((p) => p.is_featured).length > 0
+      ? publishedProducts.filter((p) => p.is_featured).slice(0, 4)
+      : publishedProducts.slice(0, 4);
+
+  const filteredHomeProducts =
+    selectedSeries === "all"
+      ? featuredProducts
+      : publishedProducts
+          .filter((p) => {
+            const cat = (p.category || "").toLowerCase();
+            const ser = (p.series || "").toLowerCase();
+            return cat.includes(selectedSeries) || ser.includes(selectedSeries);
+          })
+          .slice(0, 4);
+
+  const displayProducts = filteredHomeProducts.length > 0 ? filteredHomeProducts : featuredProducts;
 
   return (
     <div ref={pageRef} className="flex flex-col w-full bg-white text-slate-900 overflow-hidden font-sans">
-      
-      {/* 1. HERO SECTION (Clean, Energetic Light Automotive Tech) */}
-      <section className="relative w-full min-h-[88vh] flex flex-col justify-center pt-24 pb-16 overflow-hidden bg-radial-hero bg-grid-pattern">
-        {/* Soft atmospheric energy blobs */}
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-10 left-10 w-80 h-80 bg-amber-500/10 rounded-full blur-[100px] pointer-events-none" />
-        
-        <div className="container relative z-20 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-8">
-          
-          {/* Left Text & Value Proposition */}
+      {/* 1. PRECISION INDUSTRIAL OEM HERO (Obsidian High-Contrast) */}
+      <section className="relative w-full min-h-[86vh] flex flex-col justify-center pt-16 pb-28 lg:pt-20 lg:pb-32 overflow-hidden bg-obsidian-hero bg-grid-pattern-dark text-white">
+        {/* Atmospheric Radial Energy Orbs */}
+        <div className="absolute top-16 right-[14%] w-[440px] h-[440px] bg-[#00A84F]/18 rounded-full blur-[130px] pointer-events-none" />
+        <div className="absolute bottom-12 left-[6%] w-80 h-80 bg-[#F5B800]/10 rounded-full blur-[110px] pointer-events-none" />
+
+        <div className="container relative z-20 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-10">
+          {/* Left Copy & Telemetry */}
           <motion.div
-            initial={{ opacity: 0, y: 25 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
+            transition={{ duration: 0.65, ease: "easeOut" }}
             className="flex flex-col items-start w-full lg:w-7/12 max-w-2xl"
           >
-            {/* Automotive Tag */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-50 shadow-xs mb-6">
-              <span className="w-2 h-2 rounded-full bg-[#00843D] animate-ping" />
-              <span className="text-[#00843D] text-xs font-black tracking-widest uppercase">
-                OEM Engineered • 100% Maintenance-Free
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 mb-6">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="text-emerald-300 text-[11px] font-mono font-bold tracking-widest uppercase">
+                OEM-Grade Calcium-Tin • 100% Maintenance-Free
               </span>
             </div>
-            
-            <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-black text-slate-900 leading-[1.08] tracking-tight mb-6 uppercase break-words">
+
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[68px] font-heading font-black text-white leading-[1.03] tracking-tight mb-6 uppercase">
               UNCOMPROMISING <br />
-              <span className="text-[#00843D]">POWER.</span> <br />
-              <span className="text-slate-900">RELENTLESS DRIVE.</span>
+              <span className="text-emerald-400">POWER.</span>{" "}
+              <span className="text-white">RELENTLESS DRIVE.</span>
             </h1>
-            
-            <p className="text-base sm:text-lg text-slate-600 mb-8 leading-relaxed max-w-xl font-normal">
-              Engineered for grueling Indian roads and extreme tropical heat. Goodwin Batteries deliver maximum cold-cranking amps, ultra-low self-discharge, and proven endurance for cars, motorcycles, and heavy fleets.
+
+            <p className="text-base sm:text-lg text-slate-300 mb-8 leading-relaxed max-w-xl">
+              Engineered to global JIS &amp; DIN standards for Indian roads and 55°C+ tropical heat. Maximum cold-cranking amps, 30G vibration armor, and paperless digital warranty for motorcycles, cars, fleets, and solar inverters.
             </p>
-            
-            {/* Hero CTAs */}
-            <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto mb-10">
-              <a 
-                href="#quick-assistant" 
-                className="bg-[#00843D] hover:bg-[#006830] text-white px-8 py-4 rounded-xl font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2.5 shadow-xl shadow-emerald-700/20 active:scale-[0.98]"
+
+            {/* Primary & Secondary CTAs */}
+            <div className="flex flex-col sm:flex-row gap-3.5 w-full sm:w-auto mb-10">
+              <a
+                href="#quick-assistant"
+                className="bg-[#00843D] hover:bg-[#00A84F] text-white px-8 py-4 rounded-xl font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2.5 shadow-xl shadow-emerald-950/60 active:scale-[0.98]"
               >
                 <BatteryCharging size={18} />
                 Find Battery For Vehicle
               </a>
-              <Link 
-                href="/products" 
-                className="bg-white hover:bg-slate-50 text-slate-800 px-8 py-4 rounded-xl font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 border border-slate-300 shadow-xs active:scale-[0.98]"
+              <Link
+                href="/products"
+                className="bg-white/[0.08] hover:bg-white/[0.14] text-white px-8 py-4 rounded-xl font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 border border-white/15 active:scale-[0.98]"
               >
-                Explore Catalogue
+                Explore 30+ Catalogue
                 <ChevronRight size={16} />
               </Link>
             </div>
 
-            {/* Micro Highlights Pill Bar */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 w-full border-t border-slate-200 pt-6">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-[#00843D] shrink-0">
-                  <Zap size={18} />
+            {/* Precision Telemetry Strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full border-t border-white/10 pt-6">
+              {[
+                { val: "550+", label: "Cold Cranking Amps", accent: "text-emerald-400" },
+                { val: "30G", label: "Vibration Armor", accent: "text-white" },
+                { val: "72M", label: "Max Warranty", accent: "text-[#F5B800]" },
+                { val: "500+", label: "Dealer Network", accent: "text-emerald-400" },
+              ].map((stat) => (
+                <div key={stat.label}>
+                  <div className={`text-xl sm:text-2xl font-mono font-black ${stat.accent}`}>
+                    {stat.val}
+                  </div>
+                  <div className="text-[11px] text-slate-400 font-medium leading-tight mt-0.5">
+                    {stat.label}
+                  </div>
                 </div>
-                <div>
-                  <div className="text-xs font-bold text-slate-900 leading-tight">High CCA</div>
-                  <div className="text-[11px] text-slate-500">Instant Start</div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 shrink-0">
-                  <ShieldCheck size={18} />
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-slate-900 leading-tight">Up to 60M</div>
-                  <div className="text-[11px] text-slate-500">Total Warranty</div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 shrink-0">
-                  <Award size={18} />
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-slate-900 leading-tight">Zero Leak</div>
-                  <div className="text-[11px] text-slate-500">AGM VRLA Tech</div>
-                </div>
-              </div>
+              ))}
             </div>
           </motion.div>
 
-          {/* Right 3D Visual with Floating Specs */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
+          {/* Right 3D Product Showcase Stage */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="w-full lg:w-5/12 relative h-[360px] sm:h-[460px] lg:h-[520px] flex items-center justify-center"
+            transition={{ duration: 0.75, delay: 0.15, ease: "easeOut" }}
+            className="w-full lg:w-5/12 relative h-[360px] sm:h-[450px] lg:h-[500px] flex items-center justify-center"
           >
-            {/* Concentric Energy Aura */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-emerald-500/10 via-emerald-500/5 to-transparent rounded-full blur-[70px]" />
-            <div className="absolute w-72 h-72 border border-emerald-500/20 rounded-full animate-spin [animation-duration:30s] pointer-events-none" />
-            
-            {/* Battery Image */}
-            <div className="relative w-full h-full max-w-md flex items-center justify-center z-10 drop-shadow-[0_20px_40px_rgba(0,132,61,0.18)]">
-              <Image 
-                src="/assets/products/goodwin-12vgw-tz5lb.png" 
-                alt="Goodwin High Performance Battery" 
-                fill 
-                className="object-contain" 
+            {/* Orbital Rings */}
+            <div className="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full border border-emerald-500/20 animate-spin [animation-duration:40s] pointer-events-none" />
+            <div className="absolute w-56 h-56 sm:w-72 sm:h-72 rounded-full border border-dashed border-white/15 animate-spin [animation-duration:28s] [animation-direction:reverse] pointer-events-none" />
+            <div className="absolute w-64 h-64 bg-[#00A84F]/25 rounded-full blur-[90px] pointer-events-none" />
+
+            {/* Product Image */}
+            <div className="relative w-full h-full max-w-md flex items-center justify-center z-10 drop-shadow-[0_28px_55px_rgba(0,168,79,0.28)]">
+              <Image
+                src="/assets/products/goodwin-12vgw-tz5lb.png"
+                alt="Goodwin High Performance Battery"
+                fill
+                className="object-contain"
                 priority
               />
             </div>
 
-            {/* Floating Spec Badge 1 (Top Left) */}
-            <motion.div 
-              animate={{ y: [0, -6, 0] }}
-              transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-              className="absolute top-3 sm:top-6 left-2 sm:left-4 z-20 bg-white/95 backdrop-blur-md px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl border border-slate-200 flex items-center gap-2 sm:gap-2.5 shadow-xl"
+            {/* Floating Telemetry Card 1 */}
+            <motion.div
+              animate={{ y: [0, -7, 0] }}
+              transition={{ repeat: Infinity, duration: 4.2, ease: "easeInOut" }}
+              className="absolute top-3 sm:top-6 left-1 sm:left-2 z-20 glass-dark px-3.5 py-2.5 rounded-2xl flex items-center gap-2.5 shadow-2xl"
             >
-              <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#00843D] shadow-[0_0_8px_#00843D]" />
+              <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34D399]" />
               <div>
-                <div className="text-[9px] sm:text-[10px] text-slate-500 uppercase font-black">Cranking Power</div>
-                <div className="text-[11px] sm:text-xs font-black text-slate-900">550+ Cold Amps</div>
+                <div className="text-[9px] font-mono text-slate-400 uppercase tracking-widest">
+                  Cranking Power
+                </div>
+                <div className="text-xs font-mono font-bold text-white">550+ Cold Amps</div>
               </div>
             </motion.div>
 
-            {/* Floating Spec Badge 2 (Bottom Right) */}
-            <motion.div 
-              animate={{ y: [0, 6, 0] }}
-              transition={{ repeat: Infinity, duration: 4.5, ease: "easeInOut" }}
-              className="absolute bottom-4 sm:bottom-8 right-2 sm:right-6 z-20 bg-white/95 backdrop-blur-md px-3 sm:px-4 py-2 sm:py-3 rounded-2xl border border-slate-200 flex items-center gap-2.5 sm:gap-3 shadow-xl"
+            {/* Floating Telemetry Card 2 */}
+            <motion.div
+              animate={{ y: [0, 7, 0] }}
+              transition={{ repeat: Infinity, duration: 4.8, ease: "easeInOut" }}
+              className="absolute bottom-4 sm:bottom-8 right-1 sm:right-2 z-20 glass-dark px-3.5 py-2.5 rounded-2xl flex items-center gap-2.5 shadow-2xl"
             >
-              <div className="p-1.5 sm:p-2 rounded-xl bg-amber-50 text-amber-600">
+              <div className="p-2 rounded-xl bg-amber-500/15 text-[#F5B800]">
                 <ShieldCheck size={16} />
               </div>
               <div>
-                <div className="text-[9px] sm:text-[10px] text-slate-500 uppercase font-black">Replacement Guarantee</div>
-                <div className="text-[11px] sm:text-xs font-black text-amber-600">Fast Dealer Swap</div>
+                <div className="text-[9px] font-mono text-slate-400 uppercase tracking-widest">
+                  Digital Warranty
+                </div>
+                <div className="text-xs font-bold text-[#F5B800]">Fast Dealer Swap</div>
               </div>
             </motion.div>
           </motion.div>
-
         </div>
       </section>
 
-      {/* 2. INTERACTIVE QUICK ASSISTANT */}
-      <section id="quick-assistant" className="py-12 bg-slate-50 border-y border-slate-200 relative z-30">
+      {/* 2. FLOATING INTERACTIVE COMMAND DOCK */}
+      <section id="quick-assistant" className="relative z-30 -mt-14 pb-16 bg-[#F6F8F7]">
         <div className="container">
-          <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-8 shadow-xl shadow-slate-200/50">
-            
+          <div className="bg-white border border-slate-200/90 rounded-3xl p-5 sm:p-8 shadow-2xl shadow-slate-900/10">
             {/* Tab Navigation */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-6">
               <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 w-full sm:w-auto">
-                <button
-                  onClick={() => setActiveTab("finder")}
-                  className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wider flex items-center gap-2 transition-all whitespace-nowrap shrink-0 ${
-                    activeTab === "finder" 
-                      ? "bg-[#00843D] text-white shadow-md shadow-emerald-700/20" 
-                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
-                  }`}
-                >
-                  <BatteryCharging size={16} />
-                  1. Find Battery by Vehicle
-                </button>
-
-                <button
-                  onClick={() => setActiveTab("warranty")}
-                  className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wider flex items-center gap-2 transition-all whitespace-nowrap shrink-0 ${
-                    activeTab === "warranty" 
-                      ? "bg-[#00843D] text-white shadow-md shadow-emerald-700/20" 
-                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
-                  }`}
-                >
-                  <ShieldCheck size={16} />
-                  2. Check Warranty Status
-                </button>
-
-                <button
-                  onClick={() => setActiveTab("dealer")}
-                  className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wider flex items-center gap-2 transition-all whitespace-nowrap shrink-0 ${
-                    activeTab === "dealer" 
-                      ? "bg-[#00843D] text-white shadow-md shadow-emerald-700/20" 
-                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
-                  }`}
-                >
-                  <MapPin size={16} />
-                  3. Locate Nearest Dealer
-                </button>
+                {[
+                  { id: "finder" as const, label: "1. Find Battery by Vehicle", icon: BatteryCharging },
+                  { id: "warranty" as const, label: "2. Check Warranty Status", icon: ShieldCheck },
+                  { id: "dealer" as const, label: "3. Locate Nearest Dealer", icon: MapPin },
+                ].map((tab) => {
+                  const Icon = tab.icon;
+                  const active = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                        active
+                          ? "bg-[#0B1215] text-white shadow-md"
+                          : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                      }`}
+                    >
+                      <Icon size={15} className={active ? "text-emerald-400" : "text-slate-400"} />
+                      {tab.label}
+                    </button>
+                  );
+                })}
               </div>
 
-              <div className="hidden lg:flex items-center gap-2 text-xs text-slate-500 font-medium shrink-0">
-                <Sparkles size={14} className="text-amber-500" />
-                <span>Verified Match in Seconds</span>
+              <div className="hidden lg:flex items-center gap-2 text-[11px] font-mono text-slate-500 shrink-0">
+                <Sparkles size={13} className="text-[#00843D]" />
+                <span>575+ Verified OEM Fitments</span>
               </div>
             </div>
 
-            {/* Tab 1: Vehicle Finder Shortcut */}
+            {/* Tab 1: Vehicle Finder */}
             {activeTab === "finder" && (
-              <div className="animate-in fade-in duration-300">
-                <div className="mb-4">
-                  <h3 className="text-lg font-bold text-slate-900">Select Vehicle Type</h3>
-                  <p className="text-xs text-slate-500">Click your vehicle to immediately match recommended Goodwin batteries:</p>
-                </div>
-
+              <div className="animate-in fade-in duration-200">
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5 mb-6">
                   {[
-                    { name: "Motorcycle / Bike", icon: "🏍️", type: "motorcycle", count: "491+ Models" },
-                    { name: "Scooter / Gearless", icon: "🛵", type: "scooter", count: "66+ Models" },
-                    { name: "Inverter & Solar", icon: "⚡", type: "inverter", count: "150Ah-250Ah" },
-                    { name: "UPS & Agro Sprayer", icon: "🔋", type: "ups", count: "VRLA & Lithium" },
-                    { name: "All Fitments", icon: "🔍", type: "", count: "575+ Verified" },
-                  ].map((v) => (
-                    <Link
-                      key={v.name}
-                      href={v.type ? `/battery-finder?type=${v.type}` : `/battery-finder`}
-                      className="bg-slate-50 hover:bg-emerald-50/50 border border-slate-200 hover:border-[#00843D] p-4 rounded-2xl flex flex-col items-center justify-center text-center transition-all group hover:-translate-y-1 shadow-xs hover:shadow-md"
-                    >
-                      <span className="text-3xl mb-2 group-hover:scale-110 transition-transform">{v.icon}</span>
-                      <span className="text-xs font-bold text-slate-900 group-hover:text-[#00843D] transition-colors mb-0.5">{v.name}</span>
-                      <span className="text-[10px] text-slate-500 font-medium">{v.count}</span>
-                    </Link>
-                  ))}
+                    { name: "Motorcycle / Bike", icon: Bike, type: "motorcycle", count: "491+ Models" },
+                    { name: "Scooter / Gearless", icon: Battery, type: "scooter", count: "66+ Models" },
+                    { name: "Car & Commercial", icon: Car, type: "car", count: "High CCA Range" },
+                    { name: "Inverter & Solar", icon: Zap, type: "inverter", count: "150Ah – 250Ah" },
+                    { name: "All Fitments", icon: Search, type: "", count: "575+ Verified" },
+                  ].map((v) => {
+                    const Icon = v.icon;
+                    return (
+                      <Link
+                        key={v.name}
+                        href={v.type ? `/battery-finder?type=${v.type}` : `/battery-finder`}
+                        className="bg-[#F6F8F7] hover:bg-emerald-50/60 border border-slate-200 hover:border-[#00843D] p-4 rounded-2xl flex flex-col items-center justify-center text-center transition-all group hover:-translate-y-0.5"
+                      >
+                        <div className="w-11 h-11 rounded-xl bg-white border border-slate-200 group-hover:border-[#00843D] group-hover:bg-[#00843D] text-slate-700 group-hover:text-white flex items-center justify-center mb-3 transition-colors shadow-2xs">
+                          <Icon size={20} />
+                        </div>
+                        <span className="text-xs font-heading font-bold text-slate-900 group-hover:text-[#00843D] transition-colors mb-0.5">
+                          {v.name}
+                        </span>
+                        <span className="text-[10px] font-mono text-slate-500">{v.count}</span>
+                      </Link>
+                    );
+                  })}
                 </div>
 
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-emerald-50/50 border border-emerald-100">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-[#F6F8F7] border border-slate-200/80">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#00843D]/10 text-[#00843D] flex items-center justify-center font-bold">
-                      <Search size={20} />
+                    <div className="w-10 h-10 rounded-xl bg-[#00843D]/10 text-[#00843D] flex items-center justify-center shrink-0">
+                      <Search size={19} />
                     </div>
                     <div>
-                      <div className="text-sm font-bold text-slate-900">Know your vehicle model or battery code?</div>
-                      <div className="text-xs text-slate-500">Access our precision 575+ OEM vehicle &amp; inverter fitment directory.</div>
+                      <div className="text-sm font-heading font-bold text-slate-900">
+                        Know your vehicle model or battery code?
+                      </div>
+                      <div className="text-xs text-slate-500">
+                        Search our OEM vehicle &amp; inverter fitment matrix for instant match &amp; live INR price.
+                      </div>
                     </div>
                   </div>
                   <Link
                     href="/battery-finder"
-                    className="w-full sm:w-auto bg-[#00843D] hover:bg-[#006830] text-white px-6 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-colors text-center shadow-xs"
+                    className="w-full sm:w-auto bg-[#00843D] hover:bg-[#00662F] text-white px-6 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-colors text-center shrink-0"
                   >
                     Open Instant Match Finder &rarr;
                   </Link>
@@ -330,15 +342,18 @@ export default function HomePageClient({
               </div>
             )}
 
-            {/* Tab 2: Quick Warranty Verification */}
+            {/* Tab 2: Warranty Verification */}
             {activeTab === "warranty" && (
-              <div className="animate-in fade-in duration-300 max-w-2xl py-2">
-                <h3 className="text-lg font-bold text-slate-900 mb-1">Check Battery Warranty Status</h3>
+              <div className="animate-in fade-in duration-200 max-w-2xl py-2">
+                <h3 className="text-lg font-heading font-bold text-slate-900 mb-1">
+                  Instant Digital Warranty Verification
+                </h3>
                 <p className="text-xs text-slate-500 mb-5">
-                  Enter the serial number stamped on your Goodwin battery or the QR sticker (e.g. <code>GW-TZ5LB-260924-00128</code>):
+                  Enter the serial number stamped on your Goodwin battery or QR sticker (e.g.{" "}
+                  <code className="font-mono bg-slate-100 px-1.5 py-0.5 rounded">GW-TZ5LB-260924-00128</code>):
                 </p>
 
-                <form 
+                <form
                   onSubmit={(e) => {
                     e.preventDefault();
                     if (quickSerial) {
@@ -352,34 +367,42 @@ export default function HomePageClient({
                     value={quickSerial}
                     onChange={(e) => setQuickSerial(e.target.value.toUpperCase())}
                     placeholder="Enter Serial Number..."
-                    className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 font-mono uppercase focus:bg-white focus:outline-none focus:border-[#00843D]"
+                    className="flex-1 bg-[#F6F8F7] border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 font-mono uppercase focus:bg-white focus:outline-none focus:border-[#00843D]"
                   />
                   <button
                     type="submit"
-                    className="bg-[#00843D] hover:bg-[#006830] text-white px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 shadow-xs"
+                    className="bg-[#00843D] hover:bg-[#00662F] text-white px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <ShieldCheck size={16} />
                     Verify Now
                   </button>
                 </form>
 
-                <div className="flex items-center gap-4 mt-4 text-[11px] text-slate-500">
-                  <span className="flex items-center gap-1"><Check size={12} className="text-[#00843D]" /> Instant expiry check</span>
-                  <span className="flex items-center gap-1"><Check size={12} className="text-[#00843D]" /> Authorized dealer verification</span>
-                  <span className="flex items-center gap-1"><Check size={12} className="text-[#00843D]" /> Hassle-free replacement</span>
+                <div className="flex flex-wrap items-center gap-4 mt-4 text-[11px] text-slate-500">
+                  <span className="flex items-center gap-1">
+                    <Check size={12} className="text-[#00843D]" /> Instant expiry lookup
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <Check size={12} className="text-[#00843D]" /> Authorized dealer authentication
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <Check size={12} className="text-[#00843D]" /> Paperless replacement
+                  </span>
                 </div>
               </div>
             )}
 
-            {/* Tab 3: Dealer Locator Shortcut */}
+            {/* Tab 3: Dealer Locator */}
             {activeTab === "dealer" && (
-              <div className="animate-in fade-in duration-300 max-w-2xl py-2">
-                <h3 className="text-lg font-bold text-slate-900 mb-1">Find Nearest Authorized Goodwin Dealer</h3>
+              <div className="animate-in fade-in duration-200 max-w-2xl py-2">
+                <h3 className="text-lg font-heading font-bold text-slate-900 mb-1">
+                  Find Nearest Authorized Goodwin Dealer
+                </h3>
                 <p className="text-xs text-slate-500 mb-5">
-                  Enter your city, district, or 6-digit pincode to locate certified sales and replacement partners:
+                  Enter your city, district, or 6-digit pincode to locate certified sales and warranty swap partners:
                 </p>
 
-                <form 
+                <form
                   onSubmit={(e) => {
                     e.preventDefault();
                     router.push(`/dealers?q=${encodeURIComponent(quickCity)}`);
@@ -391,11 +414,11 @@ export default function HomePageClient({
                     value={quickCity}
                     onChange={(e) => setQuickCity(e.target.value)}
                     placeholder="e.g. Delhi, Indore, Jaipur, 452012..."
-                    className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-[#00843D]"
+                    className="flex-1 bg-[#F6F8F7] border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-[#00843D]"
                   />
                   <button
                     type="submit"
-                    className="bg-[#00843D] hover:bg-[#006830] text-white px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 shadow-xs"
+                    className="bg-[#00843D] hover:bg-[#00662F] text-white px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <MapPin size={16} />
                     Search Stores
@@ -403,335 +426,397 @@ export default function HomePageClient({
                 </form>
 
                 <div className="mt-4 flex items-center justify-between text-xs text-slate-500">
-                  <span>Over <strong>500+ service points</strong> nationwide.</span>
+                  <span>
+                    Over <strong>500+ service points</strong> nationwide.
+                  </span>
                   <Link href="/dealer-distributor" className="text-[#00843D] font-bold hover:underline">
-                    Want to become a dealer? &rarr;
+                    Become a Dealer Partner &rarr;
                   </Link>
                 </div>
               </div>
             )}
-
           </div>
         </div>
       </section>
 
-      {/* 3. BATTERY APPLICATION DOMAINS (Tata Green & GS Yuasa Benchmark) */}
+      {/* 3. APPLICATION DOMAINS (Precision Industrial Bento) */}
       <section className="py-20 bg-white relative">
         <div className="container">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#00843D] text-xs font-black tracking-widest uppercase mb-3">
-              Comprehensive Coverage
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#00843D] text-[11px] font-mono font-bold tracking-widest uppercase mb-3">
+                Specialized Chemistries
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-heading font-black text-slate-900 uppercase tracking-tight leading-[1.06]">
+                ENGINEERED FOR EVERY LOAD PROFILE
+              </h2>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-heading font-black text-slate-900 uppercase tracking-tight mb-4">
-              POWER FOR EVERY APPLICATION
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              From high-vibration motorcycle demands to intense commercial logistics, Goodwin manufactures specialized chemistries optimized for each load profile.
+            <p className="text-slate-600 text-sm sm:text-base max-w-md leading-relaxed">
+              From high-vibration two-wheeler VRLA cells to deep-cycle solar tall tubular plates, each Goodwin line is tuned for its exact duty cycle.
             </p>
           </div>
 
           <div className="gsap-stagger-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {/* Card 1: Two Wheeler (Tata Green & GS Yuasa focus) */}
-            <div className="bg-slate-50/70 border border-slate-200 hover:border-[#00843D] rounded-3xl p-6 transition-all group hover:-translate-y-1.5 flex flex-col justify-between shadow-xs hover:shadow-xl hover:bg-white">
-              <div>
-                <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
-                  🏍️
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-[#00843D] transition-colors">
-                  Two-Wheeler Series
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed mb-4">
-                  Advanced VRLA AGM batteries engineered for rough road vibration, zero water top-up, and instant high cold-cranking torque.
-                </p>
-                <div className="space-y-1.5 text-xs text-slate-600 font-medium mb-6">
-                  <div className="flex items-center gap-2"><Check size={14} className="text-[#00843D]" /> Spill-proof sealed construction</div>
-                  <div className="flex items-center gap-2"><Check size={14} className="text-[#00843D]" /> High cold start for winter mornings</div>
-                  <div className="flex items-center gap-2"><Check size={14} className="text-[#00843D]" /> Models: TZ4LB, TZ5LB, TZ7, XL5LB</div>
-                </div>
-              </div>
-              <Link 
-                href="/products?category=two-wheeler" 
-                className="text-xs font-bold text-[#00843D] hover:text-[#006830] flex items-center gap-1 uppercase tracking-wider pt-4 border-t border-slate-200"
-              >
-                Explore Bike Range &rarr;
-              </Link>
-            </div>
+            {[
+              {
+                title: "Two-Wheeler VRLA",
+                spec: "2.5Ah – 9Ah • AGM",
+                icon: Bike,
+                href: "/products?category=two-wheeler",
+                cta: "Explore Bike Range",
+                desc: "Factory-sealed AGM VRLA batteries built for pothole vibration, zero water top-up, and instant cold-start torque.",
+                bullets: ["Spill-proof sealed AGM build", "Instant cold-morning crank", "TZ4LB, TZ5LB, TZ7, XL5LB"],
+              },
+              {
+                title: "Passenger Car & SUV",
+                spec: "35Ah – 75Ah • Ca-Sn",
+                icon: Car,
+                href: "/products?category=automotive",
+                cta: "Explore Car Range",
+                desc: "High-CCA starter power built for modern infotainment loads, stop-start city traffic, and 55°C+ engine bays.",
+                bullets: ["Ultra-low self-discharge", "High cranking amps (CCA)", "Up to 60M warranty tiers"],
+              },
+              {
+                title: "Commercial & Fleet",
+                spec: "100Ah – 200Ah • 30G",
+                icon: Truck,
+                href: "/products?category=commercial",
+                cta: "Explore Heavy Duty",
+                desc: "Reinforced lead grids engineered for long-haul trucks, tractors, and non-stop commercial logistics duty.",
+                bullets: ["Anti-shock internal ribs", "Deep cyclic recovery", "Heavy-duty 100Ah–200Ah"],
+              },
+              {
+                title: "Inverter & Solar",
+                spec: "150Ah – 250Ah • Tubular",
+                icon: Zap,
+                href: "/products?category=inverter",
+                cta: "Explore Solar Range",
+                desc: "High-surface-area tall tubular plates designed for frequent deep power outages and solar charge acceptance.",
+                bullets: ["1200+ deep discharge cycles", "Fast recharge acceptance", "Up to 72M warranty"],
+              },
+            ].map((card) => {
+              const Icon = card.icon;
+              return (
+                <div
+                  key={card.title}
+                  className="bg-[#F6F8F7] border border-slate-200 hover:border-[#00843D] rounded-3xl p-6 transition-all group hover:-translate-y-1.5 flex flex-col justify-between hover:shadow-xl hover:bg-white"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-5">
+                      <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200 group-hover:bg-[#00843D] group-hover:border-[#00843D] text-[#00843D] group-hover:text-white flex items-center justify-center transition-colors shadow-2xs">
+                        <Icon size={22} />
+                      </div>
+                      <span className="text-[10px] font-mono font-bold text-slate-500 bg-white border border-slate-200 px-2.5 py-1 rounded-lg">
+                        {card.spec}
+                      </span>
+                    </div>
 
-            {/* Card 2: Four Wheeler / Cars */}
-            <div className="bg-slate-50/70 border border-slate-200 hover:border-[#00843D] rounded-3xl p-6 transition-all group hover:-translate-y-1.5 flex flex-col justify-between shadow-xs hover:shadow-xl hover:bg-white">
-              <div>
-                <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-[#00843D] flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
-                  🚗
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-[#00843D] transition-colors">
-                  Passenger Car & SUV
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed mb-4">
-                  High-capacity starter batteries handling dense electronic accessories, stop-go city traffic, and harsh engine heat.
-                </p>
-                <div className="space-y-1.5 text-xs text-slate-600 font-medium mb-6">
-                  <div className="flex items-center gap-2"><Check size={14} className="text-[#00843D]" /> Ultra-low self-discharge alloy</div>
-                  <div className="flex items-center gap-2"><Check size={14} className="text-[#00843D]" /> High cranking output (35AH - 75AH)</div>
-                  <div className="flex items-center gap-2"><Check size={14} className="text-[#00843D]" /> Extended 48M - 60M warranty options</div>
-                </div>
-              </div>
-              <Link 
-                href="/products?category=automotive" 
-                className="text-xs font-bold text-[#00843D] hover:text-[#006830] flex items-center gap-1 uppercase tracking-wider pt-4 border-t border-slate-200"
-              >
-                Explore Car Range &rarr;
-              </Link>
-            </div>
+                    <h3 className="text-xl font-heading font-bold text-slate-900 mb-2 group-hover:text-[#00843D] transition-colors">
+                      {card.title}
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed mb-5">{card.desc}</p>
 
-            {/* Card 3: Commercial & Heavy Duty */}
-            <div className="bg-slate-50/70 border border-slate-200 hover:border-[#00843D] rounded-3xl p-6 transition-all group hover:-translate-y-1.5 flex flex-col justify-between shadow-xs hover:shadow-xl hover:bg-white">
-              <div>
-                <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
-                  🚚
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-[#00843D] transition-colors">
-                  Commercial & Fleet
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed mb-4">
-                  Heavy-duty lead grids built for long-haul logistics, heavy vibration resistance, and nonstop operational duty cycles.
-                </p>
-                <div className="space-y-1.5 text-xs text-slate-600 font-medium mb-6">
-                  <div className="flex items-center gap-2"><Check size={14} className="text-[#00843D]" /> Reinforced anti-shock internal ribs</div>
-                  <div className="flex items-center gap-2"><Check size={14} className="text-[#00843D]" /> High cyclic recovery for long idle</div>
-                  <div className="flex items-center gap-2"><Check size={14} className="text-[#00843D]" /> Capacity: 100AH to 200AH+</div>
-                </div>
-              </div>
-              <Link 
-                href="/products?category=commercial" 
-                className="text-xs font-bold text-[#00843D] hover:text-[#006830] flex items-center gap-1 uppercase tracking-wider pt-4 border-t border-slate-200"
-              >
-                Explore Heavy Duty &rarr;
-              </Link>
-            </div>
+                    <div className="space-y-2 text-xs text-slate-700 font-medium mb-6">
+                      {card.bullets.map((b) => (
+                        <div key={b} className="flex items-center gap-2">
+                          <Check size={14} className="text-[#00843D] shrink-0" />
+                          <span>{b}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
 
-            {/* Card 4: Inverter & Solar Backup */}
-            <div className="bg-slate-50/70 border border-slate-200 hover:border-[#00843D] rounded-3xl p-6 transition-all group hover:-translate-y-1.5 flex flex-col justify-between shadow-xs hover:shadow-xl hover:bg-white">
-              <div>
-                <div className="w-12 h-12 rounded-2xl bg-purple-50 border border-purple-200 text-purple-600 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
-                  ⚡
+                  <Link
+                    href={card.href}
+                    className="text-xs font-bold text-[#00843D] hover:text-[#00662F] flex items-center justify-between uppercase tracking-wider pt-4 border-t border-slate-200/80"
+                  >
+                    <span>{card.cta}</span>
+                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                  </Link>
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-[#00843D] transition-colors">
-                  Inverter & Solar
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed mb-4">
-                  Robust tubular plate technology designed to handle frequent and deep blackouts with consistent, steady power discharge.
-                </p>
-                <div className="space-y-1.5 text-xs text-slate-600 font-medium mb-6">
-                  <div className="flex items-center gap-2"><Check size={14} className="text-[#00843D]" /> High surface area tubular plates</div>
-                  <div className="flex items-center gap-2"><Check size={14} className="text-[#00843D]" /> Excellent charge acceptance efficiency</div>
-                  <div className="flex items-center gap-2"><Check size={14} className="text-[#00843D]" /> Extended service life up to 1200+ cycles</div>
-                </div>
-              </div>
-              <Link 
-                href="/products?category=inverter" 
-                className="text-xs font-bold text-[#00843D] hover:text-[#006830] flex items-center gap-1 uppercase tracking-wider pt-4 border-t border-slate-200"
-              >
-                Explore Solar Range &rarr;
-              </Link>
-            </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 4A. SCROLL-DRIVEN 3D BATTERY SHOWCASE (GSAP ScrollTrigger + Framer Motion) */}
+      {/* 4A. SCROLL-DRIVEN 3D BATTERY SHOWCASE */}
       <ScrollBatteryShowcase />
 
-      {/* 4B. INSIDE THE POWER: ENGINEERING ARCHITECTURE (Luminous & VARTA Benchmark) */}
-      <section className="gsap-reveal py-20 bg-slate-50 border-y border-slate-200 relative">
+      {/* 4B. ENGINEERING ARCHITECTURE + GLOBAL OEM STANDARDS BENCHMARK */}
+      <section className="gsap-reveal py-20 bg-[#F6F8F7] border-b border-slate-200 relative">
         <div className="container">
-          <div className="flex flex-col lg:flex-row items-center gap-16">
-            
-            {/* Visual Technical Diagram Container */}
-            <div className="w-full lg:w-1/2 relative">
-              <div className="relative rounded-3xl overflow-hidden border border-slate-200 bg-white shadow-xl p-8">
-                <div className="inline-block text-[11px] font-black uppercase tracking-widest text-[#00843D] mb-4 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
-                  Engineering Anatomy
+          <div className="flex flex-col lg:flex-row items-center gap-14">
+            {/* Left Technical Anatomy Card */}
+            <div className="w-full lg:w-1/2">
+              <div className="rounded-3xl overflow-hidden border border-slate-200 bg-white shadow-xl p-7 sm:p-8">
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#00843D] bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+                    Metallurgy &amp; Architecture
+                  </span>
+                  <span className="text-[10px] font-mono text-slate-400">JIS / DIN / BCI / IS</span>
                 </div>
-                <h3 className="text-3xl font-heading font-black text-slate-900 mb-6 uppercase">
-                  BUILT TO DEFY INDIAN HEAT & SHOCK.
+
+                <h3 className="text-2xl sm:text-3xl font-heading font-black text-slate-900 mb-6 uppercase leading-tight">
+                  BUILT TO DEFY INDIAN HEAT &amp; SHOCK.
                 </h3>
-                <div className="relative h-64 sm:h-80 w-full rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 flex items-center justify-center p-4">
-                  <Image 
-                    src="/assets/categories/commercial-heavy-duty.jpg" 
-                    alt="Goodwin Heavy Duty Engineering" 
-                    fill 
+
+                <div className="relative h-64 sm:h-72 w-full rounded-2xl overflow-hidden bg-[#0B1215] border border-slate-200 flex items-center justify-center p-4">
+                  <Image
+                    src="/assets/categories/commercial-heavy-duty.jpg"
+                    alt="Goodwin Heavy Duty Engineering"
+                    fill
                     className="object-cover opacity-30"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-white via-white/70 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1215] via-[#0B1215]/60 to-transparent" />
                   <div className="relative z-10 text-center px-4">
-                    <div className="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 text-[#00843D] flex items-center justify-center mx-auto mb-3 shadow-md">
-                      <Cpu size={32} />
+                    <div className="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-400 flex items-center justify-center mx-auto mb-3">
+                      <Cpu size={28} />
                     </div>
-                    <div className="text-xl font-black text-slate-900 uppercase tracking-tight">Pure Calcium-Tin Alloy</div>
-                    <div className="text-xs text-slate-600 mt-1 max-w-sm">99.99% refined lead with anti-corrosive silver/tin additives.</div>
+                    <div className="text-xl font-heading font-black text-white uppercase tracking-tight">
+                      99.99% Pure Calcium-Tin Alloy
+                    </div>
+                    <div className="text-xs text-slate-300 mt-1 max-w-sm">
+                      Refined lead radial grids with anti-corrosive silver/tin additives for minimal water loss.
+                    </div>
                   </div>
                 </div>
 
-                {/* Stat Badges */}
-                <div className="grid grid-cols-2 gap-4 mt-6">
-                  <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                    <div className="text-2xl font-black text-[#00843D]">30G</div>
-                    <div className="text-xs text-slate-500">Vibration Proofing Standard</div>
+                <div className="grid grid-cols-3 gap-3 mt-5">
+                  <div className="p-3.5 rounded-xl bg-[#F6F8F7] border border-slate-200">
+                    <div className="text-xl font-mono font-black text-[#00843D]">30G</div>
+                    <div className="text-[11px] text-slate-500 leading-tight mt-0.5">Vibration Proofing</div>
                   </div>
-                  <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                    <div className="text-2xl font-black text-amber-600">55°C+</div>
-                    <div className="text-xs text-slate-500">Under-Hood Thermal Resilience</div>
+                  <div className="p-3.5 rounded-xl bg-[#F6F8F7] border border-slate-200">
+                    <div className="text-xl font-mono font-black text-amber-600">55°C+</div>
+                    <div className="text-[11px] text-slate-500 leading-tight mt-0.5">Under-Hood Thermal</div>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-[#F6F8F7] border border-slate-200">
+                    <div className="text-xl font-mono font-black text-slate-900">99.8%</div>
+                    <div className="text-[11px] text-slate-500 leading-tight mt-0.5">First-Crank Rate</div>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* 4 Core Technology Pillars */}
+            {/* Right 4 Core Pillars */}
             <div className="w-full lg:w-1/2 flex flex-col justify-center">
-              <div className="inline-flex items-center gap-2 text-xs font-black tracking-widest text-[#00843D] uppercase mb-3">
-                <Sparkles size={14} /> The Goodwin Standard
+              <div className="inline-flex items-center gap-2 text-[11px] font-mono font-bold tracking-widest text-[#00843D] uppercase mb-3">
+                <Sparkles size={13} /> Benchmarked Against Global Leaders
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black text-slate-900 uppercase tracking-tight mb-6">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black text-slate-900 uppercase tracking-tight mb-5 leading-[1.06]">
                 FOUR PILLARS OF DEPENDABILITY
               </h2>
-              <p className="text-slate-600 text-base leading-relaxed mb-8">
-                Automotive batteries in India face extreme weather and rough asphalt. Here is how Goodwin’s cell architecture outperforms standard replacements:
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-7">
+                Engineered alongside global benchmarks from Japan, Europe, and North America, Goodwin&apos;s cell architecture is purpose-built for extreme Indian operating conditions:
               </p>
 
-              <div className="space-y-5">
+              <div className="space-y-3.5">
                 {[
                   {
-                    title: "1. Ultra-Dense Paste Formulation",
-                    desc: "Specially mixed high-density lead oxide formula maximizes active surface contact, ensuring instantaneous ignition even in cold weather.",
-                    icon: <Flame size={20} className="text-[#00843D]" />
+                    num: "01",
+                    title: "Ultra-Dense Active Paste Formulation",
+                    desc: "High-density lead oxide maximizes plate surface contact for instantaneous ignition in sub-zero mornings.",
+                    icon: Flame,
                   },
                   {
-                    title: "2. Anti-Corrosion Calcium-Tin Grids",
-                    desc: "Eliminates electrolyte water consumption. Never requires refilling and preserves terminal conductivity over years of daily driving.",
-                    icon: <Shield size={20} className="text-[#00843D]" />
+                    num: "02",
+                    title: "Anti-Corrosion Calcium-Tin Radial Grids",
+                    desc: "Virtually eliminates electrolyte water loss—zero top-ups required with sustained terminal conductivity.",
+                    icon: Shield,
                   },
                   {
-                    title: "3. Reinforced Polypropylene Shell",
-                    desc: "High-impact polymer container absorbs chassis vibration and withstands intense battery tray vibration on potholed roads.",
-                    icon: <Layers size={20} className="text-amber-600" />
+                    num: "03",
+                    title: "Reinforced Polypropylene 30G Armor",
+                    desc: "High-impact polymer shell absorbs relentless chassis shocks across rough highways and rural roads.",
+                    icon: Layers,
                   },
                   {
-                    title: "4. Flame-Arrestor Safety Vents",
-                    desc: "Micro-porous disc filters prevent external spark ingress while safely exhausting internal gas expansion.",
-                    icon: <Wrench size={20} className="text-blue-600" />
-                  }
-                ].map((item, i) => (
-                  <div key={i} className="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:border-[#00843D] transition-colors">
-                    <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center shrink-0">
-                      {item.icon}
+                    num: "04",
+                    title: "Flame-Arrestor Micro-Porous Vents",
+                    desc: "Prevents external spark ingress while safely venting internal gas pressure under rapid alternator charging.",
+                    icon: Wrench,
+                  },
+                ].map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.num}
+                      className="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200 hover:border-[#00843D] transition-colors shadow-2xs"
+                    >
+                      <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 text-[#00843D] flex items-center justify-center shrink-0">
+                        <Icon size={18} />
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-2 mb-0.5">
+                          <span className="text-[10px] font-mono font-bold text-[#00843D]">{item.num}</span>
+                          <h4 className="text-sm sm:text-base font-heading font-bold text-slate-900">
+                            {item.title}
+                          </h4>
+                        </div>
+                        <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+                      </div>
                     </div>
-                    <div>
-                      <h4 className="text-base font-bold text-slate-900 mb-1">{item.title}</h4>
-                      <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+                  );
+                })}
+              </div>
+
+              {/* Global Directory Callout */}
+              <div className="mt-6 p-4 rounded-2xl bg-[#0B1215] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                    <Globe2 size={19} />
+                  </div>
+                  <div>
+                    <div className="text-xs font-heading font-bold text-white">
+                      Global Battery Manufacturers Directory
+                    </div>
+                    <div className="text-[11px] text-slate-400">
+                      Explore 100+ worldwide OEMs across 8 regions &amp; export Excel/CSV data.
                     </div>
                   </div>
-                ))}
+                </div>
+                <Link
+                  href="/global-industry"
+                  className="text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1 shrink-0"
+                >
+                  Open Directory <ArrowRight size={13} />
+                </Link>
               </div>
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* 5. PRODUCT CATALOGUE SHOWCASE (Livguard & Exide Benchmark) */}
+      {/* 5. FEATURED BATTERIES CATALOGUE SHOWCASE */}
       <section className="py-20 bg-white border-b border-slate-200">
         <div className="container">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
             <div>
-              <div className="text-xs font-black tracking-widest text-[#00843D] uppercase mb-2">High Performance Lineup</div>
+              <div className="text-[11px] font-mono font-bold tracking-widest text-[#00843D] uppercase mb-2">
+                Factory-Direct Lineup
+              </div>
               <h2 className="text-3xl sm:text-5xl font-heading font-black text-slate-900 uppercase">
                 FEATURED BATTERIES
               </h2>
             </div>
-            
-            <Link 
-              href="/products" 
-              className="text-xs font-bold text-[#00843D] hover:text-[#006830] flex items-center gap-1.5 uppercase tracking-wider group transition-colors"
-            >
-              View Full 30+ Catalogue 
-              <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {[
+                { id: "all", label: "Featured" },
+                { id: "two-wheeler", label: "Two-Wheeler" },
+                { id: "automotive", label: "Car & SUV" },
+                { id: "inverter", label: "Inverter & Solar" },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setSelectedSeries(tab.id)}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
+                    selectedSeries === tab.id
+                      ? "bg-[#0B1215] text-white border-[#0B1215]"
+                      : "bg-[#F6F8F7] text-slate-700 border-slate-200 hover:border-[#00843D]"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+              <Link
+                href="/products"
+                className="ml-1 text-xs font-bold text-[#00843D] hover:text-[#00662F] flex items-center gap-1 uppercase tracking-wider group"
+              >
+                All 30+ Models
+                <ChevronRight size={15} className="group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
           </div>
 
-          {/* Product Grid */}
           <div className="gsap-stagger-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {seriesFilter.map((product) => (
-              <TiltCard3D key={product.id} maxTilt={7}>
-              <div 
-                className="h-full bg-white border border-slate-200 rounded-3xl overflow-hidden hover:border-[#00843D] transition-all flex flex-col group shadow-sm hover:shadow-xl"
-              >
-                {/* Visual Area */}
-                <div className="relative h-56 p-6 flex items-center justify-center bg-slate-50 border-b border-slate-100 overflow-hidden">
-                  <div className="w-full h-full relative z-10">
-                    <Image 
-                      src={product.image || "/assets/logo/Goodwin.png"} 
-                      alt={product.name} 
-                      fill 
-                      className="object-contain group-hover:scale-105 transition-transform duration-300" 
-                    />
-                  </div>
-                  {/* Warranty Ribbon */}
-                  <div className="absolute top-3 right-3 bg-white border border-emerald-200 text-[#00843D] text-[10px] font-black uppercase px-2.5 py-1 rounded-full shadow-xs">
-                    {product.warranty || "36M Warranty"}
-                  </div>
-                </div>
-
-                {/* Details */}
-                <div className="p-5 flex flex-col flex-1 justify-between">
-                  <div>
-                    <div className="text-[10px] font-bold text-amber-600 uppercase tracking-widest mb-1">
-                      {product.series || product.category || "Goodwin Automotive"}
-                    </div>
-                    <h3 className="font-heading font-bold text-lg text-slate-900 mb-2 group-hover:text-[#00843D] transition-colors truncate">
-                      {product.name}
-                    </h3>
-
-                    {/* Specs Pill Matrix */}
-                    <div className="grid grid-cols-2 gap-2 mb-4 text-xs">
-                      <div className="bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200 text-slate-700">
-                        <span className="text-[10px] text-slate-400 block uppercase">Capacity</span>
-                        <strong className="text-slate-900">{product.ah || "N/A"}</strong>
+            {displayProducts.map((product) => {
+              const pricing = getProductPricing(product);
+              return (
+                <TiltCard3D key={product.id} maxTilt={6}>
+                  <div className="h-full bg-white border border-slate-200 rounded-3xl overflow-hidden hover:border-[#00843D] transition-all flex flex-col group shadow-xs hover:shadow-xl">
+                    {/* Visual Area */}
+                    <div className="relative h-56 p-6 flex items-center justify-center bg-[#F6F8F7] border-b border-slate-100 overflow-hidden">
+                      <div className="w-full h-full relative z-10">
+                        <Image
+                          src={product.image || "/assets/logo/Goodwin.png"}
+                          alt={product.name}
+                          fill
+                          className="object-contain group-hover:scale-105 transition-transform duration-300"
+                        />
                       </div>
-                      <div className="bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200 text-slate-700">
-                        <span className="text-[10px] text-slate-400 block uppercase">Voltage</span>
-                        <strong className="text-slate-900">{product.voltage || "12V"}</strong>
+                      <div className="absolute top-3 right-3 bg-[#0B1215] text-emerald-400 text-[10px] font-mono font-bold uppercase px-2.5 py-1 rounded-lg shadow-xs">
+                        {product.warranty || "36M Warranty"}
+                      </div>
+                      {pricing.discountPercent > 0 && (
+                        <div className="absolute top-3 left-3 bg-[#00843D] text-white text-[10px] font-mono font-bold uppercase px-2 py-1 rounded-lg">
+                          {pricing.discountPercent}% OFF
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Details */}
+                    <div className="p-5 flex flex-col flex-1 justify-between">
+                      <div>
+                        <div className="text-[10px] font-mono font-bold text-[#00843D] uppercase tracking-widest mb-1">
+                          {product.series || product.category || "Goodwin Automotive"}
+                        </div>
+                        <h3 className="font-heading font-bold text-lg text-slate-900 mb-3 group-hover:text-[#00843D] transition-colors truncate">
+                          {product.name}
+                        </h3>
+
+                        <div className="grid grid-cols-2 gap-2 mb-4 text-xs">
+                          <div className="bg-[#F6F8F7] px-2.5 py-1.5 rounded-xl border border-slate-200/80">
+                            <span className="text-[9px] font-mono text-slate-400 block uppercase">Capacity</span>
+                            <strong className="font-mono text-slate-900">{product.ah || "Standard"}</strong>
+                          </div>
+                          <div className="bg-[#F6F8F7] px-2.5 py-1.5 rounded-xl border border-slate-200/80">
+                            <span className="text-[9px] font-mono text-slate-400 block uppercase">Voltage</span>
+                            <strong className="font-mono text-slate-900">{product.voltage || "12V"}</strong>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <div>
+                          <div className="font-mono font-black text-lg text-slate-900 leading-none">
+                            {formatINR(pricing.price)}
+                          </div>
+                          {pricing.mrp > pricing.price && (
+                            <span className="text-[11px] font-mono text-slate-400 line-through">
+                              {formatINR(pricing.mrp)}
+                            </span>
+                          )}
+                        </div>
+                        <Link
+                          href={`/products/${product.slug}`}
+                          className="text-xs font-bold bg-[#F6F8F7] hover:bg-[#00843D] text-slate-900 hover:text-white px-3.5 py-2 rounded-xl flex items-center gap-1 transition-colors border border-slate-200 hover:border-[#00843D]"
+                        >
+                          Specs <ArrowRight size={13} />
+                        </Link>
                       </div>
                     </div>
                   </div>
-
-                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-                    <span className="text-[11px] text-slate-500 font-medium">Ready for dispatch</span>
-                    <Link 
-                      href={`/products/${product.slug}`}
-                      className="text-xs font-bold text-[#00843D] hover:text-[#006830] flex items-center gap-1 transition-colors"
-                    >
-                      Specifications <ArrowRight size={13} />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-              </TiltCard3D>
-            ))}
+                </TiltCard3D>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* 6. COMPLETE VEHICLE FINDER EMBED */}
-      <section id="battery-finder" className="gsap-reveal py-20 bg-slate-50 relative">
+      <section id="battery-finder" className="gsap-reveal py-20 bg-[#F6F8F7] relative">
         <div className="container">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#00843D] text-xs font-black tracking-widest uppercase mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#00843D] text-[11px] font-mono font-bold tracking-widest uppercase mb-3">
               Precision Matching Engine
             </div>
             <h2 className="text-3xl sm:text-5xl font-heading font-black text-slate-900 uppercase tracking-tight mb-4">
               FIND YOUR EXACT VEHICLE MATCH
             </h2>
-            <p className="text-slate-600 text-base">
+            <p className="text-slate-600 text-sm sm:text-base">
               Select your vehicle make, model, or inverter backup requirement to compare warranty tiers, live INR prices, and instant dealer lookup.
             </p>
           </div>
@@ -742,235 +827,208 @@ export default function HomePageClient({
         </div>
       </section>
 
-      {/* 7. DEALER & DISTRIBUTOR HUB (Livguard & Exide Benchmark) */}
-      <section className="py-20 bg-gradient-to-br from-emerald-50/70 via-white to-emerald-50/40 relative overflow-hidden border-t border-slate-200">
-        <div className="container relative z-10 flex flex-col lg:flex-row items-center justify-between gap-16">
-          
+      {/* 7. DEALER & DISTRIBUTOR PARTNERSHIP HUB */}
+      <section className="py-20 bg-white relative overflow-hidden border-t border-slate-200">
+        <div className="container relative z-10 flex flex-col lg:flex-row items-center justify-between gap-14">
           <div className="w-full lg:w-1/2">
-            <div className="inline-flex items-center gap-2 text-xs font-black tracking-widest text-[#00843D] uppercase mb-3">
+            <div className="inline-flex items-center gap-2 text-[11px] font-mono font-bold tracking-widest text-[#00843D] uppercase mb-3">
               <Award size={14} /> Business Opportunities
             </div>
-            <h2 className="text-4xl sm:text-6xl font-heading font-black text-slate-900 mb-6 uppercase leading-[1.08]">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-black text-slate-900 mb-6 uppercase leading-[1.05]">
               PARTNER WITH <br />
               <span className="text-[#00843D]">GOODWIN.</span>
             </h2>
-            <p className="text-base sm:text-lg text-slate-600 mb-8 leading-relaxed max-w-lg">
-              Join India's fastest expanding automotive power network. Enjoy direct manufacturer margins, territory protection, digital warranty automation, and consistent supply reliability.
+            <p className="text-base text-slate-600 mb-8 leading-relaxed max-w-lg">
+              Join India&apos;s fastest-expanding automotive power network. Enjoy direct manufacturer margins, territory protection, digital QR warranty automation, and consistent factory dispatch.
             </p>
 
             <div className="grid grid-cols-2 gap-4 mb-8">
-              <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
-                <div className="text-xl font-black text-[#00843D]">High Margins</div>
-                <div className="text-xs text-slate-500">Competitive dealer pricing</div>
+              <div className="p-4 rounded-2xl bg-[#F6F8F7] border border-slate-200">
+                <div className="text-lg font-heading font-black text-[#00843D]">High Margins</div>
+                <div className="text-xs text-slate-500 mt-0.5">Direct factory dealer pricing</div>
               </div>
-              <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
-                <div className="text-xl font-black text-amber-600">Instant Claims</div>
-                <div className="text-xs text-slate-500">Paperless warranty replacement</div>
+              <div className="p-4 rounded-2xl bg-[#F6F8F7] border border-slate-200">
+                <div className="text-lg font-heading font-black text-amber-600">Instant Claims</div>
+                <div className="text-xs text-slate-500 mt-0.5">Paperless QR warranty swaps</div>
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link 
-                href="/dealer-distributor" 
-                className="bg-[#00843D] hover:bg-[#006830] text-white px-8 py-4 rounded-xl font-black text-xs uppercase tracking-wider transition-all text-center shadow-lg shadow-emerald-700/20"
+            <div className="flex flex-col sm:flex-row gap-3.5">
+              <Link
+                href="/dealer-distributor"
+                className="bg-[#0B1215] hover:bg-[#00843D] text-white px-8 py-4 rounded-xl font-bold text-xs uppercase tracking-wider transition-all text-center shadow-lg"
               >
                 Apply as Dealer / Distributor
               </Link>
-              <Link 
-                href="/contact" 
-                className="bg-white hover:bg-slate-50 text-slate-800 px-8 py-4 rounded-xl font-bold text-xs uppercase tracking-wider transition-all text-center border border-slate-300 shadow-xs"
+              <Link
+                href="/contact"
+                className="bg-white hover:bg-[#F6F8F7] text-slate-800 px-8 py-4 rounded-xl font-bold text-xs uppercase tracking-wider transition-all text-center border border-slate-300"
               >
                 Speak with Sales Team
               </Link>
             </div>
           </div>
-          
-          <div className="w-full lg:w-1/2 max-w-md bg-white rounded-3xl shadow-xl p-6 sm:p-8 border border-slate-200">
+
+          <div className="w-full lg:w-1/2 max-w-md bg-[#F6F8F7] rounded-3xl shadow-xl p-6 sm:p-8 border border-slate-200">
             <div className="flex items-center gap-3 mb-6">
-              <div className="p-2.5 rounded-xl bg-emerald-50 text-[#00843D]">
+              <div className="p-2.5 rounded-xl bg-white border border-slate-200 text-[#00843D]">
                 <PhoneCall size={20} />
               </div>
               <div>
-                <h3 className="text-xl font-bold text-slate-900">Direct Enquiry</h3>
-                <p className="text-xs text-slate-500">Our regional sales head will respond within 4 business hours.</p>
+                <h3 className="text-xl font-heading font-bold text-slate-900">Direct Sales Enquiry</h3>
+                <p className="text-xs text-slate-500">Regional sales desk responds within 4 business hours.</p>
               </div>
             </div>
             <QuickEnquiryForm />
           </div>
-
         </div>
       </section>
 
-      {/* 8. GOODWIN ECOSYSTEM: INNOVATION, GALLERY, VISION & BLOGS */}
-      <section className="py-20 bg-white border-t border-slate-200">
+      {/* 8. GOODWIN ECOSYSTEM GRID */}
+      <section className="py-20 bg-[#F6F8F7] border-t border-slate-200">
         <div className="container">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
             <div>
-              <div className="text-xs font-black tracking-widest text-[#00843D] uppercase mb-2">The Goodwin Universe</div>
+              <div className="text-[11px] font-mono font-bold tracking-widest text-[#00843D] uppercase mb-2">
+                The Goodwin Ecosystem
+              </div>
               <h2 className="text-3xl sm:text-5xl font-heading font-black text-slate-900 uppercase">
-                DISCOVER MORE
+                EXPLORE FURTHER
               </h2>
             </div>
             <p className="text-sm text-slate-600 max-w-md">
-              From our automated robotic assembly line to our 2030 sustainability roadmap and expert battery maintenance guides.
+              Discover our automated manufacturing labs, global industry directory, 2030 sustainability roadmap, and technical battery guides.
             </p>
           </div>
 
           <div className="gsap-stagger-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            
-            {/* Card 1: Upcoming Innovations */}
-            <div className="bg-slate-50 border border-slate-200 hover:border-[#00843D] rounded-3xl p-6 transition-all group hover:-translate-y-1.5 flex flex-col justify-between shadow-xs hover:shadow-xl hover:bg-white">
-              <div>
-                <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-                  <Zap size={24} />
+            {[
+              {
+                tag: "Global Directory",
+                title: "100+ Global OEMs",
+                desc: "Interactive directory of worldwide automotive, two-wheeler, solar & EV battery manufacturers with CSV export.",
+                href: "/global-industry",
+                cta: "Explore Directory",
+                icon: Globe2,
+              },
+              {
+                tag: "Plant & Labs",
+                title: "Manufacturing Gallery",
+                desc: "Walk through our automated formation lines, lead-alloy casting, and 30G vibration testing dynos.",
+                href: "/gallery",
+                cta: "View Plant Media",
+                icon: Factory,
+              },
+              {
+                tag: "Roadmap 2030",
+                title: "Vision & R&D Pipeline",
+                desc: "Preview upcoming heavy E-Rickshaw batteries, VoltMax solar tall tubular, and smart LFP lithium packs.",
+                href: "/vision",
+                cta: "Explore Roadmap",
+                icon: Compass,
+              },
+              {
+                tag: "Knowledge Hub",
+                title: "Battery Care & Blogs",
+                desc: "Technical guides on inverter sizing, cold-cranking diagnostics, and maintenance to double battery life.",
+                href: "/blogs",
+                cta: "Read Expert Guides",
+                icon: BookOpen,
+              },
+            ].map((card) => {
+              const Icon = card.icon;
+              return (
+                <div
+                  key={card.title}
+                  className="bg-white border border-slate-200 hover:border-[#00843D] rounded-3xl p-6 transition-all group hover:-translate-y-1 flex flex-col justify-between shadow-2xs hover:shadow-xl"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-5">
+                      <div className="w-11 h-11 rounded-2xl bg-[#F6F8F7] border border-slate-200 group-hover:bg-[#00843D] group-hover:text-white text-[#00843D] flex items-center justify-center transition-colors">
+                        <Icon size={20} />
+                      </div>
+                      <span className="text-[10px] font-mono font-bold uppercase text-slate-500 bg-[#F6F8F7] border border-slate-200 px-2.5 py-0.5 rounded-full">
+                        {card.tag}
+                      </span>
+                    </div>
+                    <h3 className="text-lg font-heading font-bold text-slate-900 mb-2 group-hover:text-[#00843D] transition-colors">
+                      {card.title}
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed mb-6">{card.desc}</p>
+                  </div>
+                  <Link
+                    href={card.href}
+                    className="text-xs font-bold text-[#00843D] hover:text-[#00662F] flex items-center gap-1.5 pt-4 border-t border-slate-100"
+                  >
+                    {card.cta} <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                  </Link>
                 </div>
-                <div className="text-[10px] font-black uppercase text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full inline-block mb-2">
-                  R&D Pipeline
-                </div>
-                <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-[#00843D] transition-colors">
-                  Upcoming Innovations
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed mb-6">
-                  Preview next-gen heavy commercial E-Rickshaw batteries, VoltMax solar tall tubular, and smart LFP lithium packs.
-                </p>
-              </div>
-              <Link 
-                href="/upcoming-products"
-                className="text-xs font-bold text-[#00843D] hover:text-[#006830] flex items-center gap-1.5 pt-4 border-t border-slate-200/60"
-              >
-                Preview Pipeline <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </div>
-
-            {/* Card 2: Manufacturing Gallery */}
-            <div className="bg-slate-50 border border-slate-200 hover:border-[#00843D] rounded-3xl p-6 transition-all group hover:-translate-y-1.5 flex flex-col justify-between shadow-xs hover:shadow-xl hover:bg-white">
-              <div>
-                <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-[#00843D] flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-                  <Cpu size={24} />
-                </div>
-                <div className="text-[10px] font-black uppercase text-[#00843D] bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full inline-block mb-2">
-                  Plant & Labs
-                </div>
-                <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-[#00843D] transition-colors">
-                  Manufacturing Gallery
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed mb-6">
-                  Take a visual walkthrough of our 50,000+ sq. ft. facility, automated formation lines, and 30G vibration dynos.
-                </p>
-              </div>
-              <Link 
-                href="/gallery"
-                className="text-xs font-bold text-[#00843D] hover:text-[#006830] flex items-center gap-1.5 pt-4 border-t border-slate-200/60"
-              >
-                View Plant Media <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </div>
-
-            {/* Card 3: Vision & Mission 2030 */}
-            <div className="bg-slate-50 border border-slate-200 hover:border-[#00843D] rounded-3xl p-6 transition-all group hover:-translate-y-1.5 flex flex-col justify-between shadow-xs hover:shadow-xl hover:bg-white">
-              <div>
-                <div className="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-                  <ShieldCheck size={24} />
-                </div>
-                <div className="text-[10px] font-black uppercase text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full inline-block mb-2">
-                  Roadmap 2030
-                </div>
-                <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-[#00843D] transition-colors">
-                  Our Vision & Mission
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed mb-6">
-                  Explore our 5 core pillars of quality metallurgy, closed-loop eco recycling, and goal to power 5M+ active Indian vehicles.
-                </p>
-              </div>
-              <Link 
-                href="/vision"
-                className="text-xs font-bold text-[#00843D] hover:text-[#006830] flex items-center gap-1.5 pt-4 border-t border-slate-200/60"
-              >
-                Explore Roadmap <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </div>
-
-            {/* Card 4: Battery Insights & Blogs */}
-            <div className="bg-slate-50 border border-slate-200 hover:border-[#00843D] rounded-3xl p-6 transition-all group hover:-translate-y-1.5 flex flex-col justify-between shadow-xs hover:shadow-xl hover:bg-white">
-              <div>
-                <div className="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-                  <Sparkles size={24} />
-                </div>
-                <div className="text-[10px] font-black uppercase text-purple-700 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded-full inline-block mb-2">
-                  Knowledge Hub
-                </div>
-                <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-[#00843D] transition-colors">
-                  Battery Care & Blogs
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed mb-6">
-                  Expert advice on inverter battery selection, cold-cranking diagnostics, and summer maintenance to double battery life.
-                </p>
-              </div>
-              <Link 
-                href="/blogs"
-                className="text-xs font-bold text-[#00843D] hover:text-[#006830] flex items-center gap-1.5 pt-4 border-t border-slate-200/60"
-              >
-                Read Expert Guides <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </div>
-
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 9. TRUST COUNTERS & FINAL CTA */}
-      <section className="gsap-reveal py-20 bg-slate-50 border-t border-slate-200 text-center">
+      {/* 9. HIGH-CONTRAST TRUST COUNTERS & FINAL CTA */}
+      <section className="gsap-reveal py-20 bg-obsidian-hero bg-grid-pattern-dark text-white text-center border-t border-white/10">
         <div className="container max-w-4xl">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-14 pb-12 border-b border-white/10">
             <div>
-              <div className="text-3xl sm:text-4xl font-black text-slate-900 mb-1">
+              <div className="text-3xl sm:text-4xl font-mono font-black text-white mb-1">
                 <AnimatedCounter target={500} suffix="+" />
               </div>
-              <div className="text-xs text-slate-500 uppercase tracking-wider font-bold">Authorized Retailers</div>
+              <div className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">
+                Authorized Retailers
+              </div>
             </div>
             <div>
-              <div className="text-3xl sm:text-4xl font-black text-[#00843D] mb-1">
+              <div className="text-3xl sm:text-4xl font-mono font-black text-emerald-400 mb-1">
                 <AnimatedCounter target={99.8} decimals={1} suffix="%" />
               </div>
-              <div className="text-xs text-slate-500 uppercase tracking-wider font-bold">First Start Reliability</div>
+              <div className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">
+                First Start Reliability
+              </div>
             </div>
             <div>
-              <div className="text-3xl sm:text-4xl font-black text-amber-600 mb-1">
+              <div className="text-3xl sm:text-4xl font-mono font-black text-[#F5B800] mb-1">
                 <AnimatedCounter target={72} suffix="M" />
               </div>
-              <div className="text-xs text-slate-500 uppercase tracking-wider font-bold">Max Warranty Available</div>
+              <div className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">
+                Max Warranty
+              </div>
             </div>
             <div>
-              <div className="text-3xl sm:text-4xl font-black text-blue-600 mb-1">
+              <div className="text-3xl sm:text-4xl font-mono font-black text-white mb-1">
                 <AnimatedCounter target={100} suffix="%" />
               </div>
-              <div className="text-xs text-slate-500 uppercase tracking-wider font-bold">Made in India</div>
+              <div className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">
+                Made in India
+              </div>
             </div>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-heading font-black text-slate-900 mb-6 uppercase">
-            EXPERIENCE THE POWER OF GOODWIN
+          <h2 className="text-3xl sm:text-5xl font-heading font-black text-white mb-5 uppercase tracking-tight">
+            EXPERIENCE THE POWER OF <span className="text-emerald-400">GOODWIN</span>
           </h2>
-          <p className="text-slate-600 text-base max-w-xl mx-auto mb-8">
-            Find the perfect battery for your two-wheeler, passenger car, commercial truck, or power inverter today.
+          <p className="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-8">
+            Find the exact battery for your two-wheeler, passenger car, commercial fleet, or solar inverter today.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link 
-              href="/battery-finder" 
-              className="bg-[#00843D] hover:bg-[#006830] text-white px-9 py-4 rounded-xl font-black text-xs uppercase tracking-wider transition-all shadow-xl shadow-emerald-700/20"
+          <div className="flex flex-col sm:flex-row gap-3.5 justify-center">
+            <Link
+              href="/battery-finder"
+              className="bg-[#00843D] hover:bg-[#00A84F] text-white px-9 py-4 rounded-xl font-bold text-xs uppercase tracking-wider transition-all shadow-xl shadow-emerald-950/60"
             >
               Match Your Vehicle Now
             </Link>
-            <Link 
-              href="/dealers" 
-              className="bg-white hover:bg-slate-50 text-slate-800 px-9 py-4 rounded-xl font-bold text-xs uppercase tracking-wider transition-all border border-slate-300 shadow-xs"
+            <Link
+              href="/dealers"
+              className="bg-white/10 hover:bg-white/15 text-white px-9 py-4 rounded-xl font-bold text-xs uppercase tracking-wider transition-all border border-white/15"
             >
               Locate Local Store
             </Link>
           </div>
         </div>
       </section>
-
     </div>
   );
 }

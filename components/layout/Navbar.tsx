@@ -3,9 +3,29 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { 
-  Menu, X, Search, BatteryCharging, Briefcase, 
-  ShieldCheck, Phone, MapPin, Zap, ChevronDown, Sparkles, ShoppingBag, Truck, User 
+import {
+  Menu,
+  X,
+  BatteryCharging,
+  Briefcase,
+  ShieldCheck,
+  Phone,
+  MapPin,
+  Zap,
+  ChevronDown,
+  Sparkles,
+  ShoppingBag,
+  Truck,
+  User,
+  Car,
+  Bike,
+  Tractor,
+  BookOpen,
+  Factory,
+  Compass,
+  Award,
+  Globe2,
+  ArrowRight,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import clsx from "clsx";
@@ -14,11 +34,49 @@ import { useGlobalSettings } from "@/components/GlobalSettingsProvider";
 import { useCart } from "@/context/CartContext";
 
 const productCategories = [
-  { name: "Four Wheeler / Car", href: "/products?category=passenger-vehicles", icon: "🚗", desc: "High CCA batteries for cars & SUVs" },
-  { name: "Two Wheeler / Bike", href: "/products?category=two-wheelers", icon: "🏍️", desc: "VRLA AGM maintenance-free batteries" },
-  { name: "Commercial & Trucks", href: "/products?category=commercial-vehicles", icon: "🚚", desc: "Heavy-duty vibration resistant power" },
-  { name: "Tractor & Farm", href: "/products?category=tractors", icon: "🚜", desc: "Rugged agricultural cranking power" },
-  { name: "Inverter & Tubular", href: "/products?category=inverter-batteries", icon: "⚡", desc: "Deep cycle home & office backup" },
+  {
+    name: "Two-Wheeler VRLA",
+    href: "/products?category=two-wheeler",
+    icon: Bike,
+    spec: "2.5Ah – 9Ah • AGM Sealed",
+    desc: "High-crank maintenance-free bike & scooter batteries",
+  },
+  {
+    name: "Car & SUV Automotive",
+    href: "/products?category=automotive",
+    icon: Car,
+    spec: "35Ah – 75Ah • High CCA",
+    desc: "Calcium-tin grid power for modern passenger vehicles",
+  },
+  {
+    name: "Commercial & Fleet",
+    href: "/products?category=commercial",
+    icon: Truck,
+    spec: "100Ah – 200Ah • 30G Shock",
+    desc: "Heavy-duty vibration-proof haulage & logistics batteries",
+  },
+  {
+    name: "Tractor & Agriculture",
+    href: "/products?category=tractors",
+    icon: Tractor,
+    spec: "High Torque • Tropicalized",
+    desc: "Rugged farm-grade cranking power for field duty",
+  },
+  {
+    name: "Inverter & Solar Tubular",
+    href: "/products?category=inverter",
+    icon: Zap,
+    spec: "150Ah – 250Ah • 1200+ Cycles",
+    desc: "Deep-cycle tall tubular backup for homes & offices",
+  },
+];
+
+const moreLinks = [
+  { name: "Global Battery Directory", href: "/global-industry", icon: Globe2, badge: "100+ OEMs" },
+  { name: "Battery Care & Blogs", href: "/blogs", icon: BookOpen },
+  { name: "Manufacturing Gallery", href: "/gallery", icon: Factory },
+  { name: "Vision & Roadmap 2030", href: "/vision", icon: Compass },
+  { name: "Why Goodwin?", href: "/why-goodwin", icon: Award },
 ];
 
 export default function Navbar() {
@@ -33,7 +91,6 @@ export default function Navbar() {
   const [customerName, setCustomerName] = useState<string | null>(null);
 
   useEffect(() => {
-    // Check if customer is authenticated
     const phone = localStorage.getItem("goodwin_customer_phone");
     const name = localStorage.getItem("goodwin_customer_name");
     if (phone) {
@@ -46,127 +103,122 @@ export default function Navbar() {
   }, [pathname]);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 18);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
+    document.body.style.overflow = mobileMenuOpen ? "hidden" : "unset";
+    return () => {
       document.body.style.overflow = "unset";
-    }
+    };
   }, [mobileMenuOpen]);
 
   return (
     <>
-      {/* Top Utility Bar */}
-      <div className="hidden lg:block bg-[#00843D] text-white text-xs py-2 relative z-50 shadow-sm">
+      {/* Obsidian Top Utility Bar */}
+      <div className="hidden lg:block bg-[#0B1215] text-slate-300 text-[11px] py-2 border-b border-white/10 relative z-50">
         <div className="container flex justify-between items-center">
-          <div className="flex items-center gap-6">
-            <a 
-              href="tel:9220404411" 
-              className="flex items-center gap-1.5 hover:text-amber-200 transition-colors text-white font-medium"
+          <div className="flex items-center gap-5">
+            <a
+              href="tel:9220404411"
+              className="flex items-center gap-1.5 text-white hover:text-emerald-400 transition-colors font-medium"
             >
-              <Phone size={13} className="text-white" />
-              <span>Customer Care: <strong className="text-white font-black">9220404411</strong></span>
+              <Phone size={12} className="text-emerald-400" />
+              <span>
+                Toll-Free Care:{" "}
+                <strong className="font-mono font-bold tracking-tight text-white">92204 04411</strong>
+              </span>
             </a>
-            <span className="text-white/40">•</span>
-            <div className="flex items-center gap-1.5 text-white/90">
-              <Zap size={13} className="text-amber-300" />
-              <span>OEM Grade High Cranking Power</span>
+            <span className="text-white/20">|</span>
+            <div className="flex items-center gap-1.5 text-slate-400">
+              <Zap size={12} className="text-[#F5B800]" />
+              <span>ISO-Grade Calcium-Tin OEM Architecture</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 sm:gap-6 font-medium">
-            <Link 
-              href={isLoggedIn ? "/account/orders" : "/account/login"} 
-              className="flex items-center gap-1.5 bg-white/20 hover:bg-white/30 px-2.5 py-0.5 rounded-full text-white font-bold transition-all border border-white/25 shadow-xs"
+          <div className="flex items-center gap-5 font-medium">
+            <Link
+              href="/warranty"
+              className="flex items-center gap-1.5 text-slate-300 hover:text-emerald-400 transition-colors"
             >
-              <User size={12} className="text-amber-300" />
-              <span>{isLoggedIn ? (customerName ? `Hi, ${customerName.split(" ")[0]}` : "My Account") : "Customer Login"}</span>
-            </Link>
-            <span className="text-white/40">•</span>
-            <Link 
-              href="/warranty" 
-              className="flex items-center gap-1 hover:text-amber-200 transition-colors text-white"
-            >
-              <ShieldCheck size={13} className="text-white" />
+              <ShieldCheck size={12} className="text-emerald-400" />
               <span>Instant Warranty Check</span>
             </Link>
-            <span className="text-white/40">•</span>
-            <Link 
-              href="/dealers" 
-              className="flex items-center gap-1 hover:text-amber-200 transition-colors text-white"
+            <span className="text-white/20">|</span>
+            <Link
+              href="/dealers"
+              className="flex items-center gap-1.5 text-slate-300 hover:text-emerald-400 transition-colors"
             >
-              <MapPin size={13} className="text-amber-300" />
-              <span>Find Nearest Dealer</span>
+              <MapPin size={12} className="text-[#F5B800]" />
+              <span>Dealer Locator</span>
             </Link>
-            <span className="text-white/40">•</span>
-            <Link 
-              href="/dealer/login" 
-              className="text-amber-300 hover:text-white font-bold transition-colors"
+            <span className="text-white/20">|</span>
+            <Link
+              href="/dealer/login"
+              className="text-[#F5B800] hover:text-amber-300 font-bold transition-colors flex items-center gap-1"
             >
-              Dealer Portal &rarr;
+              <span>Dealer Portal</span>
+              <ArrowRight size={11} />
             </Link>
           </div>
         </div>
       </div>
 
-      {/* Main Navbar */}
+      {/* Main Frosted Header */}
       <header
         className={clsx(
-          "sticky top-0 left-0 w-full z-40 transition-all duration-300 ease-in-out border-b backdrop-blur-xl",
-          {
-            "bg-white/95 border-gray-200/80 shadow-md py-3": isScrolled,
-            "bg-white/98 border-gray-100 py-4": !isScrolled,
-          }
+          "sticky top-0 left-0 w-full z-40 transition-all duration-300 ease-out border-b backdrop-blur-xl",
+          isScrolled
+            ? "bg-white/94 border-slate-200/90 shadow-lg shadow-slate-900/[0.04] py-2.5"
+            : "bg-white/98 border-slate-100 py-3.5"
         )}
       >
-        <div className="container flex items-center justify-between">
-          {/* Original Logo (No white background wrapper, no invert) */}
-          <Link href="/" className="flex items-center gap-3 z-50 group">
-            <Image 
-              src="/assets/logo/g-logo.png" 
-              alt="Goodwin" 
-              width={38} 
-              height={38} 
-              className="object-contain transition-transform group-hover:scale-105" 
+        <div className="container flex items-center justify-between gap-4">
+          {/* Brand Logo */}
+          <Link href="/" className="flex items-center gap-2.5 z-50 group shrink-0">
+            <Image
+              src="/assets/logo/g-logo.png"
+              alt="Goodwin"
+              width={36}
+              height={36}
+              className="object-contain transition-transform duration-300 group-hover:scale-105"
               priority
             />
-            <Image 
-              src="/assets/logo/Goodwin.png" 
-              alt={settings?.company_name || "Goodwin Batteries"} 
-              width={140} 
-              height={44} 
-              className="object-contain" 
+            <Image
+              src="/assets/logo/Goodwin.png"
+              alt={settings?.company_name || "Goodwin Batteries"}
+              width={134}
+              height={42}
+              className="object-contain"
               priority
             />
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden xl:flex items-center gap-5 2xl:gap-7 shrink-0">
-            <ul className="flex items-center gap-5 2xl:gap-7">
+          <nav className="hidden xl:flex items-center gap-6 2xl:gap-8 shrink-0">
+            <ul className="flex items-center gap-6 2xl:gap-7">
               <li>
                 <Link
                   href="/"
                   className={clsx(
-                    "text-xs 2xl:text-sm font-semibold tracking-wide transition-colors relative py-1",
+                    "text-[13px] font-semibold tracking-wide transition-colors relative py-1.5",
                     pathname === "/" ? "text-[#00843D] font-bold" : "text-slate-700 hover:text-[#00843D]"
                   )}
                 >
                   Home
                   {pathname === "/" && (
-                    <motion.div layoutId="navIndicator" className="absolute -bottom-1 left-0 right-0 h-[2.5px] bg-[#00843D] rounded-full" />
+                    <motion.div
+                      layoutId="navIndicator"
+                      className="absolute -bottom-0.5 left-0 right-0 h-[2px] bg-[#00843D] rounded-full"
+                    />
                   )}
                 </Link>
               </li>
 
-              {/* Products Dropdown */}
-              <li 
+              {/* Products Mega-Menu */}
+              <li
                 className="relative"
                 onMouseEnter={() => setProductsDropdownOpen(true)}
                 onMouseLeave={() => setProductsDropdownOpen(false)}
@@ -174,59 +226,82 @@ export default function Navbar() {
                 <Link
                   href="/products"
                   className={clsx(
-                    "text-xs 2xl:text-sm font-semibold tracking-wide transition-colors flex items-center gap-1 py-1",
-                    pathname.startsWith("/products") ? "text-[#00843D] font-bold" : "text-slate-700 hover:text-[#00843D]"
+                    "text-[13px] font-semibold tracking-wide transition-colors flex items-center gap-1 py-1.5",
+                    pathname.startsWith("/products")
+                      ? "text-[#00843D] font-bold"
+                      : "text-slate-700 hover:text-[#00843D]"
                   )}
                 >
                   Products
-                  <ChevronDown size={13} className={clsx("transition-transform duration-200 text-slate-500", productsDropdownOpen && "rotate-180 text-[#00843D]")} />
+                  <ChevronDown
+                    size={13}
+                    className={clsx(
+                      "transition-transform duration-200 text-slate-400",
+                      productsDropdownOpen && "rotate-180 text-[#00843D]"
+                    )}
+                  />
                 </Link>
 
                 <AnimatePresence>
                   {productsDropdownOpen && (
                     <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 10 }}
-                      transition={{ duration: 0.15 }}
-                      className="absolute top-full left-0 w-84 pt-3 z-50"
+                      initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                      transition={{ duration: 0.16, ease: "easeOut" }}
+                      className="absolute top-full -left-16 w-[440px] pt-3 z-50"
                     >
-                      <div className="bg-white border border-gray-200 rounded-2xl shadow-2xl p-3">
-                        <div className="text-[11px] font-black uppercase tracking-widest text-[#00843D] px-3 py-1.5">
-                          Battery Categories
+                      <div className="bg-white border border-slate-200 rounded-2xl shadow-2xl shadow-slate-900/10 p-3 overflow-hidden">
+                        <div className="flex items-center justify-between px-3 py-1.5 mb-1">
+                          <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#00843D]">
+                            OEM Battery Lineup
+                          </span>
+                          <span className="text-[10px] font-mono text-slate-400">30+ Models</span>
                         </div>
-                        {productCategories.map((cat) => (
+                        <div className="space-y-1">
+                          {productCategories.map((cat) => {
+                            const Icon = cat.icon;
+                            return (
+                              <Link
+                                key={cat.name}
+                                href={cat.href}
+                                className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-200/80 transition-all group"
+                                onClick={() => setProductsDropdownOpen(false)}
+                              >
+                                <div className="w-9 h-9 rounded-lg bg-emerald-50 border border-emerald-100 text-[#00843D] flex items-center justify-center shrink-0 group-hover:bg-[#00843D] group-hover:text-white transition-colors">
+                                  <Icon size={17} />
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                  <div className="flex items-center justify-between gap-2">
+                                    <span className="text-[13px] font-bold text-slate-900 group-hover:text-[#00843D] transition-colors">
+                                      {cat.name}
+                                    </span>
+                                    <span className="text-[10px] font-mono text-slate-400 shrink-0">
+                                      {cat.spec}
+                                    </span>
+                                  </div>
+                                  <div className="text-[11px] text-slate-500 leading-snug mt-0.5">
+                                    {cat.desc}
+                                  </div>
+                                </div>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                        <div className="mt-2.5 pt-2.5 border-t border-slate-100 px-3 py-1 flex justify-between items-center text-xs bg-slate-50/70 -mx-3 -mb-3 px-5 py-3">
                           <Link
-                            key={cat.name}
-                            href={cat.href}
-                            className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-emerald-50/70 transition-colors group"
+                            href="/products"
+                            className="font-bold text-[#00843D] hover:text-[#00662F] flex items-center gap-1"
                             onClick={() => setProductsDropdownOpen(false)}
                           >
-                            <span className="text-2xl mt-0.5">{cat.icon}</span>
-                            <div>
-                              <div className="text-sm font-bold text-slate-900 group-hover:text-[#00843D] transition-colors">
-                                {cat.name}
-                              </div>
-                              <div className="text-xs text-slate-500 leading-tight">
-                                {cat.desc}
-                              </div>
-                            </div>
+                            View Full Catalogue <ArrowRight size={12} />
                           </Link>
-                        ))}
-                        <div className="mt-2 pt-2 border-t border-gray-100 px-3 py-1 flex justify-between items-center text-xs">
-                          <Link 
-                            href="/products" 
-                            className="font-bold text-[#00843D] hover:underline"
+                          <Link
+                            href="/upcoming-products"
+                            className="font-bold text-amber-700 hover:text-amber-800 flex items-center gap-1"
                             onClick={() => setProductsDropdownOpen(false)}
                           >
-                            All Batteries &rarr;
-                          </Link>
-                          <Link 
-                            href="/upcoming-products" 
-                            className="font-black text-amber-600 hover:text-amber-700 hover:underline flex items-center gap-1"
-                            onClick={() => setProductsDropdownOpen(false)}
-                          >
-                            <Sparkles size={11} /> Upcoming R&D &rarr;
+                            <Sparkles size={11} /> Upcoming R&amp;D
                           </Link>
                         </div>
                       </div>
@@ -239,11 +314,13 @@ export default function Navbar() {
                 <Link
                   href="/battery-finder"
                   className={clsx(
-                    "text-xs 2xl:text-sm font-semibold tracking-wide transition-colors flex items-center gap-1.5 py-1",
-                    pathname === "/battery-finder" ? "text-[#00843D] font-bold" : "text-slate-700 hover:text-[#00843D]"
+                    "text-[13px] font-semibold tracking-wide transition-colors flex items-center gap-1.5 py-1.5",
+                    pathname === "/battery-finder"
+                      ? "text-[#00843D] font-bold"
+                      : "text-slate-700 hover:text-[#00843D]"
                   )}
                 >
-                  <Sparkles size={13} className="text-amber-500 animate-pulse" />
+                  <Sparkles size={13} className="text-[#F5B800]" />
                   Battery Finder
                 </Link>
               </li>
@@ -252,8 +329,10 @@ export default function Navbar() {
                 <Link
                   href="/dealers"
                   className={clsx(
-                    "text-xs 2xl:text-sm font-semibold tracking-wide transition-colors py-1",
-                    pathname === "/dealers" ? "text-[#00843D] font-bold" : "text-slate-700 hover:text-[#00843D]"
+                    "text-[13px] font-semibold tracking-wide transition-colors py-1.5",
+                    pathname === "/dealers"
+                      ? "text-[#00843D] font-bold"
+                      : "text-slate-700 hover:text-[#00843D]"
                   )}
                 >
                   Dealers
@@ -264,16 +343,18 @@ export default function Navbar() {
                 <Link
                   href="/about"
                   className={clsx(
-                    "text-xs 2xl:text-sm font-semibold tracking-wide transition-colors py-1",
-                    pathname === "/about" ? "text-[#00843D] font-bold" : "text-slate-700 hover:text-[#00843D]"
+                    "text-[13px] font-semibold tracking-wide transition-colors py-1.5",
+                    pathname === "/about"
+                      ? "text-[#00843D] font-bold"
+                      : "text-slate-700 hover:text-[#00843D]"
                   )}
                 >
                   About
                 </Link>
               </li>
 
-              {/* More Dropdown (Blogs, Gallery, Vision, Upcoming) */}
-              <li 
+              {/* More Dropdown */}
+              <li
                 className="relative"
                 onMouseEnter={() => setMoreDropdownOpen(true)}
                 onMouseLeave={() => setMoreDropdownOpen(false)}
@@ -281,66 +362,65 @@ export default function Navbar() {
                 <button
                   type="button"
                   className={clsx(
-                    "text-xs 2xl:text-sm font-semibold tracking-wide transition-colors flex items-center gap-1 py-1 cursor-pointer",
-                    (pathname.startsWith("/blogs") || pathname === "/gallery" || pathname === "/vision" || pathname === "/why-goodwin") 
-                      ? "text-[#00843D] font-bold" 
+                    "text-[13px] font-semibold tracking-wide transition-colors flex items-center gap-1 py-1.5 cursor-pointer",
+                    pathname.startsWith("/blogs") ||
+                      pathname === "/gallery" ||
+                      pathname === "/vision" ||
+                      pathname === "/why-goodwin" ||
+                      pathname === "/global-industry"
+                      ? "text-[#00843D] font-bold"
                       : "text-slate-700 hover:text-[#00843D]"
                   )}
                 >
-                  More
-                  <ChevronDown size={13} className={clsx("transition-transform duration-200 text-slate-500", moreDropdownOpen && "rotate-180 text-[#00843D]")} />
+                  Resources
+                  <ChevronDown
+                    size={13}
+                    className={clsx(
+                      "transition-transform duration-200 text-slate-400",
+                      moreDropdownOpen && "rotate-180 text-[#00843D]"
+                    )}
+                  />
                 </button>
 
                 <AnimatePresence>
                   {moreDropdownOpen && (
                     <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 10 }}
+                      initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 8, scale: 0.98 }}
                       transition={{ duration: 0.15 }}
-                      className="absolute top-full right-0 w-64 pt-3 z-50"
+                      className="absolute top-full right-0 w-72 pt-3 z-50"
                     >
-                      <div className="bg-white border border-gray-200 rounded-2xl shadow-2xl p-2.5">
-                        <Link
-                          href="/blogs"
-                          className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-emerald-50 text-xs font-bold text-slate-800 hover:text-[#00843D] transition-colors"
-                          onClick={() => setMoreDropdownOpen(false)}
-                        >
-                          <span>📰</span>
-                          <span>Blogs & Battery Care</span>
-                        </Link>
-                        <Link
-                          href="/gallery"
-                          className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-emerald-50 text-xs font-bold text-slate-800 hover:text-[#00843D] transition-colors"
-                          onClick={() => setMoreDropdownOpen(false)}
-                        >
-                          <span>🏭</span>
-                          <span>Manufacturing Gallery</span>
-                        </Link>
-                        <Link
-                          href="/vision"
-                          className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-emerald-50 text-xs font-bold text-slate-800 hover:text-[#00843D] transition-colors"
-                          onClick={() => setMoreDropdownOpen(false)}
-                        >
-                          <span>🚀</span>
-                          <span>Vision 2030</span>
-                        </Link>
-                        <Link
-                          href="/why-goodwin"
-                          className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-emerald-50 text-xs font-bold text-slate-800 hover:text-[#00843D] transition-colors"
-                          onClick={() => setMoreDropdownOpen(false)}
-                        >
-                          <span>⭐</span>
-                          <span>Why Goodwin?</span>
-                        </Link>
-                        <div className="mt-1 pt-1 border-t border-gray-100">
+                      <div className="bg-white border border-slate-200 rounded-2xl shadow-2xl shadow-slate-900/10 p-2">
+                        {moreLinks.map((item) => {
+                          const Icon = item.icon;
+                          return (
+                            <Link
+                              key={item.href}
+                              href={item.href}
+                              className="flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-50 text-xs font-bold text-slate-800 hover:text-[#00843D] transition-colors group"
+                              onClick={() => setMoreDropdownOpen(false)}
+                            >
+                              <span className="flex items-center gap-2.5">
+                                <Icon size={15} className="text-slate-400 group-hover:text-[#00843D] transition-colors" />
+                                <span>{item.name}</span>
+                              </span>
+                              {item.badge && (
+                                <span className="text-[9px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-50 text-[#00843D] border border-emerald-200">
+                                  {item.badge}
+                                </span>
+                              )}
+                            </Link>
+                          );
+                        })}
+                        <div className="mt-1.5 pt-1.5 border-t border-slate-100">
                           <Link
                             href="/dealer-distributor"
-                            className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-emerald-50 text-xs font-bold text-[#00843D] transition-colors"
+                            className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-emerald-50/70 hover:bg-emerald-50 text-xs font-bold text-[#00843D] transition-colors"
                             onClick={() => setMoreDropdownOpen(false)}
                           >
-                            <span>💼</span>
-                            <span>Become a Dealer</span>
+                            <Briefcase size={15} />
+                            <span>Become a Dealer Partner</span>
                           </Link>
                         </div>
                       </div>
@@ -351,77 +431,63 @@ export default function Navbar() {
             </ul>
           </nav>
 
-          {/* Desktop Actions (Strictly xl:flex to match nav breakpoint) */}
-          <div className="hidden xl:flex items-center gap-2.5 2xl:gap-3 shrink-0">
-            {/* Customer Login / My Account */}
+          {/* Desktop Right Actions */}
+          <div className="hidden xl:flex items-center gap-2.5 shrink-0">
             <Link
               href={isLoggedIn ? "/account/orders" : "/account/login"}
               className={clsx(
-                "flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-full transition-all border shadow-xs shrink-0",
-                isLoggedIn 
-                  ? "bg-emerald-50 text-[#00843D] border-emerald-300 hover:bg-emerald-100" 
-                  : "bg-white text-slate-800 border-slate-300 hover:border-[#00843D] hover:text-[#00843D]"
+                "flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-xl transition-all border shrink-0",
+                isLoggedIn
+                  ? "bg-emerald-50 text-[#00843D] border-emerald-200 hover:bg-emerald-100"
+                  : "bg-slate-50 text-slate-800 border-slate-200 hover:border-[#00843D] hover:text-[#00843D]"
               )}
               title={isLoggedIn ? "View My Orders & Account" : "Customer Login with Mobile OTP"}
             >
               <User size={14} className={isLoggedIn ? "text-[#00843D]" : "text-slate-600"} />
-              <span>{isLoggedIn ? (customerName ? `Hi, ${customerName.split(" ")[0]}` : "My Account") : "Login / Account"}</span>
+              <span>{isLoggedIn ? (customerName ? `Hi, ${customerName.split(" ")[0]}` : "Account") : "Login"}</span>
             </Link>
 
-            {/* My Orders / Tracking */}
             <Link
               href="/account/orders"
-              className="flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-[#00843D] border border-gray-300 hover:border-[#00843D] px-3 py-2 rounded-full transition-all bg-white shadow-xs shrink-0"
-              title="Track live orders & download GST invoice"
+              className="flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-[#00843D] border border-slate-200 hover:border-[#00843D] px-3 py-2 rounded-xl transition-all bg-white shrink-0"
+              title="Track orders & GST invoices"
             >
               <Truck size={14} className="text-[#00843D]" />
               <span>Orders</span>
             </Link>
 
-            {/* Cart Trigger */}
             <button
               onClick={openCart}
-              className="relative p-2.5 rounded-full bg-slate-100 hover:bg-emerald-50 text-slate-800 hover:text-[#00843D] transition-colors border border-slate-200 hover:border-emerald-300 flex items-center justify-center group shrink-0"
+              className="relative p-2.5 rounded-xl bg-slate-100 hover:bg-emerald-50 text-slate-800 hover:text-[#00843D] transition-colors border border-slate-200 hover:border-emerald-300 flex items-center justify-center group shrink-0 cursor-pointer"
               aria-label="View Cart"
             >
-              <ShoppingBag size={18} className="transition-transform group-hover:scale-110" />
+              <ShoppingBag size={17} className="transition-transform group-hover:scale-105" />
               {itemCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#00843D] text-white text-[11px] font-black rounded-full flex items-center justify-center shadow-md animate-in zoom-in-50">
+                <span className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-[#00843D] text-white text-[10px] font-mono font-bold rounded-full flex items-center justify-center shadow-md">
                   {itemCount}
                 </span>
               )}
             </button>
 
-            {/* Become a dealer - on extra wide screens */}
-            <Link
-              href="/dealer-distributor"
-              className="hidden 2xl:flex text-xs font-bold text-slate-700 hover:text-[#00843D] border border-gray-300 hover:border-[#00843D] px-3.5 py-2 rounded-full items-center gap-1.5 transition-all bg-white shadow-xs shrink-0"
-            >
-              <Briefcase size={14} className="text-[#00843D]" />
-              <span>Dealer Partner</span>
-            </Link>
-
             <Link
               href="/battery-finder"
-              className="text-xs font-black uppercase tracking-wider bg-[#00843D] hover:bg-[#006830] text-white px-4 2xl:px-5 py-2 rounded-full flex items-center gap-1.5 shadow-md shadow-emerald-700/20 hover:shadow-lg transition-all active:scale-[0.98] shrink-0"
+              className="text-xs font-bold uppercase tracking-wider bg-[#0B1215] hover:bg-[#00843D] text-white px-4 2xl:px-5 py-2.5 rounded-xl flex items-center gap-1.5 shadow-md transition-all active:scale-[0.98] shrink-0"
             >
-              <BatteryCharging size={15} />
+              <BatteryCharging size={15} className="text-emerald-400" />
               <span>Find Battery</span>
             </Link>
           </div>
 
           {/* Mobile & Tablet Right Controls */}
           <div className="flex items-center gap-2 xl:hidden shrink-0">
-            {/* Customer Login direct icon/button on mobile header */}
             <Link
               href={isLoggedIn ? "/account/orders" : "/account/login"}
               className={clsx(
                 "flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-xl border transition-colors",
                 isLoggedIn
-                  ? "bg-emerald-50 text-[#00843D] border-emerald-300"
+                  ? "bg-emerald-50 text-[#00843D] border-emerald-200"
                   : "bg-slate-50 text-slate-800 hover:text-[#00843D] border-slate-200"
               )}
-              title="Customer Login / Account"
             >
               <User size={14} className="text-[#00843D]" />
               <span>{isLoggedIn ? "Account" : "Login"}</span>
@@ -432,114 +498,90 @@ export default function Navbar() {
               className="relative p-2 rounded-xl bg-slate-100 hover:bg-emerald-50 text-slate-800 hover:text-[#00843D] transition-colors border border-slate-200"
               aria-label="View Cart"
             >
-              <ShoppingBag size={20} />
+              <ShoppingBag size={19} />
               {itemCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#00843D] text-white text-[10px] font-black rounded-full flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#00843D] text-white text-[10px] font-mono font-bold rounded-full flex items-center justify-center">
                   {itemCount}
                 </span>
               )}
             </button>
+
             <button
               className="z-50 text-slate-800 p-2 rounded-xl bg-slate-100 hover:bg-slate-200 transition-colors focus-visible:outline-none"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             >
-              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Drawer (Light Theme) */}
+      {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="fixed inset-0 z-30 bg-white text-slate-900 xl:hidden flex flex-col pt-24 pb-8 px-6 overflow-y-auto"
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
+            className="fixed inset-0 z-30 bg-[#0B1215] text-white xl:hidden flex flex-col pt-24 pb-8 px-6 overflow-y-auto"
           >
-            {/* Customer Login & Order Banner in Mobile Drawer */}
-            <div className="mb-4 p-4 rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 flex items-center justify-between shadow-xs">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#00843D] text-white flex items-center justify-center">
-                  <User size={20} />
-                </div>
-                <div>
-                  <div className="text-xs font-black text-slate-900 uppercase">
-                    {isLoggedIn ? (customerName || "Customer Account") : "Customer Account"}
-                  </div>
-                  <div className="text-[11px] text-slate-500 font-medium">
-                    {isLoggedIn ? "View Orders & Invoices" : "OTP Login / Track Orders"}
-                  </div>
-                </div>
-              </div>
-              <Link 
-                href={isLoggedIn ? "/account/orders" : "/account/login"} 
-                onClick={() => setMobileMenuOpen(false)}
-                className="bg-[#00843D] text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm hover:bg-[#006830] transition-colors"
-              >
-                {isLoggedIn ? "Orders →" : "Login →"}
-              </Link>
-            </div>
-
-            {/* Quick Helpline Banner */}
-            <div className="mb-6 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+            {/* Account & Helpline Card */}
+            <div className="mb-6 p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between">
               <div>
-                <div className="text-xs text-[#00843D] font-bold uppercase tracking-wider">Helpline</div>
-                <a href="tel:9220404411" className="text-lg font-black text-slate-900 hover:text-[#00843D]">9220404411</a>
+                <div className="text-[10px] font-mono uppercase tracking-widest text-emerald-400">
+                  24/7 Care Helpline
+                </div>
+                <a href="tel:9220404411" className="text-lg font-mono font-bold text-white">
+                  92204 04411
+                </a>
               </div>
-              <Link 
-                href="/warranty" 
+              <Link
+                href="/warranty"
                 onClick={() => setMobileMenuOpen(false)}
-                className="bg-[#00843D] text-white text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1 shadow-sm"
+                className="bg-[#00843D] text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5"
               >
                 <ShieldCheck size={14} /> Warranty
               </Link>
             </div>
 
-            <nav className="flex flex-col gap-3 flex-1">
+            <nav className="flex flex-col gap-1 flex-1">
               {[
                 { name: "Home", href: "/" },
-                { name: "👤 Customer Login & Orders", href: "/account/login" },
                 { name: "Products & Catalogue", href: "/products" },
-                { name: "Upcoming Innovations", href: "/upcoming-products" },
                 { name: "Vehicle Battery Finder", href: "/battery-finder" },
+                { name: "Global Battery Directory", href: "/global-industry" },
+                { name: "Locate Authorized Dealer", href: "/dealers" },
+                { name: "Check Warranty Status", href: "/warranty" },
+                { name: "Customer Login & Orders", href: "/account/login" },
+                { name: "Upcoming Innovations", href: "/upcoming-products" },
                 { name: "Manufacturing Gallery", href: "/gallery" },
                 { name: "Blogs & Technical Care", href: "/blogs" },
-                { name: "Our Vision & Mission", href: "/vision" },
-                { name: "Why Goodwin", href: "/why-goodwin" },
-                { name: "Locate Dealer", href: "/dealers" },
-                { name: "Check Warranty Status", href: "/warranty" },
+                { name: "Vision & Mission 2030", href: "/vision" },
                 { name: "About Goodwin", href: "/about" },
                 { name: "Support & Contact", href: "/support" },
                 { name: "Dealer Portal", href: "/dealer/login" },
-              ].map((link, i) => (
-                <motion.div
-                  key={link.name}
-                  initial={{ opacity: 0, x: -15 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.04 }}
+              ].map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={clsx(
+                    "text-base font-heading font-bold py-2.5 border-b border-white/10 flex items-center justify-between transition-colors",
+                    pathname === link.href ? "text-emerald-400" : "text-slate-200 hover:text-emerald-400"
+                  )}
+                  onClick={() => setMobileMenuOpen(false)}
                 >
-                  <Link
-                    href={link.href}
-                    className={clsx(
-                      "text-lg font-heading font-bold transition-colors py-1.5 block border-b border-gray-100",
-                      pathname === link.href ? "text-[#00843D]" : "text-slate-700 hover:text-[#00843D]"
-                    )}
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    {link.name}
-                  </Link>
-                </motion.div>
+                  <span>{link.name}</span>
+                  <ArrowRight size={14} className="text-white/30" />
+                </Link>
               ))}
             </nav>
-            
-            <div className="flex flex-col gap-3 mt-6 pt-4 border-t border-gray-200">
+
+            <div className="flex flex-col gap-3 mt-6 pt-4 border-t border-white/10">
               <Link
                 href="/battery-finder"
-                className="w-full py-3.5 bg-[#00843D] text-white text-center rounded-xl font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-md shadow-emerald-700/20 active:scale-95 transition-transform"
+                className="w-full py-3.5 bg-[#00843D] text-white text-center rounded-xl font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 <BatteryCharging size={18} />
@@ -547,11 +589,11 @@ export default function Navbar() {
               </Link>
               <Link
                 href="/dealer-distributor"
-                className="w-full py-3 border border-gray-300 text-slate-800 text-center rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 active:scale-95 transition-transform hover:bg-slate-50"
+                className="w-full py-3 border border-white/20 text-white text-center rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-white/5"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                <Briefcase size={16} className="text-[#00843D]" />
-                Become a Dealer / Partner
+                <Briefcase size={15} className="text-emerald-400" />
+                Become a Dealer / Distributor
               </Link>
             </div>
           </motion.div>

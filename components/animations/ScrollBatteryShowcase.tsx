@@ -125,7 +125,7 @@ export default function ScrollBatteryShowcase() {
   return (
     <section
       ref={sectionRef}
-      className="py-24 bg-slate-950 text-white relative overflow-hidden border-y border-slate-800"
+      className="py-24 bg-[#0B1215] text-white relative overflow-hidden border-y border-white/10"
     >
       {/* Dynamic Atmospheric Glow */}
       <div
