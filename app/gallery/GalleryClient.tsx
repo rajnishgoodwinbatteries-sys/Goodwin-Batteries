@@ -142,42 +142,41 @@ export default function GalleryClient() {
 
   return (
     <div className="w-full">
-      {/* 1. Hero Header */}
-      <section className="bg-gradient-to-b from-slate-50 via-white to-slate-50 py-16 md:py-20 border-b border-slate-200 relative overflow-hidden">
-        <div className="absolute right-0 top-0 w-1/3 h-full bg-emerald-500/10 blur-[120px] pointer-events-none" />
+      {/* 1. Unified Obsidian OEM Hero */}
+      <section className="bg-obsidian-hero bg-grid-pattern-dark text-white py-14 md:py-20 border-b border-white/10 relative overflow-hidden">
         <div className="container relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-300 bg-emerald-50 mb-6 shadow-sm">
-            <Camera size={14} className="text-[#00843D]" />
-            <span className="text-[#00843D] text-xs font-black tracking-widest uppercase">
-              Official Media & Manufacturing Showcase
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 mb-5">
+            <Camera size={14} className="text-emerald-400" />
+            <span className="text-emerald-300 text-[11px] font-mono font-bold tracking-widest uppercase">
+              Official Media &amp; Manufacturing Showcase
             </span>
           </div>
 
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-black text-slate-900 mb-6 uppercase tracking-tight">
-            GOODWIN <span className="text-[#00843D]">IN ACTION</span>
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-black text-white mb-5 uppercase tracking-tight">
+            GOODWIN <span className="text-emerald-400">IN ACTION</span>
           </h1>
 
-          <p className="text-slate-600 text-base sm:text-lg max-w-2xl leading-relaxed mb-8">
-            Step behind the scenes into our precision manufacturing plant, quality testing laboratories, and real-world automotive deployments across India. Experience the engineering excellence that powers every Goodwin battery.
+          <p className="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed mb-8">
+            Step behind the scenes into our precision manufacturing plant, quality testing laboratories, and real-world automotive deployments across India.
           </p>
 
           {/* Quick Metrics */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl">
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-              <div className="text-2xl font-black text-[#00843D]">50,000+</div>
-              <div className="text-xs text-slate-500 font-medium">Sq. Ft. Plant Footprint</div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 max-w-3xl">
+            <div className="bg-white/[0.06] p-4 rounded-2xl border border-white/10">
+              <div className="text-2xl font-mono font-black text-emerald-400">50,000+</div>
+              <div className="text-xs text-slate-300 font-medium mt-0.5">Sq. Ft. Plant Footprint</div>
             </div>
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-              <div className="text-2xl font-black text-amber-600">30G</div>
-              <div className="text-xs text-slate-500 font-medium">Shock & Vibration Testing</div>
+            <div className="bg-white/[0.06] p-4 rounded-2xl border border-white/10">
+              <div className="text-2xl font-mono font-black text-[#F5B800]">30G</div>
+              <div className="text-xs text-slate-300 font-medium mt-0.5">Shock &amp; Vibration Testing</div>
             </div>
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-              <div className="text-2xl font-black text-slate-900">99.8%</div>
-              <div className="text-xs text-slate-500 font-medium">First Start Reliability</div>
+            <div className="bg-white/[0.06] p-4 rounded-2xl border border-white/10">
+              <div className="text-2xl font-mono font-black text-white">99.8%</div>
+              <div className="text-xs text-slate-300 font-medium mt-0.5">First Start Reliability</div>
             </div>
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-              <div className="text-2xl font-black text-blue-600">100%</div>
-              <div className="text-xs text-slate-500 font-medium">Closed-Loop Eco Recycling</div>
+            <div className="bg-white/[0.06] p-4 rounded-2xl border border-white/10">
+              <div className="text-2xl font-mono font-black text-emerald-400">100%</div>
+              <div className="text-xs text-slate-300 font-medium mt-0.5">Closed-Loop Eco Recycling</div>
             </div>
           </div>
         </div>

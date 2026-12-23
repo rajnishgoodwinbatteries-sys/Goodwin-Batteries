@@ -107,18 +107,18 @@ function DealerLocatorContent() {
   };
 
   return (
-    <div className="flex flex-col w-full min-h-screen pt-20 bg-slate-50 text-slate-900">
-      {/* Header */}
-      <section className="bg-gradient-to-b from-white via-slate-50 to-white py-16 border-b border-slate-200 text-center">
-        <div className="container max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#00843D] text-xs font-black uppercase tracking-widest mb-4">
-            <ShieldCheck size={14} /> Nationwide Certified Network
+    <div className="flex flex-col w-full min-h-screen bg-[#F6F8F7] text-slate-900">
+      {/* Unified Obsidian Hero */}
+      <section className="bg-obsidian-hero bg-grid-pattern-dark text-white py-14 md:py-20 border-b border-white/10 text-center relative overflow-hidden">
+        <div className="container max-w-3xl relative z-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/35 text-emerald-300 text-[11px] font-mono font-bold uppercase tracking-widest mb-5">
+            <ShieldCheck size={14} className="text-emerald-400" /> Nationwide Certified Network
           </div>
-          <h1 className="text-4xl md:text-5xl font-heading font-black text-slate-900 mb-4 tracking-tight">
-            FIND A GOODWIN <span className="text-[#00843D]">DEALER</span>
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-black text-white uppercase mb-4 tracking-tight">
+            FIND A GOODWIN <span className="text-emerald-400">DEALER</span>
           </h1>
-          <p className="text-slate-600 text-base max-w-xl mx-auto">
-            Locate authorized Goodwin battery sales, free doorstep fitment partners, and certified warranty claim centres near you.
+          <p className="text-slate-300 text-base max-w-xl mx-auto">
+            Locate authorized Goodwin battery sales, fitment partners, and certified warranty claim centres near you.
           </p>
 
           {/* Search Box */}
@@ -128,7 +128,7 @@ function DealerLocatorContent() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by City, State, or 6-digit Pincode (e.g. Delhi, Mumbai, 110054)..."
-              className="w-full bg-white border-2 border-slate-200 focus:border-[#00843D] rounded-2xl pl-12 pr-4 py-4 text-sm font-bold text-slate-900 placeholder-slate-400 focus:outline-none shadow-md transition-all"
+              className="w-full bg-white border border-white/20 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/30 rounded-2xl pl-12 pr-4 py-4 text-sm font-bold text-slate-900 placeholder:text-slate-400 focus:outline-none shadow-xl transition-all"
             />
             <Search size={20} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
           </div>

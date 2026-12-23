@@ -54,22 +54,21 @@ export default function BlogsClient({ initialPosts, rssNews }: BlogsClientProps)
 
   return (
     <div className="w-full">
-      {/* 1. Header & Search Banner */}
-      <section className="bg-gradient-to-b from-slate-50 via-white to-slate-50 py-16 md:py-20 border-b border-slate-200 relative overflow-hidden">
-        <div className="absolute right-0 top-0 w-1/3 h-full bg-emerald-500/10 blur-[120px] pointer-events-none" />
+      {/* 1. Unified Obsidian Header & Search Banner */}
+      <section className="bg-obsidian-hero bg-grid-pattern-dark text-white py-14 md:py-20 border-b border-white/10 relative overflow-hidden">
         <div className="container relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-300 bg-emerald-50 mb-6 shadow-sm">
-            <Sparkles size={14} className="text-[#00843D]" />
-            <span className="text-[#00843D] text-xs font-black tracking-widest uppercase">
-              Goodwin Knowledge & Care Hub
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 mb-5">
+            <Sparkles size={14} className="text-emerald-400" />
+            <span className="text-emerald-300 text-[11px] font-mono font-bold tracking-widest uppercase">
+              Goodwin Knowledge &amp; Care Hub
             </span>
           </div>
 
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-black text-slate-900 mb-6 uppercase tracking-tight">
-            BATTERY INSIGHTS & <span className="text-[#00843D]">EXPERT GUIDES</span>
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-black text-white mb-5 uppercase tracking-tight">
+            BATTERY INSIGHTS &amp; <span className="text-emerald-400">EXPERT GUIDES</span>
           </h1>
 
-          <p className="text-slate-600 text-base sm:text-lg max-w-2xl leading-relaxed mb-8">
+          <p className="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed mb-8">
             Authored by Goodwin&apos;s electrochemical engineers. Discover professional battery sizing advice, seasonal maintenance checklists, and technology breakdowns engineered for Indian driving and power conditions.
           </p>
 
@@ -81,12 +80,12 @@ export default function BlogsClient({ initialPosts, rssNews }: BlogsClientProps)
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by vehicle, battery type (e.g. Inverter, VRLA, Tractor, Sulfation)..."
-              className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white border border-slate-300 focus:border-[#00843D] focus:ring-2 focus:ring-emerald-500/20 text-sm text-slate-800 placeholder:text-slate-400 shadow-sm outline-none transition-all"
+              className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white border border-white/20 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/30 text-sm text-slate-900 placeholder:text-slate-400 shadow-xl outline-none transition-all"
             />
             {searchQuery && (
               <button 
                 onClick={() => setSearchQuery("")}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-600"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 hover:text-slate-800"
               >
                 Clear
               </button>

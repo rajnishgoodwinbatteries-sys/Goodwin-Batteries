@@ -74,38 +74,37 @@ export default function VisionPage() {
   ];
 
   return (
-    <main className="min-h-screen pt-16 bg-white text-slate-900">
-      {/* 1. Hero Section */}
-      <section className="bg-gradient-to-b from-slate-50 via-white to-slate-50 py-16 md:py-24 border-b border-slate-200 relative overflow-hidden">
-        <div className="absolute right-0 top-0 w-1/3 h-full bg-emerald-500/10 blur-[120px] pointer-events-none" />
+    <main className="min-h-screen bg-[#F6F8F7] text-slate-900">
+      {/* 1. Unified Obsidian OEM Hero */}
+      <section className="bg-obsidian-hero bg-grid-pattern-dark text-white py-14 md:py-20 border-b border-white/10 relative overflow-hidden">
         <div className="container relative z-10 max-w-5xl">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-300 bg-emerald-50 mb-6 shadow-sm">
-            <Compass size={14} className="text-[#00843D]" />
-            <span className="text-[#00843D] text-xs font-black tracking-widest uppercase">
-              Corporate Philosophy & Purpose
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 mb-5">
+            <Compass size={14} className="text-emerald-400" />
+            <span className="text-emerald-300 text-[11px] font-mono font-bold tracking-widest uppercase">
+              Corporate Philosophy &amp; Purpose
             </span>
           </div>
 
-          <h1 className="text-4xl md:text-6xl font-heading font-black text-slate-900 mb-6 uppercase tracking-tight leading-[1.08]">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-black text-white mb-5 uppercase tracking-tight leading-[1.06]">
             POWERING PROGRESS, <br />
-            <span className="text-[#00843D]">SUSTAINING TRUST.</span>
+            <span className="text-emerald-400">SUSTAINING TRUST.</span>
           </h1>
 
-          <p className="text-slate-600 text-lg md:text-xl leading-relaxed max-w-3xl mb-10">
+          <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-3xl mb-8">
             At Goodwin Batteries, our purpose extends beyond chemistry and lead grids. We engineer the unwavering reliability that starts your morning commute, powers rural harvests, keeps life-saving hospital equipment running, and safeguards home comfort during summer blackouts.
           </p>
 
-          <div className="flex flex-wrap gap-4 text-xs font-bold text-slate-700">
-            <div className="px-4 py-2.5 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center gap-2">
-              <CheckCircle2 size={16} className="text-[#00843D]" />
+          <div className="flex flex-wrap gap-3 text-xs font-mono text-slate-200">
+            <div className="px-3.5 py-2 rounded-xl bg-white/[0.06] border border-white/10 flex items-center gap-2">
+              <CheckCircle2 size={14} className="text-emerald-400" />
               <span>99.8% First-Start Reliability Benchmark</span>
             </div>
-            <div className="px-4 py-2.5 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center gap-2">
-              <CheckCircle2 size={16} className="text-[#00843D]" />
+            <div className="px-3.5 py-2 rounded-xl bg-white/[0.06] border border-white/10 flex items-center gap-2">
+              <CheckCircle2 size={14} className="text-emerald-400" />
               <span>100% Green Lead Circularity</span>
             </div>
-            <div className="px-4 py-2.5 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center gap-2">
-              <CheckCircle2 size={16} className="text-[#00843D]" />
+            <div className="px-3.5 py-2 rounded-xl bg-white/[0.06] border border-white/10 flex items-center gap-2">
+              <CheckCircle2 size={14} className="text-emerald-400" />
               <span>Pan-India Paperless E-Warranty</span>
             </div>
           </div>

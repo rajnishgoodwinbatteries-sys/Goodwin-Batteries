@@ -1,4 +1,5 @@
 import { ShieldCheck, Zap, Activity, Users, Settings, Wrench } from "lucide-react";
+import PageHero from "@/components/layout/PageHero";
 
 export default function WhyGoodwinPage() {
   const reasons = [
@@ -11,22 +12,18 @@ export default function WhyGoodwinPage() {
   ];
 
   return (
-    <div className="flex flex-col w-full min-h-screen pt-20">
-      <section className="bg-surface py-20 border-b border-border relative overflow-hidden">
-        <div className="absolute right-0 top-0 w-1/2 h-full bg-brand/10 blur-[100px] pointer-events-none" />
-        <div className="container relative z-10">
-          <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold text-foreground mb-6">
-              WHY <span className="text-brand">GOODWIN?</span>
-            </h1>
-            <p className="text-muted-foreground text-lg md:text-xl leading-relaxed">
-              Here&apos;s why thousands of customers, drivers, and commercial fleet owners across India choose Goodwin Batteries as their trusted power partner to keep moving forward with complete confidence.
-            </p>
-          </div>
-        </div>
-      </section>
+    <div className="flex flex-col w-full min-h-screen bg-white text-slate-900">
+      <PageHero
+        eyebrow="The Goodwin Advantage"
+        title={
+          <>
+            WHY <span className="text-emerald-400">GOODWIN?</span>
+          </>
+        }
+        description="Here's why customers, drivers, and commercial fleet owners across India choose Goodwin Batteries as their trusted power partner to keep moving forward with complete confidence."
+      />
 
-      <section className="py-24 bg-background">
+      <section className="py-16 md:py-20 bg-[#F6F8F7]">
         <div className="container">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {reasons.map((reason, index) => (

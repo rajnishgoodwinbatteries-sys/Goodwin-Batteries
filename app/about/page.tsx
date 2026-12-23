@@ -7,11 +7,11 @@ import { motion } from "framer-motion";
 
 export default function AboutPage() {
   return (
-    <div className="flex flex-col w-full min-h-screen pt-20">
+    <div className="flex flex-col w-full min-h-screen bg-white text-slate-900">
       
-      {/* 1. Hero & Who We Are */}
-      <section className="relative w-full h-[60vh] min-h-[500px] flex items-center justify-center overflow-hidden bg-surface">
-        <div className="absolute inset-0 z-0">
+      {/* 1. Unified Obsidian OEM Hero */}
+      <section className="relative w-full py-16 md:py-24 flex items-center justify-center overflow-hidden bg-obsidian-hero bg-grid-pattern-dark text-white border-b border-white/10">
+        <div className="absolute inset-0 z-0 opacity-20">
           <Image 
             src="/assets/about/about-hero.jpg" 
             alt="Goodwin Batteries Premium Automotive Battery" 
@@ -19,26 +19,26 @@ export default function AboutPage() {
             className="object-cover"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-surface/90 via-surface/80 to-surface/20 z-10" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0B1215] via-[#0B1215]/85 to-[#0B1215]/60 z-10" />
         </div>
 
-        <div className="container relative z-20 flex flex-col items-start pt-12">
+        <div className="container relative z-20 flex flex-col items-start">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
+            transition={{ duration: 0.65, ease: "easeOut" }}
             className="max-w-3xl"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-white/50 backdrop-blur-md mb-6">
-              <span className="w-2 h-2 rounded-full bg-brand animate-pulse" />
-              <span className="text-foreground text-xs font-bold tracking-widest uppercase">Who We Are</span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 mb-5">
+              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+              <span className="text-emerald-300 text-[11px] font-mono font-bold tracking-widest uppercase">Who We Are</span>
             </div>
             
-            <h1 className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold text-foreground leading-[1.1] tracking-tight mb-6 uppercase">
-              DRIVING POWER, <span className="text-brand">DELIVERING TRUST.</span>
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-black text-white leading-[1.06] tracking-tight mb-5 uppercase">
+              DRIVING POWER, <span className="text-emerald-400">DELIVERING TRUST.</span>
             </h1>
             
-            <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl leading-relaxed">
+            <p className="text-base md:text-lg text-slate-300 max-w-2xl leading-relaxed">
               We are committed to providing robust, technologically advanced, and long-lasting energy storage solutions that empower Indian industries, vehicles, and everyday lives.
             </p>
           </motion.div>

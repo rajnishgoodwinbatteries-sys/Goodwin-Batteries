@@ -16,17 +16,16 @@ export default async function FindYourBatteryPage({
   const params = await searchParams;
 
   return (
-    <div className="flex flex-col w-full min-h-screen pt-20 bg-white">
-      <section className="bg-gradient-to-b from-slate-50 via-white to-slate-50 py-14 md:py-16 border-b border-slate-200 relative overflow-hidden bg-grid-pattern">
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-[110px] pointer-events-none" />
+    <div className="flex flex-col w-full min-h-screen bg-[#F6F8F7] text-slate-900">
+      <section className="bg-obsidian-hero bg-grid-pattern-dark text-white py-14 md:py-16 border-b border-white/10 relative overflow-hidden">
         <div className="container relative z-10 text-center max-w-4xl">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-50 text-[#00843D] text-xs font-black tracking-widest uppercase mb-4">
-            <Zap size={14} className="text-amber-500" /> Instant Match Engine • 575+ OEM Fitments
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 text-emerald-300 text-[11px] font-mono font-bold tracking-widest uppercase mb-5">
+            <Zap size={13} className="text-[#F5B800]" /> Instant Match Engine • 575+ OEM Fitments
           </div>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-black text-slate-900 mb-4 uppercase tracking-tight">
-            GOODWIN <span className="text-[#00843D]">BATTERY FINDER</span>
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-black text-white mb-4 uppercase tracking-tight">
+            GOODWIN <span className="text-emerald-400">BATTERY FINDER</span>
           </h1>
-          <p className="text-slate-600 text-base md:text-lg max-w-2xl mx-auto mb-8">
+          <p className="text-slate-300 text-base md:text-lg max-w-2xl mx-auto mb-8">
             Select your vehicle make &amp; model—or search instantly—to get OEM-verified Goodwin battery matches with warranty tiers, live pricing, and doorstep delivery.
           </p>
 
@@ -39,9 +38,9 @@ export default async function FindYourBatteryPage({
             ].map((item) => (
               <div
                 key={item.label}
-                className="flex items-center justify-center gap-2 bg-white/90 border border-slate-200 rounded-xl py-2.5 px-3 text-xs font-bold text-slate-700 shadow-xs"
+                className="flex items-center justify-center gap-2 bg-white/[0.06] border border-white/10 rounded-xl py-2.5 px-3 text-xs font-mono font-bold text-slate-200"
               >
-                <item.icon size={15} className="text-[#00843D] shrink-0" />
+                <item.icon size={14} className="text-emerald-400 shrink-0" />
                 <span>{item.label}</span>
               </div>
             ))}

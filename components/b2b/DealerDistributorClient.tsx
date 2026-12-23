@@ -333,17 +333,7 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
       {/* =========================================================
           SECTION 1: HERO BANNER (Deep Navy + Electric Blue + White)
          ========================================================= */}
-      <section className="relative bg-[#071426] text-white overflow-hidden border-b border-slate-800">
-        {/* Subtle Electric Blue & Navy Radial Lighting */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse 65% 55% at 78% 35%, rgba(14, 165, 233, 0.22) 0%, transparent 65%), radial-gradient(ellipse 50% 45% at 12% 85%, rgba(37, 99, 235, 0.16) 0%, transparent 60%)",
-          }}
-        />
-        <div className="absolute inset-0 bg-grid-pattern-dark opacity-70 pointer-events-none" />
-
+      <section className="relative bg-obsidian-hero bg-grid-pattern-dark text-white overflow-hidden border-b border-white/10">
         <div className="container relative z-10 py-14 sm:py-20 lg:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Conversion Column */}
@@ -360,17 +350,17 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
                     priority
                   />
                 </div>
-                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/35 text-sky-300 text-xs font-mono font-bold uppercase tracking-wider">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-mono font-bold uppercase tracking-wider">
                   Looking for a Reliable Battery Supply Partner?
                 </span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-black text-white uppercase tracking-tight leading-[1.06] mb-4">
                 BUILD YOUR BATTERY BUSINESS WITH{" "}
-                <span className="text-sky-400">GOODWIN.</span>
+                <span className="text-emerald-400">GOODWIN.</span>
               </h1>
 
-              <p className="text-sm sm:text-base font-mono font-semibold text-sky-200 tracking-wide mb-4">
+              <p className="text-sm sm:text-base font-mono font-semibold text-emerald-200 tracking-wide mb-4">
                 Dealer &amp; Distributor Opportunities | Wholesale Battery Supply | Pan-India Business Enquiries
               </p>
 
@@ -389,7 +379,7 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
                     key={item}
                     className="flex items-center gap-2.5 px-3.5 py-3 rounded-xl bg-white/[0.06] border border-white/10"
                   >
-                    <CheckCircle2 size={16} className="text-sky-400 shrink-0" />
+                    <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
                     <span className="text-xs font-semibold text-slate-100 leading-snug">
                       {item}
                     </span>
@@ -415,7 +405,7 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => handleWhatsAppClick("hero_section", "distributor")}
-                  className="bg-sky-500/15 hover:bg-sky-500/25 text-white border border-sky-400/40 px-7 py-4 rounded-xl font-heading font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+                  className="bg-emerald-500/15 hover:bg-emerald-500/25 text-white border border-emerald-400/40 px-7 py-4 rounded-xl font-heading font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
                 >
                   <span>BECOME A GOODWIN DISTRIBUTOR</span>
                   <ArrowRight size={16} />
@@ -424,13 +414,13 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
 
               <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-400">
                 <span className="flex items-center gap-1.5">
-                  <Phone size={13} className="text-sky-400" />
+                  <Phone size={13} className="text-emerald-400" />
                   B2B Desk ({B2B_CONTACT_NAME}):{" "}
                   <strong className="font-mono text-white">{B2B_WHATSAPP_DISPLAY}</strong>
                 </span>
                 <a
                   href="#b2b-enquiry-form"
-                  className="text-sky-300 hover:text-white underline underline-offset-4 font-semibold"
+                  className="text-emerald-300 hover:text-white underline underline-offset-4 font-semibold"
                 >
                   Or submit the B2B Enquiry Form &darr;
                 </a>
@@ -442,20 +432,20 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
               <div className="relative rounded-3xl bg-gradient-to-b from-white/[0.08] to-white/[0.03] border border-white/15 p-6 sm:p-8 shadow-2xl">
                 <div className="flex items-center justify-between gap-2 mb-5 pb-4 border-b border-white/10">
                   <div>
-                    <div className="text-[10px] font-mono uppercase tracking-widest text-sky-400 font-bold">
+                    <div className="text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-bold">
                       GOODWIN BATTERIES • B2B TRADE
                     </div>
                     <div className="text-sm font-heading font-bold text-white">
                       YOUR TRUSTED POWER SOURCE.
                     </div>
                   </div>
-                  <span className="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/30 text-sky-300 text-[10px] font-mono font-bold uppercase">
+                  <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[10px] font-mono font-bold uppercase">
                     Wholesale Only
                   </span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4 items-center mb-6">
-                  <div className="relative h-44 sm:h-52 rounded-2xl bg-[#0B1D36] border border-white/10 p-3 flex items-center justify-center">
+                  <div className="relative h-44 sm:h-52 rounded-2xl bg-[#121C21] border border-white/10 p-3 flex items-center justify-center">
                     <Image
                       src="/assets/products/goodwin-12vgw-tz5lb.png"
                       alt="Goodwin Two-Wheeler Battery"
@@ -464,7 +454,7 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
                       priority
                     />
                   </div>
-                  <div className="relative h-44 sm:h-52 rounded-2xl bg-[#0B1D36] border border-white/10 p-3 flex items-center justify-center">
+                  <div className="relative h-44 sm:h-52 rounded-2xl bg-[#121C21] border border-white/10 p-3 flex items-center justify-center">
                     <Image
                       src="/assets/products/Inverter Batteries.png"
                       alt="Goodwin Inverter Battery"
@@ -475,7 +465,7 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
                   </div>
                 </div>
 
-                <div className="rounded-2xl bg-[#0B1D36] border border-sky-400/25 p-4 flex items-center justify-between gap-3">
+                <div className="rounded-2xl bg-[#121C21] border border-emerald-400/25 p-4 flex items-center justify-between gap-3">
                   <div>
                     <div className="text-[10px] font-mono uppercase tracking-widest text-slate-400">
                       Wholesale Trade Desk
@@ -489,7 +479,7 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => handleWhatsAppClick("hero_section", "catalogue")}
-                    className="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-[#071426] text-xs font-bold shrink-0 transition-colors"
+                    className="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0B1215] text-xs font-bold shrink-0 transition-colors"
                   >
                     Get Catalogue
                   </a>
@@ -506,10 +496,10 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
       <section className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
         <div className="container">
           <div className="max-w-3xl mb-12">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-sky-700 block mb-2">
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#00843D] block mb-2">
               B2B Partnership Profiles
             </span>
-            <h2 className="text-3xl sm:text-4xl font-heading font-black text-[#071426] uppercase tracking-tight mb-3">
+            <h2 className="text-3xl sm:text-4xl font-heading font-black text-[#0B1215] uppercase tracking-tight mb-3">
               WHO CAN PARTNER WITH GOODWIN?
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
@@ -523,13 +513,13 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
               return (
                 <div
                   key={partner.title}
-                  className="bg-white border border-slate-200 hover:border-sky-500 rounded-2xl p-6 flex flex-col justify-between shadow-xs hover:shadow-lg transition-all"
+                  className="bg-white border border-slate-200 hover:border-emerald-500 rounded-2xl p-6 flex flex-col justify-between shadow-xs hover:shadow-lg transition-all"
                 >
                   <div>
-                    <div className="w-12 h-12 rounded-xl bg-[#071426] text-sky-400 flex items-center justify-center mb-5">
+                    <div className="w-12 h-12 rounded-xl bg-[#0B1215] text-emerald-400 flex items-center justify-center mb-5">
                       <Icon size={22} />
                     </div>
-                    <h3 className="text-lg font-heading font-bold text-[#071426] mb-2">
+                    <h3 className="text-lg font-heading font-bold text-[#0B1215] mb-2">
                       {partner.title}
                     </h3>
                     <p className="text-sm text-slate-600 leading-relaxed mb-6">
@@ -544,7 +534,7 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => handleWhatsAppClick(partner.location, partner.enquiryType)}
-                    className="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-sky-600 text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
+                    className="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-[#00843D] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
                   >
                     <WhatsAppIcon size={15} />
                     <span>{partner.cta}</span>
@@ -563,10 +553,10 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
         <div className="container">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl">
-              <span className="text-xs font-mono font-bold uppercase tracking-widest text-sky-700 block mb-2">
+              <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#00843D] block mb-2">
                 Verified Product Portfolio
               </span>
-              <h2 className="text-3xl sm:text-4xl font-heading font-black text-[#071426] uppercase tracking-tight mb-3">
+              <h2 className="text-3xl sm:text-4xl font-heading font-black text-[#0B1215] uppercase tracking-tight mb-3">
                 OUR BATTERY CATEGORIES
               </h2>
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
@@ -574,8 +564,8 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
               </p>
             </div>
 
-            <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#071426] text-white text-xs font-mono font-bold uppercase tracking-wider shrink-0 self-start lg:self-auto">
-              <ClipboardList size={15} className="text-sky-400" />
+            <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0B1215] text-white text-xs font-mono font-bold uppercase tracking-wider shrink-0 self-start lg:self-auto">
+              <ClipboardList size={15} className="text-emerald-400" />
               <span>BULK PRICING ON REQUEST</span>
             </div>
           </div>
@@ -584,7 +574,7 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
             {categories.map((cat) => (
               <div
                 key={cat.id}
-                className="bg-slate-50 border border-slate-200 hover:border-sky-500 rounded-2xl overflow-hidden flex flex-col justify-between transition-all hover:shadow-lg group"
+                className="bg-slate-50 border border-slate-200 hover:border-emerald-500 rounded-2xl overflow-hidden flex flex-col justify-between transition-all hover:shadow-lg group"
               >
                 <div>
                   <div className="relative h-44 bg-white border-b border-slate-200 flex items-center justify-center overflow-hidden">
@@ -602,15 +592,15 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
                   </div>
 
                   <div className="p-5">
-                    <h3 className="text-lg font-heading font-bold text-[#071426] mb-1.5">
+                    <h3 className="text-lg font-heading font-bold text-[#0B1215] mb-1.5">
                       {cat.name} Batteries
                     </h3>
                     <p className="text-xs text-slate-600 leading-relaxed mb-4">
                       {cat.description}
                     </p>
 
-                    <div className="px-3 py-2 rounded-xl bg-[#071426]/5 border border-slate-200 text-center">
-                      <span className="text-[11px] font-mono font-black uppercase tracking-wider text-[#071426]">
+                    <div className="px-3 py-2 rounded-xl bg-[#0B1215]/5 border border-slate-200 text-center">
+                      <span className="text-[11px] font-mono font-black uppercase tracking-wider text-[#0B1215]">
                         BULK PRICING ON REQUEST
                       </span>
                     </div>
@@ -623,7 +613,7 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => handleCategoryWhatsAppClick(`${cat.name} Batteries`)}
-                    className="w-full py-2.5 px-4 rounded-xl bg-[#071426] hover:bg-sky-600 text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
+                    className="w-full py-2.5 px-4 rounded-xl bg-[#0B1215] hover:bg-[#00843D] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
                   >
                     <WhatsAppIcon size={14} />
                     <span>REQUEST WHOLESALE PRICING</span>
@@ -638,10 +628,10 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
       {/* =========================================================
           SECTION 4: WHY PARTNER WITH GOODWIN?
          ========================================================= */}
-      <section className="py-16 sm:py-20 bg-[#071426] text-white border-b border-slate-800">
+      <section className="py-16 sm:py-20 bg-[#0B1215] text-white border-b border-slate-800">
         <div className="container">
           <div className="max-w-3xl mb-12">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-sky-400 block mb-2">
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-emerald-400 block mb-2">
               Trade Advantages
             </span>
             <h2 className="text-3xl sm:text-4xl font-heading font-black text-white uppercase tracking-tight mb-3">
@@ -658,9 +648,9 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
               return (
                 <div
                   key={benefit.title}
-                  className="p-6 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-sky-400/40 transition-colors"
+                  className="p-6 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-emerald-400/40 transition-colors"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-400 flex items-center justify-center mb-4">
+                  <div className="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-400 flex items-center justify-center mb-4">
                     <Icon size={20} />
                   </div>
                   <h3 className="text-lg font-heading font-bold text-white mb-2">
@@ -680,10 +670,10 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
       <section className="py-16 sm:py-20 bg-white border-b border-slate-200">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-sky-700 block mb-2">
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#00843D] block mb-2">
               Simple Onboarding Process
             </span>
-            <h2 className="text-3xl sm:text-4xl font-heading font-black text-[#071426] uppercase tracking-tight mb-3">
+            <h2 className="text-3xl sm:text-4xl font-heading font-black text-[#0B1215] uppercase tracking-tight mb-3">
               HOW TO BECOME A GOODWIN DEALER
             </h2>
             <p className="text-slate-600 text-sm sm:text-base">
@@ -698,10 +688,10 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
                 className="p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between"
               >
                 <div>
-                  <span className="inline-block px-3 py-1 rounded-lg bg-[#071426] text-sky-400 text-[11px] font-mono font-bold uppercase tracking-widest mb-4">
+                  <span className="inline-block px-3 py-1 rounded-lg bg-[#0B1215] text-emerald-400 text-[11px] font-mono font-bold uppercase tracking-widest mb-4">
                     {item.step}
                   </span>
-                  <h3 className="text-lg font-heading font-bold text-[#071426] mb-2">
+                  <h3 className="text-lg font-heading font-bold text-[#0B1215] mb-2">
                     {item.title}
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
@@ -734,10 +724,10 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
             {/* Section 6: MOQ & Bulk Order Enquiries */}
             <div className="bg-white border border-slate-200 rounded-3xl p-7 sm:p-9 shadow-sm flex flex-col justify-between">
               <div>
-                <span className="text-xs font-mono font-bold uppercase tracking-widest text-sky-700 block mb-2">
+                <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#00843D] block mb-2">
                   Wholesale &amp; Bulk Supply
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-heading font-black text-[#071426] uppercase tracking-tight mb-4">
+                <h2 className="text-2xl sm:text-3xl font-heading font-black text-[#0B1215] uppercase tracking-tight mb-4">
                   Bulk Battery Requirements? Let&apos;s Discuss.
                 </h2>
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
@@ -746,14 +736,14 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
 
                 <div className="space-y-3 mb-7">
                   <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
-                    <Package size={18} className="text-sky-600 shrink-0 mt-0.5" />
-                    <div className="text-sm font-semibold text-[#071426]">
+                    <Package size={18} className="text-[#00843D] shrink-0 mt-0.5" />
+                    <div className="text-sm font-semibold text-[#0B1215]">
                       MOQ: As Per Product Category &amp; Business Requirements.
                     </div>
                   </div>
                   <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
-                    <ClipboardList size={18} className="text-sky-600 shrink-0 mt-0.5" />
-                    <div className="text-sm font-semibold text-[#071426]">
+                    <ClipboardList size={18} className="text-[#00843D] shrink-0 mt-0.5" />
+                    <div className="text-sm font-semibold text-[#0B1215]">
                       Bulk Pricing: Available on Request.
                     </div>
                   </div>
@@ -765,7 +755,7 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => handleWhatsAppClick("moq_section", "moq")}
-                className="w-full py-4 px-6 rounded-xl bg-[#071426] hover:bg-sky-600 text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 transition-colors"
+                className="w-full py-4 px-6 rounded-xl bg-[#0B1215] hover:bg-[#00843D] text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 transition-colors"
               >
                 <WhatsAppIcon size={18} />
                 <span>DISCUSS MOQ ON WHATSAPP</span>
@@ -773,16 +763,16 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
             </div>
 
             {/* Section 7: Pan-India Business Enquiries */}
-            <div className="bg-[#071426] text-white border border-slate-800 rounded-3xl p-7 sm:p-9 shadow-md flex flex-col justify-between relative overflow-hidden">
+            <div className="bg-[#0B1215] text-white border border-slate-800 rounded-3xl p-7 sm:p-9 shadow-md flex flex-col justify-between relative overflow-hidden">
               <div
                 className="absolute inset-0 pointer-events-none opacity-40"
                 style={{
                   background:
-                    "radial-gradient(circle at 85% 20%, rgba(14, 165, 233, 0.35), transparent 55%)",
+                    "radial-gradient(circle at 85% 20%, rgba(0, 168, 79, 0.22), transparent 55%)",
                 }}
               />
               <div className="relative z-10">
-                <span className="text-xs font-mono font-bold uppercase tracking-widest text-sky-400 block mb-2">
+                <span className="text-xs font-mono font-bold uppercase tracking-widest text-emerald-400 block mb-2">
                   Regional Market Enquiries
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-heading font-black text-white uppercase tracking-tight mb-4">
@@ -795,7 +785,7 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
                 {/* Clean India Regional Coverage Visual */}
                 <div className="rounded-2xl bg-white/[0.05] border border-white/10 p-5 mb-7">
                   <div className="flex items-center gap-3 mb-3">
-                    <div className="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
                       <MapPin size={20} />
                     </div>
                     <div>
@@ -807,14 +797,14 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
                       </div>
                     </div>
                   </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] font-mono text-sky-200">
-                    <span className="px-2.5 py-1.5 rounded-lg bg-[#0B1D36] border border-white/10 text-center">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] font-mono text-emerald-200">
+                    <span className="px-2.5 py-1.5 rounded-lg bg-[#121C21] border border-white/10 text-center">
                       Metro Cities
                     </span>
-                    <span className="px-2.5 py-1.5 rounded-lg bg-[#0B1D36] border border-white/10 text-center">
+                    <span className="px-2.5 py-1.5 rounded-lg bg-[#121C21] border border-white/10 text-center">
                       Tier-2 &amp; Tier-3 Hubs
                     </span>
-                    <span className="px-2.5 py-1.5 rounded-lg bg-[#0B1D36] border border-white/10 text-center col-span-2 sm:col-span-1">
+                    <span className="px-2.5 py-1.5 rounded-lg bg-[#121C21] border border-white/10 text-center col-span-2 sm:col-span-1">
                       District Markets
                     </span>
                   </div>
@@ -826,7 +816,7 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => handleWhatsAppClick("pan_india_section", "location")}
-                className="relative z-10 w-full py-4 px-6 rounded-xl bg-sky-500 hover:bg-sky-400 text-[#071426] font-heading font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 transition-colors"
+                className="relative z-10 w-full py-4 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0B1215] font-heading font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 transition-colors"
               >
                 <WhatsAppIcon size={18} />
                 <span>ENQUIRE FOR YOUR LOCATION</span>
@@ -842,10 +832,10 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
       <section id="b2b-enquiry-form" className="py-16 sm:py-20 bg-white border-b border-slate-200">
         <div className="container max-w-4xl">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-sky-700 block mb-2">
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#00843D] block mb-2">
               Direct Business Enquiry
             </span>
-            <h2 className="text-3xl sm:text-4xl font-heading font-black text-[#071426] uppercase tracking-tight mb-3">
+            <h2 className="text-3xl sm:text-4xl font-heading font-black text-[#0B1215] uppercase tracking-tight mb-3">
               SUBMIT YOUR B2B ENQUIRY
             </h2>
             <p className="text-slate-600 text-sm sm:text-base">
@@ -931,7 +921,7 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
                     placeholder="Enter your full name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-500/20"
+                    className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#00843D] focus:ring-2 focus:ring-emerald-500/20"
                   />
                 </div>
 
@@ -946,7 +936,7 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
                     placeholder="Enter your company or shop name"
                     value={formData.firmName}
                     onChange={(e) => setFormData({ ...formData, firmName: e.target.value })}
-                    className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-500/20"
+                    className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#00843D] focus:ring-2 focus:ring-emerald-500/20"
                   />
                 </div>
               </div>
@@ -963,7 +953,7 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
                     placeholder="10-digit mobile number"
                     value={formData.mobile}
                     onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
-                    className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-500/20"
+                    className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#00843D] focus:ring-2 focus:ring-emerald-500/20"
                   />
                 </div>
 
@@ -978,7 +968,7 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
                     placeholder="e.g. Indore, Delhi, Jaipur"
                     value={formData.city}
                     onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                    className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-500/20"
+                    className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#00843D] focus:ring-2 focus:ring-emerald-500/20"
                   />
                 </div>
 
@@ -993,7 +983,7 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
                     placeholder="e.g. Madhya Pradesh"
                     value={formData.state}
                     onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                    className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-500/20"
+                    className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#00843D] focus:ring-2 focus:ring-emerald-500/20"
                   />
                 </div>
               </div>
@@ -1008,7 +998,7 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
                     required
                     value={formData.businessType}
                     onChange={(e) => setFormData({ ...formData, businessType: e.target.value })}
-                    className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-500/20"
+                    className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:border-[#00843D] focus:ring-2 focus:ring-emerald-500/20"
                   >
                     <option value="">Select Business Type</option>
                     {BUSINESS_TYPES.map((t) => (
@@ -1028,7 +1018,7 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
                     required
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-500/20"
+                    className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:border-[#00843D] focus:ring-2 focus:ring-emerald-500/20"
                   >
                     <option value="">Select Category</option>
                     <option value="Multiple / All Categories">Multiple / All Categories</option>
@@ -1050,7 +1040,7 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
                     placeholder="e.g. 50–100 units / To be discussed"
                     value={formData.monthlyRequirement}
                     onChange={(e) => setFormData({ ...formData, monthlyRequirement: e.target.value })}
-                    className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-500/20"
+                    className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#00843D] focus:ring-2 focus:ring-emerald-500/20"
                   />
                 </div>
               </div>
@@ -1065,7 +1055,7 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
                   placeholder="Share any specific model requirements, current brands handled, or questions..."
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-500/20 resize-none"
+                  className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#00843D] focus:ring-2 focus:ring-emerald-500/20 resize-none"
                 />
               </div>
 
@@ -1073,7 +1063,7 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#071426] hover:bg-sky-600 text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-colors disabled:opacity-60 cursor-pointer"
+                  className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#0B1215] hover:bg-[#00843D] text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-colors disabled:opacity-60 cursor-pointer"
                 >
                   {submitting ? (
                     <>
@@ -1106,10 +1096,10 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
       <section className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
         <div className="container max-w-4xl">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-sky-700 block mb-2">
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#00843D] block mb-2">
               B2B Commercial Clarity
             </span>
-            <h2 className="text-3xl sm:text-4xl font-heading font-black text-[#071426] uppercase tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-heading font-black text-[#0B1215] uppercase tracking-tight">
               FREQUENTLY ASKED QUESTIONS
             </h2>
           </div>
@@ -1128,12 +1118,12 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
                     aria-expanded={isOpen}
                     className="w-full px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors cursor-pointer"
                   >
-                    <span className="text-sm sm:text-base font-heading font-bold text-[#071426]">
+                    <span className="text-sm sm:text-base font-heading font-bold text-[#0B1215]">
                       {idx + 1}. {faq.q}
                     </span>
                     <ChevronDown
                       size={18}
-                      className={`text-sky-600 shrink-0 transition-transform duration-200 ${
+                      className={`text-[#00843D] shrink-0 transition-transform duration-200 ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     />
@@ -1153,16 +1143,16 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
       {/* =========================================================
           SECTION 9: FINAL CONVERSION BANNER
          ========================================================= */}
-      <section className="py-16 sm:py-20 bg-[#071426] text-white relative overflow-hidden">
+      <section className="py-16 sm:py-20 bg-[#0B1215] text-white relative overflow-hidden">
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse 60% 70% at 50% 50%, rgba(14, 165, 233, 0.2), transparent 70%)",
+              "radial-gradient(ellipse 60% 70% at 50% 50%, rgba(0, 168, 79, 0.20), transparent 70%)",
           }}
         />
         <div className="container relative z-10 text-center max-w-3xl">
-          <span className="text-xs font-mono font-bold uppercase tracking-widest text-sky-400 block mb-3">
+          <span className="text-xs font-mono font-bold uppercase tracking-widest text-emerald-400 block mb-3">
             GOODWIN BATTERIES • YOUR TRUSTED POWER SOURCE
           </span>
           <h2 className="text-3xl sm:text-5xl font-heading font-black uppercase tracking-tight mb-4">
@@ -1188,14 +1178,14 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
               href="tel:+919667724411"
               className="w-full sm:w-auto px-7 py-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-mono font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors"
             >
-              <Phone size={16} className="text-sky-400" />
+              <Phone size={16} className="text-emerald-400" />
               <span>{B2B_CONTACT_NAME}: {B2B_WHATSAPP_DISPLAY}</span>
             </a>
           </div>
 
           <div className="text-xs text-slate-400">
             Looking for retail batteries instead?{" "}
-            <Link href="/products" className="text-sky-300 hover:text-white underline">
+            <Link href="/products" className="text-emerald-300 hover:text-white underline">
               Visit Retail Catalogue
             </Link>
           </div>
@@ -1220,7 +1210,7 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
       {/* =========================================================
           MOBILE STICKY BOTTOM CTA BAR
          ========================================================= */}
-      <div className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-[#071426]/95 backdrop-blur-md border-t border-white/15 px-3.5 py-2.5 shadow-2xl">
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-[#0B1215]/95 backdrop-blur-md border-t border-white/15 px-3.5 py-2.5 shadow-2xl">
         <a
           href={buildB2BWhatsAppUrl("bulk_pricing")}
           target="_blank"

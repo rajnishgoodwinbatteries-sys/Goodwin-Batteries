@@ -28,22 +28,24 @@ export default function PublicWarrantyPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col items-center pt-28 pb-20 px-4 relative overflow-hidden">
-      <div className="w-full max-w-3xl relative z-10">
-        
-        {/* Header */}
-        <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#00843D] text-xs font-black uppercase tracking-widest mb-6">
-            <ShieldCheck size={14} /> Official Goodwin Warranty Verification
+    <div className="min-h-screen bg-[#F6F8F7] text-slate-900 flex flex-col">
+      {/* Unified Obsidian Hero */}
+      <section className="bg-obsidian-hero bg-grid-pattern-dark text-white pt-14 pb-24 border-b border-white/10 text-center px-4">
+        <div className="max-w-3xl mx-auto">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/35 text-emerald-300 text-[11px] font-mono font-bold uppercase tracking-widest mb-5">
+            <ShieldCheck size={14} className="text-emerald-400" /> Official Goodwin Warranty Verification
           </div>
-          
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black font-heading text-slate-900 tracking-tight mb-4">
-            Instant E-Warranty Status Check
+
+          <h1 className="text-3xl sm:text-5xl font-black font-heading text-white uppercase tracking-tight mb-4">
+            INSTANT <span className="text-emerald-400">E-WARRANTY</span> CHECK
           </h1>
-          <p className="text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto leading-relaxed">
             Verify genuine battery authenticity, activation date, and remaining replacement warranty coverage using your battery serial number.
           </p>
         </div>
+      </section>
+
+      <div className="w-full max-w-3xl mx-auto -mt-12 pb-20 px-4 relative z-10">
 
         {/* Search Box */}
         <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-xl mb-8 relative">

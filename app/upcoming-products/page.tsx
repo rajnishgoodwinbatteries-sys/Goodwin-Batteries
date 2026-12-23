@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function UpcomingProductsPage() {
   return (
-    <main className="min-h-screen pt-16 bg-white text-slate-900">
+    <main className="min-h-screen bg-[#F6F8F7] text-slate-900">
       <UpcomingProductsClient />
     </main>
   );

@@ -148,36 +148,35 @@ export default function UpcomingProductsClient() {
 
   return (
     <div className="w-full">
-      {/* 1. Hero Header */}
-      <section className="bg-gradient-to-b from-slate-50 via-white to-slate-50 py-16 md:py-20 border-b border-slate-200 relative overflow-hidden">
-        <div className="absolute right-0 top-0 w-1/3 h-full bg-emerald-500/10 blur-[120px] pointer-events-none" />
+      {/* 1. Unified Obsidian OEM Hero */}
+      <section className="bg-obsidian-hero bg-grid-pattern-dark text-white py-14 md:py-20 border-b border-white/10 relative overflow-hidden">
         <div className="container relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-300 bg-emerald-50 mb-6 shadow-sm">
-            <Sparkles size={14} className="text-[#00843D]" />
-            <span className="text-[#00843D] text-xs font-black tracking-widest uppercase">
-              R&D & Engineering Pipeline
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 mb-5">
+            <Sparkles size={14} className="text-emerald-400" />
+            <span className="text-emerald-300 text-[11px] font-mono font-bold tracking-widest uppercase">
+              R&amp;D &amp; Engineering Pipeline
             </span>
           </div>
 
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-black text-slate-900 mb-6 uppercase tracking-tight">
-            NEXT-GEN <span className="text-[#00843D]">INNOVATIONS</span>
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-black text-white mb-5 uppercase tracking-tight">
+            NEXT-GEN <span className="text-emerald-400">INNOVATIONS</span>
           </h1>
 
-          <p className="text-slate-600 text-base sm:text-lg max-w-2xl leading-relaxed mb-8">
+          <p className="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed mb-8">
             Preview the future of energy storage from the Goodwin Innovation Labs. From heavy commercial E-Rickshaw chemistry to high-cycle solar tubular and smart lithium packs, explore what&apos;s arriving next.
           </p>
 
-          <div className="flex flex-wrap gap-4 text-xs font-bold text-slate-700">
-            <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 shadow-sm">
-              <Zap size={14} className="text-amber-500" />
-              <span>Commercial EV & Solar Focus</span>
+          <div className="flex flex-wrap gap-3 text-xs font-mono text-slate-200">
+            <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.06] border border-white/10">
+              <Zap size={14} className="text-[#F5B800]" />
+              <span>Commercial EV &amp; Solar Focus</span>
             </div>
-            <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 shadow-sm">
-              <ShieldCheck size={14} className="text-[#00843D]" />
+            <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.06] border border-white/10">
+              <ShieldCheck size={14} className="text-emerald-400" />
               <span>Rigorous Field Validation Trials</span>
             </div>
-            <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 shadow-sm">
-              <Award size={14} className="text-blue-600" />
+            <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.06] border border-white/10">
+              <Award size={14} className="text-emerald-400" />
               <span>Priority Dealer Allocation Open</span>
             </div>
           </div>

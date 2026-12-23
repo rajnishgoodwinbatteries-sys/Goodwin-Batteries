@@ -1,4 +1,5 @@
 import { BatteryCharging, AlertTriangle, PenTool, BatteryWarning } from "lucide-react";
+import PageHero from "@/components/layout/PageHero";
 
 export default function BatteryCarePage() {
   const tips = [
@@ -9,19 +10,19 @@ export default function BatteryCarePage() {
   ];
 
   return (
-    <div className="flex flex-col w-full min-h-screen pt-20">
-      <section className="bg-gradient-to-b from-slate-50 to-white py-20 border-b border-slate-200 relative overflow-hidden">
-        <div className="container relative z-10 text-center max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-5xl lg:text-7xl font-heading font-black text-slate-900 mb-6">
-            BATTERY <span className="text-[#00843D]">CARE</span>
-          </h1>
-          <p className="text-slate-600 text-lg md:text-xl leading-relaxed">
-            Get the most out of your Goodwin battery with these expert maintenance tips and guidelines.
-          </p>
-        </div>
-      </section>
+    <div className="flex flex-col w-full min-h-screen bg-white text-slate-900">
+      <PageHero
+        eyebrow="Maintenance & Longevity"
+        title={
+          <>
+            BATTERY <span className="text-emerald-400">CARE</span>
+          </>
+        }
+        description="Get the most out of your Goodwin battery with expert maintenance tips and early warning diagnostics."
+        align="center"
+      />
 
-      <section className="py-24 bg-background">
+      <section className="py-16 md:py-20 bg-[#F6F8F7]">
         <div className="container max-w-5xl">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {tips.map((tip, index) => (
