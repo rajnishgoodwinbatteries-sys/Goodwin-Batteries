@@ -12,7 +12,7 @@
 
 | File | Action | Purpose |
 |---|---|---|
-| `lib/b2b-whatsapp.ts` | Created | Centralized WhatsApp URL generator locked strictly to `919667724411` (Abhishek Bhaiya) with exact URL-encoded base + contextual messages (`bulk_pricing`, `dealer`, `distributor`, `wholesaler`, `institutional`, `catalogue`, `moq`, `location`) and form-handoff URL builder. |
+| `lib/b2b-whatsapp.ts` | Created | Centralized WhatsApp URL generator locked strictly to `919667724411` (Aman Rajarwal) with exact URL-encoded base + contextual messages (`bulk_pricing`, `dealer`, `distributor`, `wholesaler`, `institutional`, `catalogue`, `moq`, `location`) and form-handoff URL builder. |
 | `lib/b2b-tracking.ts` | Created | Duplicate-free GA4/GTM/Google Ads conversion tracking dispatcher supporting all 6 B2B events (`whatsapp_click`, `dealer_enquiry_click`, `distributor_enquiry_click`, `bulk_pricing_enquiry_click`, `b2b_enquiry_submit`, `b2b_product_category_click`) with `button_location`, `enquiry_type`, `destination_number`, `page_location`, `page_path`, and `campaign_source` (UTM/`gclid` aware). |
 | `components/b2b/DealerDistributorClient.tsx` | Created | Complete 9-section B2B corporate landing page (Deep Navy `#071426`, Electric Blue `#0EA5E9`, White, Silver, Charcoal) + optional B2B Enquiry Form wired to Supabase `enquiries` + 10-question FAQ accordion + Sticky Floating WhatsApp Button (desktop/tablet) + Mobile Sticky Bottom CTA bar. |
 | `app/dealer-distributor/page.tsx` | Modified | Converted to Server Component loading verified categories from `getCategories()` (`data/goodwinCategories.json`) and exporting full B2B SEO title, meta description, keywords, canonical URL, and OpenGraph tags. |
@@ -38,7 +38,7 @@
 ## 4. WhatsApp Integration & CTA Audit
 
 - **Destination Number:** `+91 9667724411` (`https://wa.me/919667724411?text=...`) — verified identical across every CTA on the page.
-- **Contact Person:** Abhishek Bhaiya.
+- **Contact Person:** Aman Rajarwal.
 - **Cross-Platform Compatibility:** Standard `https://wa.me/919667724411?text=ENCODED_MESSAGE` with `target="_blank" rel="noopener noreferrer"` works natively on Android, iOS, and Desktop WhatsApp Web.
 
 | CTA Location | `button_location` | `enquiry_type` |

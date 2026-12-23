@@ -167,7 +167,7 @@ const B2B_FAQS = [
   },
   {
     q: "How can I contact the Goodwin Batteries business team?",
-    a: "You can message or call Abhishek Bhaiya directly on WhatsApp at +91 9667724411 for dealer, distributor, and bulk pricing enquiries.",
+    a: "You can message or call Aman Rajarwal directly on WhatsApp at +91 9667724411 for dealer, distributor, and bulk pricing enquiries.",
   },
   {
     q: "How are payment and dispatch terms decided?",

@@ -1,6 +1,6 @@
 export const B2B_WHATSAPP_NUMBER = "919667724411";
 export const B2B_WHATSAPP_DISPLAY = "+91 9667724411";
-export const B2B_CONTACT_NAME = "Abhishek Bhaiya";
+export const B2B_CONTACT_NAME = "Aman Rajarwal";
 
 export type B2BEnquiryType =
   | "bulk_pricing"
