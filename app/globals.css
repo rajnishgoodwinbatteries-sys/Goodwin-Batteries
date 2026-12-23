@@ -204,18 +204,21 @@ textarea:focus-visible {
 }
 
 .bg-obsidian-hero {
-  background:
+  background-color: #0B1215;
+  background-image:
     radial-gradient(ellipse 70% 60% at 76% 32%, rgba(0, 168, 79, 0.22) 0%, transparent 62%),
     radial-gradient(ellipse 50% 45% at 15% 85%, rgba(245, 184, 0, 0.08) 0%, transparent 60%),
     linear-gradient(180deg, #091013 0%, #0E181D 55%, #0B1215 100%);
 }
 
 .bg-radial-hero {
-  background: radial-gradient(circle at 75% 25%, rgba(0, 132, 61, 0.08) 0%, rgba(246, 248, 247, 0.8) 45%, #FFFFFF 100%);
+  background-color: #FFFFFF;
+  background-image: radial-gradient(circle at 75% 25%, rgba(0, 132, 61, 0.08) 0%, rgba(246, 248, 247, 0.8) 45%, #FFFFFF 100%);
 }
 
 .bg-radial-subtle {
-  background: radial-gradient(circle at 50% 0%, rgba(0, 132, 61, 0.05) 0%, #F6F8F7 75%);
+  background-color: #F6F8F7;
+  background-image: radial-gradient(circle at 50% 0%, rgba(0, 132, 61, 0.05) 0%, #F6F8F7 75%);
 }
 
 .bg-grid-pattern {
@@ -226,10 +229,22 @@ textarea:focus-visible {
 }
 
 .bg-grid-pattern-dark {
+  background-color: #0B1215;
   background-size: 40px 40px;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+}
+
+.bg-obsidian-hero.bg-grid-pattern-dark {
+  background-color: #0B1215;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    radial-gradient(ellipse 70% 60% at 76% 32%, rgba(0, 168, 79, 0.24) 0%, transparent 62%),
+    radial-gradient(ellipse 50% 45% at 15% 85%, rgba(245, 184, 0, 0.09) 0%, transparent 60%),
+    linear-gradient(180deg, #091013 0%, #0E181D 55%, #0B1215 100%);
+  background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%, 100% 100%;
 }
 
 .heading {

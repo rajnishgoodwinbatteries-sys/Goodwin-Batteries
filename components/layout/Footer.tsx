@@ -77,20 +77,13 @@ export default function Footer() {
           <div className="lg:col-span-4 flex flex-col gap-4">
             <Link
               href="/"
-              className="inline-flex items-center gap-3 self-start bg-white/95 px-3.5 py-2 rounded-xl shadow-sm"
+              className="inline-flex items-center self-start bg-white/95 px-3.5 py-2 rounded-xl shadow-sm"
             >
-              <Image
-                src="/assets/logo/g-logo.png"
-                alt="Goodwin"
-                width={32}
-                height={32}
-                className="object-contain"
-              />
               <Image
                 src="/assets/logo/Goodwin.png"
                 alt={settings?.company_name || "Goodwin Batteries"}
-                width={126}
-                height={40}
+                width={134}
+                height={42}
                 className="object-contain"
               />
             </Link>

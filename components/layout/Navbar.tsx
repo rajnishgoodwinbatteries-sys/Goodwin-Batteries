@@ -177,21 +177,13 @@ export default function Navbar() {
       >
         <div className="container flex items-center justify-between gap-4">
           {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-2.5 z-50 group shrink-0">
-            <Image
-              src="/assets/logo/g-logo.png"
-              alt="Goodwin"
-              width={36}
-              height={36}
-              className="object-contain transition-transform duration-300 group-hover:scale-105"
-              priority
-            />
+          <Link href="/" className="flex items-center z-50 group shrink-0">
             <Image
               src="/assets/logo/Goodwin.png"
               alt={settings?.company_name || "Goodwin Batteries"}
-              width={134}
-              height={42}
-              className="object-contain"
+              width={138}
+              height={44}
+              className="object-contain transition-transform duration-300 group-hover:scale-[1.02]"
               priority
             />
           </Link>
