@@ -54,5 +54,12 @@
     "slug": "e-rickshaw",
     "description": "Heavy-duty deep cycle batteries for electric rickshaws and commercial EVs.",
     "image": "/assets/products/Gold Series.png"
+  },
+  {
+    "id": "cat-engine-oil",
+    "name": "Engine Oil (4T)",
+    "slug": "engine-oil",
+    "description": "Fully synthetic BS6 compliant 20W-40 4T motorcycle engine oil (API SL / JASO MA2).",
+    "image": "/assets/products/goodwin-engine-oil-20w40-4t-gold-900ml.jpg"
   }
 ]

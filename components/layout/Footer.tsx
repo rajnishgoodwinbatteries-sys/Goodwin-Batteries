@@ -138,6 +138,7 @@ export default function Footer() {
                 { label: "Commercial & Tractor Fleets", href: "/products?category=commercial" },
                 { label: "Tubular Inverter & Solar Power", href: "/products?category=inverter" },
                 { label: "Electric Vehicle & E-Rickshaw", href: "/products?category=e-rickshaw" },
+                { label: "20W-40 4T Motorcycle Engine Oil", href: "/products?category=engine-oil" },
               ].map((item) => (
                 <li key={item.href}>
                   <Link

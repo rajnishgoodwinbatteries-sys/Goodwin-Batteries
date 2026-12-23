@@ -46,6 +46,10 @@ const PRODUCT_PRICING_MAP: Record<string, { mrp: number; price: number }> = {
   "prod-inverter-tubular": { mrp: 16500, price: 12999 },
   "prod-inverter-tubular-200ah": { mrp: 19800, price: 15499 },
   "prod-inverter-tubular-250ah": { mrp: 24000, price: 18999 },
+
+  // Two-Wheeler 4T Engine Oils (900 ml)
+  "prod-oil-20w40-4t-silver-900ml": { mrp: 450, price: 349 },
+  "prod-oil-20w40-4t-gold-900ml": { mrp: 499, price: 389 },
 };
 
 export function getProductPricing(product: Partial<Product>): PricingInfo {

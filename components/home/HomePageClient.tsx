@@ -18,6 +18,7 @@ import {
   Phone,
   Check,
   ChevronRight,
+  Droplets,
 } from "lucide-react";
 import VehicleFinder from "@/components/vehicle-finder/VehicleFinder";
 import QuickEnquiryForm from "@/components/forms/QuickEnquiryForm";
@@ -305,7 +306,7 @@ export default function HomePageClient({
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
             {[
               {
                 title: "Two-wheeler",
@@ -334,6 +335,13 @@ export default function HomePageClient({
                 href: "/products?category=inverter",
                 desc: "Deep-cycle backup batteries for dependable home and business power continuity.",
                 cta: "Explore inverter range",
+              },
+              {
+                title: "4T Engine Oil",
+                icon: Droplets,
+                href: "/products?category=engine-oil",
+                desc: "BS6 compliant 20W-40 4T fully synthetic motorcycle oil (API SL / JASO MA2 · 900 ml).",
+                cta: "Explore engine oil",
               },
             ].map((card) => {
               const Icon = card.icon;
@@ -446,6 +454,7 @@ export default function HomePageClient({
             <div className="flex flex-wrap items-center gap-2">
               {[
                 { id: "all", label: "Featured" },
+                { id: "engine-oil", label: "Engine oil" },
                 { id: "two-wheeler", label: "Two-wheeler" },
                 { id: "automotive", label: "Car & SUV" },
                 { id: "inverter", label: "Inverter" },

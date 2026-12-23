@@ -1271,5 +1271,85 @@
       "/assets/products/Goodwin mockups/Inverter Batteries/INVERTER BATTERIES.mp4",
       "/assets/products/Goodwin mockups/mockups video/INVERTER BATTERIES.mp4"
     ]
+  },
+  {
+    "id": "prod-oil-20w40-4t-silver-900ml",
+    "name": "Goodwin 20W-40 4T Engine Oil (Silver Pack · 900 ml)",
+    "series": "Goodwin 4T Synthetic Lubricants",
+    "slug": "goodwin-20w40-4t-silver-900ml",
+    "voltage": "20W-40",
+    "ah": "900 ml",
+    "cca": "API SL",
+    "category": "cat-engine-oil",
+    "technology": "Fully Synthetic · BS6 Compliant",
+    "application": [
+      "Two Wheeler",
+      "Motorcycle",
+      "4T Bikes"
+    ],
+    "warranty": "API SL / JASO MA2",
+    "warranty_options": [
+      "API SL / JASO MA2"
+    ],
+    "image": "/assets/products/goodwin-engine-oil-20w40-4t-silver-900ml.jpg",
+    "description": "Goodwin 20W-40 4T Fully Synthetic Motorcycle Engine Oil (API SL | JASO MA2, BS6 Compliant) formulated for all types of two-wheelers. Delivers superior engine protection, better heat control, smooth gear shifts, and improved fuel efficiency.",
+    "dimensions": "900 ml Bottle",
+    "weight": "0.90 kg",
+    "terminalLayout": "BS6 Compliant",
+    "datasheet": "",
+    "is_published": true,
+    "is_featured": true,
+    "features": [
+      "Engine Protection — Extends Engine Life",
+      "Better Heat Control — Stays Cooler",
+      "Smooth Gear Shift — Less Friction",
+      "Improved Fuel Efficiency — More Miles",
+      "BS6 Compliance · API SL | JASO MA2"
+    ],
+    "gallery": [
+      "/assets/products/goodwin-engine-oil-20w40-4t-silver-900ml.jpg",
+      "/assets/products/goodwin-engine-oil-20w40-4t-gold-900ml.jpg"
+    ],
+    "videos": []
+  },
+  {
+    "id": "prod-oil-20w40-4t-gold-900ml",
+    "name": "Goodwin 20W-40 4T Engine Oil (Gold Pack · 900 ml)",
+    "series": "Goodwin Gold 4T Synthetic Lubricants",
+    "slug": "goodwin-20w40-4t-gold-900ml",
+    "voltage": "20W-40",
+    "ah": "900 ml",
+    "cca": "API SL",
+    "category": "cat-engine-oil",
+    "technology": "Fully Synthetic · BS6 Compliant",
+    "application": [
+      "Two Wheeler",
+      "Motorcycle",
+      "4T Bikes"
+    ],
+    "warranty": "API SL / JASO MA2",
+    "warranty_options": [
+      "API SL / JASO MA2"
+    ],
+    "image": "/assets/products/goodwin-engine-oil-20w40-4t-gold-900ml.jpg",
+    "description": "Goodwin Gold Pack 20W-40 4T Fully Synthetic Motorcycle Engine Oil (API SL | JASO MA2, BS6 Compliant) engineered for all types of two-wheelers. Provides enhanced wear protection, cooler engine operation, smoother clutch and gear engagement, and higher fuel efficiency.",
+    "dimensions": "900 ml Bottle",
+    "weight": "0.90 kg",
+    "terminalLayout": "BS6 Compliant",
+    "datasheet": "",
+    "is_published": true,
+    "is_featured": true,
+    "features": [
+      "Engine Protection — Extends Engine Life",
+      "Better Heat Control — Stays Cooler",
+      "Smooth Gear Shift — Less Friction",
+      "Improved Fuel Efficiency — More Miles",
+      "BS6 Compliance · API SL | JASO MA2"
+    ],
+    "gallery": [
+      "/assets/products/goodwin-engine-oil-20w40-4t-gold-900ml.jpg",
+      "/assets/products/goodwin-engine-oil-20w40-4t-silver-900ml.jpg"
+    ],
+    "videos": []
   }
 ]

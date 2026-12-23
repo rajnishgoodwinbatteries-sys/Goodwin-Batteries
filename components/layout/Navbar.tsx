@@ -26,6 +26,7 @@ import {
   Award,
   Globe2,
   ArrowRight,
+  Droplets,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import clsx from "clsx";
@@ -68,6 +69,13 @@ const productCategories = [
     icon: Zap,
     spec: "150Ah – 250Ah • 1200+ Cycles",
     desc: "Deep-cycle tall tubular backup for homes & offices",
+  },
+  {
+    name: "20W-40 4T Engine Oil",
+    href: "/products?category=engine-oil",
+    icon: Droplets,
+    spec: "900 ml • API SL / JASO MA2",
+    desc: "BS6 compliant fully synthetic two-wheeler engine oil",
   },
 ];
 

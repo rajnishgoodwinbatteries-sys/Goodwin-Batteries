@@ -15,6 +15,7 @@ export default function ProductCard({ product }: { product: Product }) {
   const [justAdded, setJustAdded] = useState(false);
 
   const pricing = getProductPricing(product);
+  const isEngineOil = product.category === "cat-engine-oil";
 
   const displayWarranty =
     product.warranty_options && product.warranty_options.length > 0
@@ -44,7 +45,7 @@ export default function ProductCard({ product }: { product: Product }) {
           {product.series || "GOODWIN OEM"}
         </span>
         <span className="text-emerald-400 font-bold flex items-center gap-1 shrink-0">
-          <Zap size={11} className="text-[#F5B800]" /> VRLA / MF
+          <Zap size={11} className="text-[#F5B800]" /> {isEngineOil ? "BS6 · 4T Synthetic" : "VRLA / MF"}
         </span>
       </div>
 
@@ -90,7 +91,7 @@ export default function ProductCard({ product }: { product: Product }) {
           <div className="grid grid-cols-2 gap-2 mb-3.5">
             <div className="bg-[#F6F8F7] border border-slate-200/80 px-2.5 py-2 rounded-xl text-center">
               <span className="block text-[9px] font-mono uppercase font-bold text-slate-400">
-                Capacity
+                {isEngineOil ? "Pack Size" : "Capacity"}
               </span>
               <strong className="font-mono text-slate-900 text-xs sm:text-sm">
                 {product.ah || "Standard AH"}
@@ -98,7 +99,7 @@ export default function ProductCard({ product }: { product: Product }) {
             </div>
             <div className="bg-[#F6F8F7] border border-slate-200/80 px-2.5 py-2 rounded-xl text-center">
               <span className="block text-[9px] font-mono uppercase font-bold text-slate-400">
-                Warranty
+                {isEngineOil ? "Standard" : "Warranty"}
               </span>
               <strong className="font-mono text-[#00843D] text-xs sm:text-sm flex items-center justify-center gap-1">
                 <ShieldCheck size={12} /> {displayWarranty || "36M"}

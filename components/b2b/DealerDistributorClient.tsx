@@ -593,7 +593,7 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
 
                   <div className="p-5">
                     <h3 className="text-lg font-heading font-bold text-[#0B1215] mb-1.5">
-                      {cat.name} Batteries
+                      {cat.id === "cat-engine-oil" ? cat.name : `${cat.name} Batteries`}
                     </h3>
                     <p className="text-xs text-slate-600 leading-relaxed mb-4">
                       {cat.description}
@@ -609,10 +609,10 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
 
                 <div className="px-5 pb-5">
                   <a
-                    href={buildB2BWhatsAppUrl("catalogue", { category: `${cat.name} Batteries` })}
+                    href={buildB2BWhatsAppUrl("catalogue", { category: cat.id === "cat-engine-oil" ? cat.name : `${cat.name} Batteries` })}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => handleCategoryWhatsAppClick(`${cat.name} Batteries`)}
+                    onClick={() => handleCategoryWhatsAppClick(cat.id === "cat-engine-oil" ? cat.name : `${cat.name} Batteries`)}
                     className="w-full py-2.5 px-4 rounded-xl bg-[#0B1215] hover:bg-[#00843D] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
                   >
                     <WhatsAppIcon size={14} />
@@ -1022,11 +1022,14 @@ export default function DealerDistributorClient({ categories }: { categories: Ca
                   >
                     <option value="">Select Category</option>
                     <option value="Multiple / All Categories">Multiple / All Categories</option>
-                    {categories.map((cat) => (
-                      <option key={cat.id} value={`${cat.name} Batteries`}>
-                        {cat.name} Batteries
-                      </option>
-                    ))}
+                    {categories.map((cat) => {
+                      const label = cat.id === "cat-engine-oil" ? cat.name : `${cat.name} Batteries`;
+                      return (
+                        <option key={cat.id} value={label}>
+                          {label}
+                        </option>
+                      );
+                    })}
                   </select>
                 </div>
 
