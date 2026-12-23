@@ -45,20 +45,19 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="flex flex-col w-full min-h-screen pt-20">
-      <section className="bg-surface py-20 border-b border-border relative overflow-hidden">
-        <div className="absolute right-0 top-0 w-1/2 h-full bg-primary/10 blur-[100px] pointer-events-none mix-blend-screen" />
+    <div className="flex flex-col w-full min-h-screen bg-white text-slate-900">
+      <section className="bg-obsidian-hero bg-grid-pattern-dark text-white py-14 md:py-20 border-b border-white/10 relative overflow-hidden">
         <div className="container relative z-10 text-center max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold text-foreground mb-6">
-            CONTACT <span className="text-primary">GOODWIN</span>
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-black text-white uppercase tracking-tight mb-4">
+            CONTACT <span className="text-emerald-400">GOODWIN</span>
           </h1>
-          <p className="text-muted-foreground text-lg md:text-xl leading-relaxed">
+          <p className="text-slate-300 text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
             Have a question or need support? Our team is ready to assist you.
           </p>
         </div>
       </section>
 
-      <section className="py-24 bg-background">
+      <section className="py-14 md:py-20 bg-white">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             
@@ -155,7 +154,7 @@ export default function ContactPage() {
                       allowFullScreen 
                       loading="lazy" 
                       referrerPolicy="no-referrer-when-downgrade" 
-                      className="rounded-xl border border-border/50 shadow-lg grayscale invert opacity-80"
+                      className="rounded-xl border border-slate-200 shadow-md"
                     ></iframe>
                   </div>
 
@@ -164,57 +163,57 @@ export default function ContactPage() {
             </div>
 
             {/* Contact Form */}
-            <div className="bg-surface border border-border/50 rounded-2xl p-8 md:p-10 shadow-2xl h-fit relative overflow-hidden">
-               {/* Decorative glow */}
-               <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-primary/5 blur-[100px] pointer-events-none mix-blend-screen" />
-               
-              <h3 className="text-2xl font-bold text-foreground mb-6 relative z-10">Send us a message</h3>
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 md:p-10 shadow-lg h-fit relative overflow-hidden">
+              <h3 className="text-2xl font-heading font-bold text-slate-900 mb-6 relative z-10">Send us a message</h3>
               
               {message.text && (
-                <div className={`p-4 rounded-xl mb-6 relative z-10 ${message.type === 'success' ? 'bg-primary/10 text-primary border border-primary/20' : 'bg-red-500/10 text-red-500 border border-red-500/20'}`}>
+                <div className={`p-4 rounded-xl mb-6 text-sm font-medium relative z-10 ${message.type === 'success' ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-red-50 text-red-900 border border-red-200'}`}>
                   {message.text}
                 </div>
               )}
 
               <form onSubmit={handleSubmit} className="flex flex-col gap-5 relative z-10">
-                <div className="flex flex-col gap-2">
-                  <label className="text-sm font-bold text-muted-foreground uppercase tracking-wider">Full Name *</label>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">Full Name *</label>
                   <input 
                     type="text" 
+                    placeholder="Enter your full name"
                     value={formData.name}
                     onChange={(e) => setFormData({...formData, name: e.target.value})}
-                    className="bg-background border border-border/50 rounded-lg p-4 text-white focus:outline-none focus:border-primary focus:shadow-[0_0_10px_rgba(0,255,102,0.2)] transition-all" 
+                    className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#00843D] focus:ring-2 focus:ring-emerald-500/20 transition-all" 
                     required 
                   />
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  <div className="flex flex-col gap-2">
-                    <label className="text-sm font-bold text-muted-foreground uppercase tracking-wider">Phone *</label>
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">Phone *</label>
                     <input 
                       type="tel" 
+                      placeholder="10-digit mobile number"
                       value={formData.phone}
                       onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                      className="bg-background border border-border/50 rounded-lg p-4 text-white focus:outline-none focus:border-primary focus:shadow-[0_0_10px_rgba(0,255,102,0.2)] transition-all" 
+                      className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#00843D] focus:ring-2 focus:ring-emerald-500/20 transition-all" 
                       required 
                     />
                   </div>
-                  <div className="flex flex-col gap-2">
-                    <label className="text-sm font-bold text-muted-foreground uppercase tracking-wider">Email</label>
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">Email</label>
                     <input 
                       type="email" 
+                      placeholder="you@example.com"
                       value={formData.email}
                       onChange={(e) => setFormData({...formData, email: e.target.value})}
-                      className="bg-background border border-border/50 rounded-lg p-4 text-white focus:outline-none focus:border-primary focus:shadow-[0_0_10px_rgba(0,255,102,0.2)] transition-all" 
+                      className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#00843D] focus:ring-2 focus:ring-emerald-500/20 transition-all" 
                     />
                   </div>
                 </div>
-                <div className="flex flex-col gap-2">
-                  <label className="text-sm font-bold text-muted-foreground uppercase tracking-wider">Subject *</label>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">Subject *</label>
                   <select 
                     required 
                     value={formData.subject}
                     onChange={(e) => setFormData({...formData, subject: e.target.value})}
-                    className="bg-background border border-border/50 rounded-lg p-4 text-white focus:outline-none focus:border-primary focus:shadow-[0_0_10px_rgba(0,255,102,0.2)] transition-all appearance-none"
+                    className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3.5 text-sm text-slate-900 focus:outline-none focus:border-[#00843D] focus:ring-2 focus:ring-emerald-500/20 transition-all"
                   >
                     <option value="">Select a Subject</option>
                     <option value="sales">Sales Enquiry</option>
@@ -223,20 +222,21 @@ export default function ContactPage() {
                     <option value="other">Other</option>
                   </select>
                 </div>
-                <div className="flex flex-col gap-2">
-                  <label className="text-sm font-bold text-muted-foreground uppercase tracking-wider">Message *</label>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">Message *</label>
                   <textarea 
                     rows={5} 
+                    placeholder="Write your message here..."
                     value={formData.message}
                     onChange={(e) => setFormData({...formData, message: e.target.value})}
-                    className="bg-background border border-border/50 rounded-lg p-4 text-white focus:outline-none focus:border-primary focus:shadow-[0_0_10px_rgba(0,255,102,0.2)] transition-all resize-none" 
+                    className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#00843D] focus:ring-2 focus:ring-emerald-500/20 transition-all resize-none" 
                     required
                   />
                 </div>
                 <button 
                   type="submit" 
                   disabled={loading}
-                  className="mt-4 w-full bg-primary text-black font-bold uppercase tracking-wider p-4 rounded-lg hover:bg-primary/80 transition-colors flex items-center justify-center gap-2 disabled:opacity-70 border-glow shadow-lg shadow-primary/20"
+                  className="mt-2 w-full bg-[#00843D] hover:bg-[#00662F] text-white font-heading font-bold text-sm uppercase tracking-wider py-4 px-6 rounded-xl transition-colors flex items-center justify-center gap-2 disabled:opacity-70 shadow-lg cursor-pointer"
                 >
                   {loading ? <Loader2 size={20} className="animate-spin" /> : "Send Enquiry"}
                 </button>

@@ -5,20 +5,19 @@ import { ArrowRight, Settings } from "lucide-react";
 
 export default function ApplicationsPage() {
   return (
-    <div className="flex flex-col w-full min-h-screen pt-20">
-      <section className="bg-surface py-20 border-b border-border relative overflow-hidden">
-        <div className="absolute right-0 top-0 w-1/2 h-full bg-brand/10 blur-[100px] pointer-events-none" />
+    <div className="flex flex-col w-full min-h-screen bg-white text-slate-900">
+      <section className="bg-obsidian-hero bg-grid-pattern-dark text-white py-14 md:py-20 border-b border-white/10 relative overflow-hidden">
         <div className="container relative z-10 text-center max-w-3xl">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground mb-6">
-            BATTERY <span className="text-brand">APPLICATIONS</span>
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-black text-white uppercase tracking-tight mb-4">
+            BATTERY <span className="text-emerald-400">APPLICATIONS</span>
           </h1>
-          <p className="text-muted-foreground text-lg">
+          <p className="text-slate-300 text-base md:text-lg">
             From everyday passenger vehicles to heavy-duty industrial machinery, Goodwin provides reliable power solutions engineered for specific demands.
           </p>
         </div>
       </section>
 
-      <section className="py-24 bg-background flex-1">
+      <section className="py-14 md:py-20 bg-white flex-1">
         <div className="container">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {categories.map((cat, index) => (
@@ -46,7 +45,7 @@ export default function ApplicationsPage() {
                   </p>
                   <Link 
                     href={`/products?category=${cat.slug}`}
-                    className="flex items-center gap-2 text-brand font-bold uppercase tracking-wider hover:text-white transition-colors"
+                    className="flex items-center gap-2 text-emerald-400 font-bold uppercase tracking-wider hover:text-white transition-colors"
                   >
                     View Batteries <ArrowRight size={16} />
                   </Link>

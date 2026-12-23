@@ -45,6 +45,7 @@
 }
 
 :root {
+  color-scheme: light;
   --background: #FFFFFF;
   --surface: #F6F8F7;
   --surface-hover: #EDF2EF;
@@ -89,13 +90,51 @@
   --sidebar-ring: #00843D;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   font-family: var(--font-sans);
-  overflow-x: hidden;
   background-color: var(--background);
   color: var(--foreground);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Guarantee readable contrast on native form controls across mobile & desktop OS themes */
+input,
+select,
+textarea {
+  color: var(--foreground);
+}
+
+option {
+  background-color: #FFFFFF;
+  color: #0F171A;
+}
+
+/* Accessible keyboard focus indicators (WCAG 2.1 AA) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #00843D;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Precision Industrial Scrollbar */
