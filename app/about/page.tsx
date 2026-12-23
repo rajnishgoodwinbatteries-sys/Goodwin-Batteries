@@ -1,269 +1,252 @@
-"use client";
-
-import { ShieldCheck, Zap, Users, Globe, MapPin, ArrowRight } from "lucide-react";
-import Image from "next/image";
+import type { Metadata } from "next";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import PageHero from "@/components/layout/PageHero";
+import HairlineBatteryFigure from "@/components/brand/HairlineBatteryFigure";
+import { ShieldCheck, Check, MapPin, Phone } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "About Goodwin Batteries — Our Brand Story, Mission & Values",
+  description:
+    "Discover the Goodwin Batteries brand story, mission, vision, core values, and commitment to customers, dealers, and distributors across India.",
+};
+
+const CORE_VALUES = [
+  {
+    name: "Trust",
+    detail: "Earned through honest communication, consistent quality, and standing behind every battery we supply.",
+  },
+  {
+    name: "Quality",
+    detail: "Disciplined manufacturing and testing standards across automotive, two-wheeler, commercial, and backup categories.",
+  },
+  {
+    name: "Reliability",
+    detail: "Dependable starting power and sustained performance built for Indian driving and climate conditions.",
+  },
+  {
+    name: "Innovation",
+    detail: "Continuous improvements in VRLA, automotive, and deep-cycle energy storage solutions.",
+  },
+  {
+    name: "Customer Commitment",
+    detail: "Responsive support and accessible digital warranty verification well beyond the initial purchase.",
+  },
+  {
+    name: "Partnership",
+    detail: "Fair, transparent, long-term commercial relationships with dealers, distributors, and workshops.",
+  },
+];
+
+const COMMITMENTS = [
+  {
+    group: "Customers",
+    text: "Dependable starting power, clear warranty processes, and responsive care whenever support is needed.",
+  },
+  {
+    group: "Dealers",
+    text: "Consistent product availability, straightforward commercial communication, and long-term business support.",
+  },
+  {
+    group: "Distributors",
+    text: "Structured regional partnership opportunities across multiple automotive and backup battery categories.",
+  },
+  {
+    group: "Automotive businesses & workshops",
+    text: "Reliable fitment across two-wheelers, cars, commercial fleets, and institutional applications.",
+  },
+  {
+    group: "Service partners",
+    text: "Clear digital warranty verification tools that streamline customer inspections and claims.",
+  },
+  {
+    group: "Employees",
+    text: "A responsible, safety-conscious workplace built on accountability and shared growth.",
+  },
+];
 
 export default function AboutPage() {
   return (
     <div className="flex flex-col w-full min-h-screen bg-white text-slate-900">
-      
-      {/* 1. Unified Obsidian OEM Hero */}
-      <section className="relative w-full py-16 md:py-24 flex items-center justify-center overflow-hidden bg-obsidian-hero bg-grid-pattern-dark text-white border-b border-white/10">
-        <div className="absolute inset-0 z-0 opacity-20">
-          <Image 
-            src="/assets/about/about-hero.jpg" 
-            alt="Goodwin Batteries Premium Automotive Battery" 
-            fill
-            className="object-cover"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0B1215] via-[#0B1215]/85 to-[#0B1215]/60 z-10" />
-        </div>
+      <PageHero
+        eyebrow="Goodwin Batteries · Your Trusted Power Source"
+        title={
+          <>
+            Power that moves you.{" "}
+            <span className="text-emerald-400">Trust that stays with you.</span>
+          </>
+        }
+        description="Goodwin Batteries is an Indian automotive battery and energy solutions brand focused on dependable power, consistent quality, and long-term partnerships with drivers, dealers, and distributors."
+      />
 
-        <div className="container relative z-20 flex flex-col items-start">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: "easeOut" }}
-            className="max-w-3xl"
-          >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 mb-5">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              <span className="text-emerald-300 text-[11px] font-mono font-bold tracking-widest uppercase">Who We Are</span>
+      {/* The Beginning — Our Story */}
+      <section className="py-16 md:py-20 bg-white border-b border-slate-200">
+        <div className="container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div className="lg:col-span-7 space-y-5">
+              <h2 className="text-3xl sm:text-4xl font-heading font-semibold text-slate-900 tracking-tight">
+                Our story
+              </h2>
+              <p className="text-slate-600 text-base leading-relaxed">
+                Reliable power sits quietly behind every daily journey and every running business. When a battery fails without warning, it stops a morning commute, delays a delivery fleet, or disrupts work at home. Goodwin Batteries was built around a straightforward purpose: to offer dependable automotive and backup battery solutions that people and trade partners can rely on every day.
+              </p>
+              <p className="text-slate-600 text-base leading-relaxed">
+                Across Indian roads, high ambient temperatures, stop-start urban traffic, and demanding commercial routes place constant stress on a battery. Rather than chasing short-term hype, Goodwin focuses on consistent product quality, practical engineering, and clear warranty support.
+              </p>
+              <p className="text-slate-600 text-base leading-relaxed">
+                Equally central to our story is our trade network. Battery distributors, spare-parts dealers, retailers, and workshop technicians are the people who stand face to face with vehicle owners. We build Goodwin as a transparent, commercially dependable partner for the entire Indian mobility ecosystem.
+              </p>
             </div>
-            
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-black text-white leading-[1.06] tracking-tight mb-5 uppercase">
-              DRIVING POWER, <span className="text-emerald-400">DELIVERING TRUST.</span>
-            </h1>
-            
-            <p className="text-base md:text-lg text-slate-300 max-w-2xl leading-relaxed">
-              We are committed to providing robust, technologically advanced, and long-lasting energy storage solutions that empower Indian industries, vehicles, and everyday lives.
+
+            <div className="lg:col-span-5">
+              <HairlineBatteryFigure />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Mission, Vision & Brand Promise */}
+      <section className="py-16 md:py-20 bg-[#F6F8F7] border-b border-slate-200">
+        <div className="container">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="bg-white border border-slate-200 rounded-2xl p-7">
+              <h3 className="text-lg font-heading font-semibold text-slate-900 mb-3">
+                Our mission
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                To deliver dependable automotive and energy storage battery solutions backed by transparent warranty support and lasting relationships with customers, dealers, and distributors across India.
+              </p>
+            </div>
+
+            <div className="bg-white border border-slate-200 rounded-2xl p-7">
+              <h3 className="text-lg font-heading font-semibold text-slate-900 mb-3">
+                Our vision
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                To grow Goodwin Batteries into one of India&apos;s most respected and widely accessible battery brands, recognized for consistent product reliability, strong regional distribution, and dependable energy solutions.
+              </p>
+            </div>
+
+            <div className="bg-[#0B1215] text-white border border-white/10 rounded-2xl p-7">
+              <h3 className="text-lg font-heading font-semibold text-emerald-400 mb-3">
+                Our brand promise
+              </h3>
+              <p className="text-base font-heading font-medium text-white mb-2">
+                Power That Moves You. Trust That Stays With You.
+              </p>
+              <p className="text-xs font-mono text-slate-400 uppercase tracking-wide">
+                Your Trusted Power Source.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Six Core Values */}
+      <section className="py-16 md:py-20 bg-white border-b border-slate-200">
+        <div className="container">
+          <div className="max-w-2xl mb-10">
+            <h2 className="text-3xl sm:text-4xl font-heading font-semibold text-slate-900 tracking-tight mb-2">
+              Six core values
+            </h2>
+            <p className="text-slate-600 text-base">
+              The principles that guide our product standards, customer support, and business partnerships.
             </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* 2. Our Story / YouTube Video */}
-      <section className="py-24 bg-background">
-        <div className="container">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="flex flex-col gap-6 order-2 lg:order-1">
-              <span className="text-brand font-bold uppercase tracking-widest text-sm">Our Story</span>
-              <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground">
-                Power is the backbone of progress
-              </h2>
-              <div className="prose prose-lg text-muted-foreground">
-                <p>
-                  At Goodwin Batteries, we believe that reliable power is essential for a moving world. Founded with a clear vision to provide dependable, long-lasting battery solutions, we have grown into a trusted name in the automotive power industry. 
-                </p>
-                <p>
-                  From the beginning, our mission has been simple — to offer premium quality battery products engineered specifically for Indian conditions, backed by excellent service and expert support. 
-                </p>
-                <p>
-                  What truly sets us apart is our customer-first approach. We don&apos;t just sell batteries; we provide peace of mind on the road. From helping you select the right fitment to offering nationwide network support, our team is committed to making your journey smooth and hassle-free.
-                </p>
-              </div>
-            </div>
-
-            <div className="order-1 lg:order-2 w-full">
-              <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-2xl border border-border bg-surface">
-                <iframe 
-                  className="absolute inset-0 w-full h-full"
-                  src="https://www.youtube.com/embed/1V8bok8jTW4?si=_CsXpuKTjEQSErLT&rel=0" 
-                  title="Meet Goodwin Batteries" 
-                  frameBorder="0" 
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                  allowFullScreen
-                  loading="lazy"
-                ></iframe>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. What We Stand For (Mission & Vision) */}
-      <section className="py-24 bg-surface border-y border-border">
-        <div className="container">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-background border border-border p-10 rounded-2xl shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
-              <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
-                <Zap size={120} className="text-brand" />
-              </div>
-              <span className="text-brand font-bold uppercase tracking-widest text-sm block mb-4 relative z-10">Our Mission</span>
-              <h3 className="text-2xl font-heading font-bold text-foreground mb-4 relative z-10">Moving Forward</h3>
-              <p className="text-muted-foreground leading-relaxed text-lg relative z-10">
-                To deliver powerful, safe, and eco-friendly battery solutions that keep people, vehicles, and businesses moving forward with complete confidence.
-              </p>
-            </div>
-
-            <div className="bg-background border border-border p-10 rounded-2xl shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
-              <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
-                <Globe size={120} className="text-brand" />
-              </div>
-              <span className="text-brand font-bold uppercase tracking-widest text-sm block mb-4 relative z-10">Our Vision</span>
-              <h3 className="text-2xl font-heading font-bold text-foreground mb-4 relative z-10">A Trusted Name</h3>
-              <p className="text-muted-foreground leading-relaxed text-lg relative z-10">
-                To be a leading name in the Indian automotive battery industry known for uncompromising quality, innovation, and an extensive nationwide network of trust.
-              </p>
-            </div>
           </div>
 
-          <div className="mt-8 text-center">
-            <Link
-              href="/vision"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand/10 text-brand font-bold text-xs uppercase tracking-wider hover:bg-brand hover:text-white transition-all shadow-xs"
-            >
-              Explore Our Complete Vision 2030 Roadmap & 5 Core Pillars →
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Why Goodwin */}
-      <section className="py-24 bg-background">
-        <div className="container max-w-5xl">
-          <div className="text-center mb-16">
-            <span className="text-brand font-bold uppercase tracking-widest text-sm block mb-4">Why Goodwin</span>
-            <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground">Engineered for Excellence</h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-            <div className="flex flex-col items-center text-center">
-              <div className="w-16 h-16 bg-brand/10 text-brand rounded-2xl flex items-center justify-center mb-6">
-                <ShieldCheck size={32} />
-              </div>
-              <h4 className="text-xl font-bold text-foreground mb-3">Uncompromising Quality</h4>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                Every battery undergoes rigorous testing to ensure it meets strict standards for durability, vibration resistance, and extreme temperatures.
-              </p>
-            </div>
-            <div className="flex flex-col items-center text-center">
-              <div className="w-16 h-16 bg-brand/10 text-brand rounded-2xl flex items-center justify-center mb-6">
-                <Users size={32} />
-              </div>
-              <h4 className="text-xl font-bold text-foreground mb-3">Customer First</h4>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                From finding the right fitment to robust after-sales support and warranty registration, our dedicated team is always ready to assist.
-              </p>
-            </div>
-            <div className="flex flex-col items-center text-center">
-              <div className="w-16 h-16 bg-brand/10 text-brand rounded-2xl flex items-center justify-center mb-6">
-                <Zap size={32} />
-              </div>
-              <h4 className="text-xl font-bold text-foreground mb-3">Continuous Innovation</h4>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                We invest in advanced lead-acid and lithium technologies to ensure our batteries deliver higher cranking power and longer life cycles.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Leadership Team */}
-      <section className="py-24 bg-surface border-y border-border">
-        <div className="container">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground">Leadership Team</h2>
-          </div>
-          
-          <div className="max-w-4xl mx-auto">
-            <div className="bg-background rounded-2xl border border-border shadow-lg overflow-hidden flex flex-col md:flex-row group">
-              <div className="w-full md:w-2/5 relative aspect-square md:aspect-auto">
-                <Image 
-                  src="/assets/about/leadership-placeholder.jpg" 
-                  alt="Aman Rajarwal - Leadership Team" 
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              </div>
-              <div className="w-full md:w-3/5 p-10 md:p-12 flex flex-col justify-center">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 text-brand text-xs font-bold tracking-widest uppercase w-fit mb-6">
-                  Leadership
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {CORE_VALUES.map((val) => (
+              <div
+                key={val.name}
+                className="p-6 rounded-2xl bg-[#F6F8F7] border border-slate-200"
+              >
+                <div className="flex items-center gap-2 mb-2">
+                  <ShieldCheck size={17} className="text-[#00843D]" />
+                  <h3 className="text-base font-heading font-semibold text-slate-900">
+                    {val.name}
+                  </h3>
                 </div>
-                <h3 className="text-3xl font-heading font-bold text-foreground mb-2">Aman Rajarwal</h3>
-                <p className="text-brand font-semibold text-lg mb-6">Leadership Team</p>
-                <p className="text-muted-foreground leading-relaxed mb-8">
-                  Under strong leadership, Goodwin Batteries has continuously pushed the boundaries of power storage technology. Our focus remains steadfast on delivering uncompromised quality, building long-lasting relationships with our dealer network, and ensuring every customer has a reliable power source for their journey.
-                </p>
-                <div className="flex gap-4">
-                  <a href="mailto:info@goodwinbatteries.com" className="text-sm font-bold uppercase tracking-wider text-foreground hover:text-brand transition-colors flex items-center gap-2">
-                    Contact <ArrowRight size={16} />
-                  </a>
+                <p className="text-sm text-slate-600 leading-relaxed">{val.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Our Commitment */}
+      <section className="py-16 md:py-20 bg-[#F6F8F7] border-b border-slate-200">
+        <div className="container">
+          <div className="max-w-2xl mb-10">
+            <h2 className="text-3xl sm:text-4xl font-heading font-semibold text-slate-900 tracking-tight mb-2">
+              Our commitment
+            </h2>
+            <p className="text-slate-600 text-base">
+              How Goodwin Batteries serves every part of the automotive and energy ecosystem.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {COMMITMENTS.map((item) => (
+              <div
+                key={item.group}
+                className="p-6 rounded-2xl bg-white border border-slate-200"
+              >
+                <div className="flex items-center gap-2 mb-2">
+                  <Check size={16} className="text-[#00843D]" />
+                  <h3 className="text-base font-heading font-semibold text-slate-900">
+                    {item.group}
+                  </h3>
+                </div>
+                <p className="text-sm text-slate-600 leading-relaxed">{item.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Offices & Partner CTA */}
+      <section className="py-16 bg-obsidian-hero bg-grid-pattern-dark text-white">
+        <div className="container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7">
+              <h2 className="text-2xl sm:text-3xl font-heading font-semibold text-white mb-4">
+                Connect with Goodwin Batteries
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-slate-300">
+                <div className="flex items-start gap-2.5">
+                  <MapPin size={16} className="text-emerald-400 shrink-0 mt-1" />
+                  <div>
+                    <div className="font-semibold text-white">Delhi Head Office</div>
+                    <div>Shop No. 51, Gokhale Market, Opp. Tis Hazari Court, Delhi – 110054</div>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <MapPin size={16} className="text-emerald-400 shrink-0 mt-1" />
+                  <div>
+                    <div className="font-semibold text-white">Indore Corporate Office</div>
+                    <div>202, 2nd Floor – Samiksh Landmark, Near Choithram Circle, A.B. Road, Indore – 452012</div>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* 6. Network / Reach */}
-      <section className="py-24 bg-background relative overflow-hidden">
-        <div className="container">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-xl border border-border">
-              <Image 
-                src="/assets/about/about-network.jpg" 
-                alt="Goodwin Nationwide Logistics and Dealer Network" 
-                fill
-                className="object-cover"
-              />
-            </div>
-            
-            <div className="flex flex-col gap-6">
-              <span className="text-brand font-bold uppercase tracking-widest text-sm">Our Network</span>
-              <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground">
-                Nationwide Support
-              </h2>
-              <p className="text-muted-foreground text-lg leading-relaxed mb-4">
-                A great battery requires a great support system. Our extensive network of verified dealers and distributors ensures that wherever you are, a Goodwin Battery is never far away. 
-              </p>
-              
-              <ul className="space-y-4">
-                <li className="flex items-start gap-4">
-                  <div className="mt-1 w-6 h-6 rounded-full bg-brand/10 text-brand flex items-center justify-center shrink-0">
-                    <MapPin size={14} />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-foreground">Widespread Availability</h4>
-                    <p className="text-sm text-muted-foreground">Easily find authorized dealers in your local area.</p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-4">
-                  <div className="mt-1 w-6 h-6 rounded-full bg-brand/10 text-brand flex items-center justify-center shrink-0">
-                    <ShieldCheck size={14} />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-foreground">Authorized Service</h4>
-                    <p className="text-sm text-muted-foreground">Professional installation and warranty claim assistance.</p>
-                  </div>
-                </li>
-              </ul>
-
-              <div className="mt-6">
-                <Link href="/dealer-distributor" className="inline-flex items-center gap-2 bg-transparent border-2 border-brand text-brand px-6 py-3 rounded font-bold uppercase tracking-wider hover:bg-brand hover:text-white transition-all">
-                  Find a Dealer
-                </Link>
-              </div>
+            <div className="lg:col-span-5 flex flex-col sm:flex-row lg:justify-end gap-3">
+              <Link
+                href="/dealer-distributor"
+                className="px-6 py-3.5 rounded-xl bg-[#00843D] hover:bg-[#00662F] text-white text-sm font-medium transition-colors text-center"
+              >
+                Partner with Goodwin
+              </Link>
+              <a
+                href="tel:+919667724411"
+                className="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-sm font-medium transition-colors inline-flex items-center justify-center gap-2"
+              >
+                <Phone size={15} className="text-emerald-400" />
+                <span>96677 24411</span>
+              </a>
             </div>
           </div>
         </div>
       </section>
-
-      {/* 7. Call to Action */}
-      <section className="py-20 bg-brand text-white text-center">
-        <div className="container max-w-4xl">
-          <h2 className="text-3xl md:text-4xl font-heading font-bold mb-6">Ready to Experience Reliable Power?</h2>
-          <p className="text-brand-light mb-10 text-lg">
-            Use our intelligent Battery Finder to discover the perfect fitment for your vehicle today.
-          </p>
-          <Link href="/#battery-finder" className="inline-flex items-center gap-2 bg-white text-brand px-8 py-4 rounded font-bold uppercase tracking-wider hover:bg-gray-100 transition-colors shadow-xl shadow-black/10">
-            Find Your Battery <ArrowRight size={18} />
-          </Link>
-        </div>
-      </section>
-
     </div>
   );
 }

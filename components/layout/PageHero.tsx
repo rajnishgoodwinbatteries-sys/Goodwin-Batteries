@@ -26,14 +26,11 @@ export default function PageHero({
     <section className="bg-obsidian-hero bg-grid-pattern-dark text-white py-14 md:py-20 border-b border-white/10 relative overflow-hidden">
       <div className="container relative z-10">
         <div className={isCentered ? "text-center max-w-4xl mx-auto" : "max-w-4xl"}>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 mb-5">
-            <span className="w-2 h-2 rounded-full bg-emerald-400" />
-            <span className="text-emerald-300 text-[11px] font-mono font-bold tracking-widest uppercase">
-              {eyebrow}
-            </span>
-          </div>
+          <p className="text-emerald-400 text-xs font-mono tracking-wide uppercase mb-4">
+            {eyebrow}
+          </p>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-black text-white uppercase tracking-tight leading-[1.06] mb-5">
+          <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-heading font-semibold text-white tracking-tight leading-[1.08] mb-5">
             {title}
           </h1>
 

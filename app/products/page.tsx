@@ -16,22 +16,19 @@ export default async function ProductsPage({
 
   return (
     <div className="flex flex-col w-full min-h-screen bg-[#F6F8F7] text-slate-900">
-      {/* Precision Obsidian Catalogue Header */}
-      <section className="bg-obsidian-hero bg-grid-pattern-dark text-white py-16 md:py-20 border-b border-white/10 relative overflow-hidden">
+      {/* Unified Obsidian Catalogue Header */}
+      <section className="bg-obsidian-hero bg-grid-pattern-dark text-white py-14 md:py-20 border-b border-white/10 relative overflow-hidden">
         <div className="container relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 mb-6">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-emerald-300 text-[11px] font-mono font-bold tracking-widest uppercase">
-              Official OEM Catalogue • {publishedProducts.length} Active Models
-            </span>
-          </div>
+          <p className="text-emerald-400 text-xs font-mono tracking-wide uppercase mb-4">
+            Official Catalogue · {publishedProducts.length} Active Models
+          </p>
 
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-black text-white mb-5 uppercase tracking-tight leading-[1.06]">
-            GOODWIN <span className="text-emerald-400">BATTERY CATALOGUE</span>
+          <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-heading font-semibold text-white mb-4 tracking-tight leading-[1.08]">
+            Goodwin <span className="text-emerald-400">battery catalogue</span>
           </h1>
 
           <p className="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed mb-8">
-            Engineered for high cold-cranking amps, 30G vibration resistance, and zero maintenance. Filter by vehicle application, voltage, price, and warranty coverage.
+            Filter by vehicle application, voltage, price range, and warranty coverage. For wholesale or bulk requirements, visit our B2B Dealer &amp; Distributor desk.
           </p>
 
           <div className="flex flex-wrap gap-3 text-xs font-mono">

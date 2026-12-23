@@ -306,13 +306,12 @@ export default function Navbar() {
                 <Link
                   href="/battery-finder"
                   className={clsx(
-                    "text-[13px] font-semibold tracking-wide transition-colors flex items-center gap-1.5 py-1.5",
+                    "text-[13px] font-medium tracking-normal transition-colors py-1.5",
                     pathname === "/battery-finder"
-                      ? "text-[#00843D] font-bold"
+                      ? "text-[#00843D] font-semibold"
                       : "text-slate-700 hover:text-[#00843D]"
                   )}
                 >
-                  <Sparkles size={13} className="text-[#F5B800]" />
                   Battery Finder
                 </Link>
               </li>
