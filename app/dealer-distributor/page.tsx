@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getCategories } from "@/lib/data";
 import DealerDistributorClient from "@/components/b2b/DealerDistributorClient";
+import B2BTrackingScripts from "@/components/b2b/B2BTrackingScripts";
 
 export const metadata: Metadata = {
   title: "Goodwin Batteries Dealer & Distributor Opportunities | Bulk Pricing",
@@ -33,5 +34,10 @@ export const metadata: Metadata = {
 
 export default async function DealerDistributorPage() {
   const categories = await getCategories();
-  return <DealerDistributorClient categories={categories} />;
+  return (
+    <>
+      <B2BTrackingScripts />
+      <DealerDistributorClient categories={categories} />
+    </>
+  );
 }

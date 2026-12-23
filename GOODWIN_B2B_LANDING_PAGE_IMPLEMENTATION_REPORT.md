@@ -63,9 +63,12 @@
 
 ## 5. Google Analytics 4, GTM & Google Ads Conversion Mapping
 
-### Current Tag Audit Finding
-- **Existing GA4 / GTM / Google Ads tags in codebase:** None currently installed in `app/layout.tsx`.
-- **Event Dispatcher Status:** `lib/b2b-tracking.ts` is live and ready — it pushes to `window.dataLayer` when GTM is loaded, or falls back to `window.gtag` when GA4/Google Ads `gtag.js` is loaded directly, preventing duplicate event firing.
+### Active B2B Tracking Configuration (Scoped Strictly to `/dealer-distributor`)
+- **GTM Container ID:** `GTM-MJZ83RX4`
+- **GA4 Measurement ID:** `G-98BTTNPFX0`
+- **Google Ads ID:** `AW-18111344047` (linked with GA4)
+- **Isolation Guarantee:** Loaded exclusively inside `components/b2b/B2BTrackingScripts.tsx` rendered by `app/dealer-distributor/page.tsx`. Zero B2B tags are loaded on the homepage, `/products`, checkout, or any other retail route.
+- **Event Dispatcher Status:** `lib/b2b-tracking.ts` sends all 6 B2B events directly to `G-98BTTNPFX0` via `gtag('event', ..., { send_to: 'G-98BTTNPFX0' })` AND pushes each custom event to `window.dataLayer` for `GTM-MJZ83RX4` triggers. *(Note: Because `gtag` already sends these events directly to `G-98BTTNPFX0`, do not add duplicate GA4 Event tags for the same event names inside GTM—use GTM for Google Ads conversion labels or additional pixels.)*
 
 ### Recommended Google Ads Conversion Classification
 

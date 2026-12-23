@@ -40,9 +40,12 @@ function getCampaignSource(): string {
   return "direct";
 }
 
+const B2B_GA4_MEASUREMENT_ID = "G-98BTTNPFX0";
+
 /**
- * Fires a single analytics event to GTM (dataLayer) or directly to GA4/Google Ads (gtag)
- * without duplicating events when both exist on the page.
+ * Fires a single analytics event cleanly to B2B GA4 (G-98BTTNPFX0) via gtag
+ * and exposes the custom event on GTM's dataLayer (GTM-MJZ83RX4) without
+ * firing duplicate GA4 hits.
  */
 function dispatchEvent(eventName: string, params: Record<string, unknown>) {
   if (typeof window === "undefined") return;
@@ -54,14 +57,20 @@ function dispatchEvent(eventName: string, params: Record<string, unknown>) {
     ...params,
   };
 
-  // Prefer GTM dataLayer if present; otherwise call gtag directly to avoid duplicate firing
+  // Send directly to B2B GA4 property (linked to AW-18111344047)
+  if (typeof window.gtag === "function") {
+    window.gtag("event", eventName, {
+      ...payload,
+      send_to: B2B_GA4_MEASUREMENT_ID,
+    });
+  }
+
+  // Push structured custom event for GTM-MJZ83RX4 triggers (Google Ads / custom tags)
   if (Array.isArray(window.dataLayer)) {
     window.dataLayer.push({
       event: eventName,
       ...payload,
     });
-  } else if (typeof window.gtag === "function") {
-    window.gtag("event", eventName, payload);
   }
 }
 
