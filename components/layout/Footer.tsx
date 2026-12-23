@@ -77,8 +77,16 @@ export default function Footer() {
           <div className="lg:col-span-4 flex flex-col gap-4">
             <Link
               href="/"
-              className="inline-flex items-center self-start bg-white/95 px-3.5 py-2 rounded-xl shadow-sm"
+              className="inline-flex items-center gap-2.5 self-start bg-white/95 px-3.5 py-2 rounded-xl shadow-sm"
             >
+              <Image
+                src="/assets/logo/tilak.svg"
+                alt="Tirupati Tilak"
+                width={22}
+                height={26}
+                className="object-contain shrink-0"
+              />
+              <span className="h-6 w-px bg-slate-200" aria-hidden="true" />
               <Image
                 src="/assets/logo/Goodwin.png"
                 alt={settings?.company_name || "Goodwin Batteries"}

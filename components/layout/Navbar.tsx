@@ -176,8 +176,17 @@ export default function Navbar() {
         )}
       >
         <div className="container flex items-center justify-between gap-4">
-          {/* Brand Logo */}
-          <Link href="/" className="flex items-center z-50 group shrink-0">
+          {/* Brand Logo + Tirupati Tilak */}
+          <Link href="/" className="flex items-center gap-2.5 z-50 group shrink-0">
+            <Image
+              src="/assets/logo/tilak.svg"
+              alt="Tirupati Tilak"
+              width={24}
+              height={29}
+              className="object-contain shrink-0"
+              priority
+            />
+            <span className="h-6 w-px bg-slate-200" aria-hidden="true" />
             <Image
               src="/assets/logo/Goodwin.png"
               alt={settings?.company_name || "Goodwin Batteries"}
