@@ -8,6 +8,9 @@ export default function WhatsAppFloat() {
   const pathname = usePathname();
   const settings = useGlobalSettings();
 
+  // Dedicated B2B sticky WhatsApp CTA renders on /dealer-distributor
+  if (pathname === "/dealer-distributor") return null;
+
   let message = "Hello Goodwin Batteries, I would like to know more about your products.";
   
   if (pathname.includes("/products/")) {
