@@ -81,7 +81,7 @@ export default function CombinedShippingLabelInvoice({
   });
 
   // Verification URL for Tax Invoice
-  const invoiceVerifyUrl = `https://goodwinbatteries.com/track-order?orderId=${order.id}&invoice=${invoiceNo}`;
+  const invoiceVerifyUrl = `https://goodwinbatteries.in/track-order?orderId=${order.id}&invoice=${invoiceNo}`;
 
   const handlePrint = () => {
     window.print();

@@ -343,7 +343,7 @@ export const ProductDatasheetPDF = ({ product, logoPath, imagePath }: { product:
       <View style={styles.footer}>
         <View style={{ flexDirection: 'column', gap: 4 }}>
           <Text style={styles.footerText}><Text style={styles.footerBold}>GOODWIN BATTERIES</Text> | India's Everyday Power Choice</Text>
-          <Text style={styles.footerText}>Phone: +91 96677 24411 | Web: www.goodwinbatteries.com</Text>
+          <Text style={styles.footerText}>Phone: +91 96677 24411 | Web: goodwinbatteries.in</Text>
         </View>
         <Text style={styles.footerText}>Page 1 of 1</Text>
       </View>

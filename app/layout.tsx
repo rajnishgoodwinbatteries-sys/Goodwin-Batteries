@@ -71,7 +71,7 @@ export default async function RootLayout({
                   "@context": "https://schema.org",
                   "@type": "LocalBusiness",
                   name: settings.company_name || "Goodwin Batteries",
-                  image: "https://www.goodwinbatteries.com/assets/logo/Goodwin.png",
+                  image: "https://goodwinbatteries.in/assets/logo/Goodwin.png",
                   telephone: settings.phone_sales || "",
                   address: {
                     "@type": "PostalAddress",
