@@ -1,4 +1,7 @@
+"use client";
+
 import React from "react";
+import { motion } from "framer-motion";
 
 interface PageHeroProps {
   eyebrow: string;
@@ -24,8 +27,17 @@ export default function PageHero({
 
   return (
     <section className="bg-obsidian-hero bg-grid-pattern-dark text-white py-14 md:py-20 border-b border-white/10 relative overflow-hidden">
+      <div
+        className="pointer-events-none absolute -top-24 -right-24 w-[420px] h-[420px] rounded-full opacity-15 blur-3xl"
+        style={{ background: "radial-gradient(circle, #00A84F 0%, transparent 70%)" }}
+      />
       <div className="container relative z-10">
-        <div className={isCentered ? "text-center max-w-4xl mx-auto" : "max-w-4xl"}>
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className={isCentered ? "text-center max-w-4xl mx-auto" : "max-w-4xl"}
+        >
           <p className="text-emerald-400 text-xs font-mono tracking-wide uppercase mb-4">
             {eyebrow}
           </p>
@@ -43,7 +55,7 @@ export default function PageHero({
           </p>
 
           {children}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

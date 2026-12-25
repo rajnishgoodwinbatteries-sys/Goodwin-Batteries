@@ -1,9 +1,33 @@
+import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ChevronRight, ShieldCheck, Download, CheckCircle2, Wrench, FileText, Phone, Zap, Search } from "lucide-react";
 import { getProductBySlug, getProducts, getCategories } from "@/lib/data";
 import ProductGallery from "@/components/ProductGallery";
 import ProductBuyWidget from "@/components/products/ProductBuyWidget";
+import { getProductPricing } from "@/lib/pricing";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const product = await getProductBySlug(slug);
+  if (!product) {
+    return { title: "Product Not Found" };
+  }
+  const desc =
+    product.description ||
+    `${product.name} by Goodwin Batteries — ${product.voltage || "12V"} ${product.ah || ""} with ${product.warranty || "verified"} warranty.`.trim();
+
+  return {
+    title: `${product.name} | Specifications, Warranty & Price`,
+    description: desc,
+    alternates: { canonical: `/products/${product.slug}` },
+    openGraph: {
+      title: `${product.name} | Goodwin Batteries`,
+      description: desc,
+      images: product.image ? [{ url: product.image, alt: product.name }] : undefined,
+    },
+  };
+}
 
 export async function generateStaticParams() {
   const products = await getProducts();
@@ -289,7 +313,7 @@ export default async function ProductDetailsPage({ params }: { params: Promise<{
               "@type": "Offer",
               url: `https://goodwinbatteries.in/products/${product.slug}`,
               priceCurrency: "INR",
-              price: "0",
+              price: String(getProductPricing(product).price),
               availability: "https://schema.org/InStock",
               itemCondition: "https://schema.org/NewCondition",
             },

@@ -1,7 +1,19 @@
+import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ChevronRight, Settings, Truck, Zap, Activity, BatteryCharging, CheckCircle2, Phone } from "lucide-react";
 import QuickEnquiryForm from "@/components/forms/QuickEnquiryForm";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const service = SERVICES.find((s) => s.slug === slug);
+  if (!service) return { title: "Battery Services" };
+  return {
+    title: `${service.title} | Goodwin Batteries`,
+    description: service.description,
+    alternates: { canonical: `/services/${service.slug}` },
+  };
+}
 
 const SERVICES = [
   {

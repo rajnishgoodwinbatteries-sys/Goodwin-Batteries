@@ -23,6 +23,14 @@ import {
 import VehicleFinder from "@/components/vehicle-finder/VehicleFinder";
 import QuickEnquiryForm from "@/components/forms/QuickEnquiryForm";
 import HairlineBatteryFigure from "@/components/brand/HairlineBatteryFigure";
+import VideoShowcaseSection from "@/components/home/VideoShowcaseSection";
+import {
+  FadeInUp,
+  StaggerContainer,
+  StaggerCard,
+  FloatingProduct,
+} from "@/components/motion/MotionPrimitives";
+import { motion } from "framer-motion";
 import { GlobalSettings } from "@/components/GlobalSettingsProvider";
 import { getProductPricing, formatINR } from "@/lib/pricing";
 
@@ -91,11 +99,20 @@ export default function HomePageClient({
   return (
     <div className="flex flex-col w-full bg-white text-slate-900 font-sans">
       {/* 1. HERO — Quiet obsidian stage, one bright real product moment */}
-      <section className="relative w-full bg-obsidian-hero bg-grid-pattern-dark text-white border-b border-white/10 pt-14 pb-24 lg:pt-20 lg:pb-28">
-        <div className="container">
+      <section className="relative w-full bg-obsidian-hero bg-grid-pattern-dark text-white border-b border-white/10 pt-14 pb-24 lg:pt-20 lg:pb-28 overflow-hidden">
+        <div
+          className="pointer-events-none absolute -top-24 -right-24 w-[480px] h-[480px] rounded-full opacity-20 blur-3xl"
+          style={{ background: "radial-gradient(circle, #00A84F 0%, transparent 70%)" }}
+        />
+        <div className="container relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left Content */}
-            <div className="lg:col-span-7 max-w-2xl">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-7 max-w-2xl"
+            >
               <p className="text-emerald-400 text-xs font-mono tracking-wide uppercase mb-4">
                 Goodwin Batteries · Your Trusted Power Source
               </p>
@@ -112,32 +129,32 @@ export default function HomePageClient({
               <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
                 <a
                   href="#quick-assistant"
-                  className="bg-[#00843D] hover:bg-[#00662F] text-white px-7 py-3.5 rounded-xl font-medium text-sm transition-colors inline-flex items-center justify-center gap-2"
+                  className="bg-[#00843D] hover:bg-[#00662F] text-white px-7 py-3.5 rounded-xl font-medium text-sm transition-all hover:scale-[1.02] active:scale-[0.98] inline-flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/40"
                 >
                   <BatteryCharging size={18} />
                   <span>Find battery for your vehicle</span>
                 </a>
                 <Link
                   href="/products"
-                  className="bg-white/10 hover:bg-white/15 text-white border border-white/15 px-7 py-3.5 rounded-xl font-medium text-sm transition-colors inline-flex items-center justify-center gap-2"
+                  className="bg-white/10 hover:bg-white/15 text-white border border-white/15 px-7 py-3.5 rounded-xl font-medium text-sm transition-all hover:scale-[1.02] active:scale-[0.98] inline-flex items-center justify-center gap-2"
                 >
                   <span>Explore catalogue</span>
                   <ChevronRight size={16} />
                 </Link>
               </div>
-            </div>
+            </motion.div>
 
-            {/* Right Product Stage — Clean real Goodwin battery photograph */}
+            {/* Right Product Stage — Animated real Goodwin battery photograph */}
             <div className="lg:col-span-5 flex items-center justify-center">
-              <div className="relative w-full max-w-md aspect-square flex items-center justify-center">
+              <FloatingProduct className="relative w-full max-w-md aspect-square flex items-center justify-center">
                 <Image
                   src="/assets/products/goodwin-12vgw-tz5lb.png"
                   alt="Goodwin Batteries 12V Two-Wheeler VRLA Battery"
                   fill
-                  className="object-contain drop-shadow-[0_24px_48px_rgba(0,0,0,0.55)]"
+                  className="object-contain drop-shadow-[0_24px_48px_rgba(0,168,79,0.28)]"
                   priority
                 />
-              </div>
+              </FloatingProduct>
             </div>
           </div>
         </div>
@@ -306,7 +323,7 @@ export default function HomePageClient({
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
             {[
               {
                 title: "Two-wheeler",
@@ -346,9 +363,9 @@ export default function HomePageClient({
             ].map((card) => {
               const Icon = card.icon;
               return (
-                <div
+                <StaggerCard
                   key={card.title}
-                  className="bg-[#F6F8F7] border border-slate-200 hover:border-[#00843D] rounded-2xl p-6 flex flex-col justify-between transition-colors"
+                  className="bg-[#F6F8F7] border border-slate-200 hover:border-[#00843D] hover:shadow-md rounded-2xl p-6 flex flex-col justify-between transition-all"
                 >
                   <div>
                     <Icon size={20} className="text-[#00843D] mb-4" />
@@ -363,10 +380,10 @@ export default function HomePageClient({
                   >
                     {card.cta}
                   </Link>
-                </div>
+                </StaggerCard>
               );
             })}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
@@ -405,19 +422,19 @@ export default function HomePageClient({
                 Goodwin Batteries exists to provide dependable power solutions and lasting commercial partnerships across India. Every product and service touchpoint is guided by six core values.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+              <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
                 {CORE_VALUES.map((val) => (
-                  <div
+                  <StaggerCard
                     key={val.title}
-                    className="p-5 rounded-xl bg-white border border-slate-200"
+                    className="p-5 rounded-xl bg-white border border-slate-200 hover:border-[#00843D]/60 hover:shadow-sm transition-all"
                   >
                     <h3 className="text-base font-heading font-semibold text-slate-900 mb-1.5">
                       {val.title}
                     </h3>
                     <p className="text-sm text-slate-600 leading-relaxed">{val.desc}</p>
-                  </div>
+                  </StaggerCard>
                 ))}
-              </div>
+              </StaggerContainer>
 
               <div className="flex flex-wrap gap-3">
                 <Link
@@ -481,21 +498,21 @@ export default function HomePageClient({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {displayProducts.map((product) => {
               const pricing = getProductPricing(product);
               return (
-                <div
+                <StaggerCard
                   key={product.id}
-                  className="bg-white border border-slate-200 hover:border-[#00843D] rounded-2xl overflow-hidden flex flex-col justify-between transition-colors"
+                  className="bg-white border border-slate-200 hover:border-[#00843D] hover:shadow-lg rounded-2xl overflow-hidden flex flex-col justify-between transition-all group"
                 >
                   <div>
-                    <div className="relative h-52 p-6 flex items-center justify-center bg-[#F6F8F7] border-b border-slate-100">
+                    <div className="relative h-52 p-6 flex items-center justify-center bg-[#F6F8F7] border-b border-slate-100 overflow-hidden">
                       <Image
                         src={product.image || "/assets/logo/Goodwin.png"}
                         alt={product.name}
                         fill
-                        className="object-contain p-5"
+                        className="object-contain p-5 transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
 
@@ -535,12 +552,15 @@ export default function HomePageClient({
                       View specs
                     </Link>
                   </div>
-                </div>
+                </StaggerCard>
               );
             })}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
+
+      {/* 5B. GOODWIN IN MOTION — HINGLISH REELS & 360° PRODUCT VIDEOS */}
+      <VideoShowcaseSection />
 
       {/* 6. EMBEDDED VEHICLE BATTERY FINDER */}
       <section id="battery-finder" className="py-16 md:py-20 bg-[#F6F8F7] border-b border-slate-200">
@@ -616,7 +636,7 @@ export default function HomePageClient({
 
       {/* 8. FINAL BRAND CLOSING */}
       <section className="py-16 md:py-20 bg-obsidian-hero bg-grid-pattern-dark text-white text-center">
-        <div className="container max-w-3xl">
+        <FadeInUp className="container max-w-3xl">
           <p className="text-emerald-400 text-xs font-mono tracking-wide uppercase mb-3">
             Your Trusted Power Source
           </p>
@@ -640,7 +660,7 @@ export default function HomePageClient({
               Locate a dealer
             </Link>
           </div>
-        </div>
+        </FadeInUp>
       </section>
     </div>
   );

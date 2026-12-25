@@ -1,6 +1,14 @@
+import { Metadata } from "next";
 import { getProducts, getCategories } from "@/lib/data";
 import ProductsClient from "@/components/products/ProductsClient";
 import { Zap, ShieldCheck, BatteryCharging, ArrowRight } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Battery & 4T Engine Oil Catalogue | Two-Wheeler, Car, Inverter & VRLA",
+  description:
+    "Explore the complete Goodwin Batteries product catalogue — two-wheeler VRLA batteries, automotive batteries, tubular inverter batteries, and BS6 20W-40 4T synthetic motorcycle engine oil.",
+  alternates: { canonical: "/products" },
+};
 import Link from "next/link";
 
 export default async function ProductsPage({

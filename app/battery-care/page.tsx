@@ -1,5 +1,13 @@
+import { Metadata } from "next";
 import { BatteryCharging, AlertTriangle, PenTool, BatteryWarning } from "lucide-react";
 import PageHero from "@/components/layout/PageHero";
+
+export const metadata: Metadata = {
+  title: "Battery Care & Maintenance Guide | Extend Battery Life",
+  description:
+    "Practical battery maintenance tips from Goodwin Batteries to maximize starting performance, prevent terminal corrosion, and extend two-wheeler, car, and inverter battery life.",
+  alternates: { canonical: "/battery-care" },
+};
 
 export default function BatteryCarePage() {
   const tips = [

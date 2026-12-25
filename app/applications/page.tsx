@@ -1,6 +1,14 @@
+import { Metadata } from "next";
 import { categories } from "@/data/mock";
 import Link from "next/link";
 import Image from "next/image";
+
+export const metadata: Metadata = {
+  title: "Battery Applications | Two-Wheeler, Automotive, Commercial & Solar Backup",
+  description:
+    "Browse Goodwin Batteries applications across motorcycles, scooters, cars, SUVs, tractors, commercial fleets, and home inverter systems.",
+  alternates: { canonical: "/applications" },
+};
 import { ArrowRight, Settings } from "lucide-react";
 
 export default function ApplicationsPage() {

@@ -1,5 +1,13 @@
+import { Metadata } from "next";
 import { ShieldCheck, Zap, Activity, Users, Settings, Wrench } from "lucide-react";
 import PageHero from "@/components/layout/PageHero";
+
+export const metadata: Metadata = {
+  title: "Why Choose Goodwin Batteries | Engineering, Reliability & Dealer Support",
+  description:
+    "Discover why drivers, mechanics, and dealers across India trust Goodwin Batteries for sealed VRLA two-wheeler, automotive, and inverter power.",
+  alternates: { canonical: "/why-goodwin" },
+};
 
 export default function WhyGoodwinPage() {
   const reasons = [
